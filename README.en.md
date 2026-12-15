@@ -1,104 +1,39 @@
-<!-- jee-charts-showreel:start -->
-<p>
-  <a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/"><img src="docs/showcase/reel/cover.webp" width="100%" alt="Jee Charts: data graphics, interactive analysis, dashboards, reports and live presentations."></a>
-</p>
+<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/readme/stores-en-narrow.svg">
+    <img src="assets/readme/stores-en.svg" width="100%" alt="Jee Charts: in a simulation of 120 bookshops, 58 met target in March and 58 in April. Only 41 did so twice. Select the image to explore the 17 gains and 17 losses.">
+  </picture>
+</a>
 
-**[Play the 25-second reel ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/)** · [Try the rush-hour chart ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)
+<!-- jee-charts-showreel:start -->
+
+**[Play the 25-second reel](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/)** · [Try the rush-hour chart](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)
 
 <!-- jee-charts-showreel:end -->
 
-**Jee Charts** turns data into interactive figures, continuous reports and HTML presentations for AI agents.
+**Jee Charts** is a data visualization skill for AI agents. Give it a dataset and a question to make an interactive graphic, dashboard, report or HTML presentation.
 
-The two categories with the highest return rates fell from 75% to 27.5% of shipments. That shift hides a rise in all five rates. [Inspect the simulated orders](docs/portfolio/data/returns.json).
-
-**[Watch the 16-second demo ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/)** · **[Open live example ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)** · [Gallery](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/) · [Library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/) · [Install](#install-and-use) · [中文](README.md)
+**[Trace the 17 newcomers](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)** · [Check all 120 records](docs/portfolio/data/flow.json) · [Try 78 templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/) · [Install](#install-and-use)
 
 ~~~sh
 npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 ~~~
 
-<details>
-<summary>See the four-second interaction preview (GIF)</summary>
-
-<picture>
-  <source media="(max-width: 640px)" srcset="docs/portfolio/film/click-mobile.gif">
-  <img src="docs/portfolio/film/click-wide.gif" width="760" alt="Switching the scenario changes the hypothetical rate from 4.15% to 9.87%.">
-</picture>
-
-</details>
+[中文](README.md) · [Jee home](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/) · [Jee PPT](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [Jee Brand](https://jigongxian900-dotcom.github.io/jee-brand-skill/) · [Pro & commercial use](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html)
 
 [Commercial licensing](COMMERCIAL.md) · [License scope](LICENSE-SCOPE.md)
 
-## Ten studies by decision
+## Choose an output
 
-- **Look for reversals** · [Returns and mix](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) · [Store transitions](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html)
-- **Check a threshold** · [Overnight heat](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Seedling review](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html)
-- **Allocate resources** · [Bridge access](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) · [Print scheduling](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap)
-- **Find a match** · [Adjacent seats](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [Recording windows](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/wind.html)
-- **Explain a decision** · [Ferry report](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [Repair deck](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html)
-
-All ten cases use synthetic data. The returns study is a custom design, not a built-in one-click template. [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [How these examples were made](examples/field-notes/README.md)
-
-## Two ways to read the evidence
-
-| [09 · Warm nights, missing records ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) | [10 · The returns paradox ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) |
+| Format | Try it in the browser |
 | --- | --- |
-| [![At 28°C, one station has 18 qualifying nights while a second could have 15 to 19](docs/portfolio/images/heat.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) | [![The total falls from 8.61% to 5.00% while return rates rise in all five categories](docs/portfolio/images/returns.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) |
-| **Do 18 warm nights make a clear winner?** One site recorded 18 nights with lows at least 28°C. Another had 15 and four missing readings. Try [27°C](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#27) to see when the leader becomes certain. | **Returns fell overall but rose in all five categories.** Using April’s shipment mix and March’s category rates gives 4.15%. Actual returns reached 5.00%, 204 orders above that baseline. The gap is not evidence of a particular cause. |
-| [Explore 31 days](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Eight stations](docs/portfolio/data/heat.json) | [Reverse the calculation order](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates) · [Order counts](docs/portfolio/data/returns.json) |
+| [Custom graphic](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) | The theater has 48 empty seats. Change the party size from two to four. Ten possible groups become three. |
+| [Dashboard](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/kpi.html) | Switch weeks and compare each daily peak against the power limit before offering a discount. |
+| [Interactive analysis](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) | Every category's return rate went up, but the total fell from 8.61% to 5.00%. Hold the shipment mix fixed and recalculate. |
+| [Continuous report](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) | The ferry earned ¥9,600 more but sold 15 fewer tickets per departure. Follow the numbers across three chapters. |
+| [HTML presentation](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html) | On slide 13, add late reports from East Bank until it takes priority for support. |
 
-Both studies use synthetic data. The weather story marks missing readings with hatching. The operating review puts the total and five categories on one scale. Download either HTML for offline use. [View all ten works](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#new)
-
-## One print schedule, three different priorities
-
-The press has shipped 37,250 copies. The dispatch clerk, the scheduler and the quality team all have the same eight rows of data. Which title should each check first?
-
-| [Audit shipments ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#volume) | [Schedule reprints ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) | [Review progress ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#rate) |
-| --- | --- | --- |
-| [![Eight stacks of magazines; each division is 500 copies](docs/portfolio/images/edition.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#volume) | [![Shortfalls and surpluses around the order quantity](docs/portfolio/images/edition-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) | [![Order sizes versus completion rates for seven confirmed titles](docs/portfolio/images/edition-3.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#rate) |
-| **潮生 · 12,600 copies**. Check the largest shipment first. | **故道 · 2,100 short**. This one title accounts for 51.9% of unmet orders. | **候鸟 · 40% filled**. Another 800 copies would bring it to the 80% review line. |
-
-For seven confirmed orders, deliveries trail demand by a net 2,950 copies. But the 1,100 extra copies of two titles cannot fill orders for the others. **The press still owes 4,050 copies.** The eighth title, 初雪, counts toward deliveries only: its order has not been confirmed. [Switch views](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [Check the eight records](docs/portfolio/data/edition.json)
-
-One of ten original studies with synthetic data. The exhibits are in Chinese. [Try your own data without installing anything](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) or [install the skill](#install-and-use).
-
-## Find a task
-
-| Task | Question | Explore and verify |
-| --- | --- | --- |
-| **Missing data** | Can we name a leader with four readings missing? | [Inspect temperatures](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Change the threshold](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#27) · [Source](docs/portfolio/data/heat.json) |
-| **Mix and rates** | How can the total fall while all groups rise? | [Order mix](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) · [Fixed weights](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates) · [Orders](docs/portfolio/data/returns.json) |
-| **Chart choice** | Which title shipped the most? Which has the largest shortage? | [Change the question](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [Decision atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/decision-atlas/index.html) · [Eight orders](docs/portfolio/data/edition.json) |
-| **Scales** | Can you compare quantities and rates on one scale? | [Replace the data](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet) · [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Check variance](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/target-gap) |
-| **Thresholds** | Does a fall of exactly four points count? | [Check the rule](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [Missing readings](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) · [Five varieties](docs/portfolio/data/seeds.json) |
-| **Flows** | The same number met target both months. Who changed? | [Trace transitions](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html) · [Dependencies](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/distribution-and-network/dependencies.html) · [120 stores](docs/portfolio/data/flow.json) |
-| **Reach** | Can one more minute change the best crossing? | [Follow a path](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) · [Regional map](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/geospatial/story.html) · [Toy network](docs/portfolio/data/rivers.json) |
-| **Dashboards** | Which week needs investigation, and why? | [Switch weeks](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/kpi-operations/index.html) · [Operating review](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/operating-story/report.html) · [Chart atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/dashboard-atlas/atlas.html) |
-| **Reports** | Does more revenue justify adding sailings? | [Read three chapters](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [Report templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report) · [Ferry inputs](docs/portfolio/data/ferry.json) |
-| **Briefings** | With 312 jobs open, which should the team tackle first? | [Play five slides](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [Deck templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck) · [June ledger](docs/portfolio/data/repair.json) |
-
-[All tasks](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#use) · [Selection guide](docs/catalog.md) · [Machine-readable inventory](assets/chart-inventory.json) · [Try different shapes and download SVG](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-shapes.html)
-
-## Change the data, check the result
-
-[66 chart templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart) · [6 continuous reports](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report) · [6 HTML presentations](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck)
-
-| Store transitions · chart | Coastal readings · report | Night sky · presentation |
-| --- | --- | --- |
-| [![Of 100 matched stores, 13 newly qualified and 17 dropped out](docs/templates/transition.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [![A time-by-station heatmap showing missing readings](docs/templates/editorial/tide.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [![A schedule of observation windows](docs/templates/editorial/observatory.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
-| [A net loss of four hides how many changes?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [Can a missing reading change an alert?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [Is the highest-scoring target worth the time it blocks?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
-
-Paste rows in the browser to recalculate a chart and export SVG, HTML or JSON. Reports and decks use dedicated local Node.js builders with editable JSON. [Chart data contracts](examples/template-library/README.md) · [Report and deck instructions](examples/editorial-templates/README.md)
-
-**What counts as a template?** The library has 66 single-chart templates, six reports and six presentations. Colors, sample datasets, chapters and slides do not add to the count. The ten full works, the [older atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/) of 54 fixed examples and the chart selection inventory are separate.
-
-## 07 · One extra minute changes the preferred bridge
-
-[![Three candidate bridges, one existing bridge and three libraries connected to 18 east-bank blocks](docs/portfolio/images/rivers.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10)
-
-At [ten minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10), the north bridge adds 495 households, 65 more than the south bridge. Change the limit to [eleven minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) and select C5. Its 92 households just make the cut; the south bridge now leads by 27. At [twelve minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#12), even the old crossing alone serves more households.
-
-This is a **fictional network diagram**, not a basemap or a record of measured walking distances. Find the shortest route to any library using the supplied segment times, then subtract households already covered by the old bridge. Disconnected blocks are marked separately. [Nodes and edges](docs/portfolio/data/rivers.json) · [Calculation and drawing](examples/field-notes/rivers.html) · [A regional map example](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/geospatial/story.html)
+The examples use simulated data. Select any image to open the Chinese-language study. For your own table, [paste figures into a chart template](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet). Custom studies are designed around their questions, not instant data swaps.
 
 ## 01 · The last row
 
@@ -107,6 +42,58 @@ This is a **fictional network diagram**, not a basemap or a record of measured w
 [![The Last Row: orange connectors identify ten pairs of seats within the same row and section](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)
 
 At most **10 couples**, six of them in the back row. For parties of four, only three groups fit. [Change the showtime or party size](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [Seat data](docs/portfolio/data/seats.json)
+
+## A dashboard for the analyst, a presentation for the meeting
+
+| [Charging station review](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/kpi.html) | [Where should the next dispatch go?](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html) |
+| --- | --- |
+| [![Daily peak power against the site limit](docs/showcase/media/kpi.jpg)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/kpi.html) | [![Comparing late orders in North City and East Bank](docs/showcase/media/dispatch-1.jpg)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html) |
+| **428 kW** is peak power. Switch weeks to see if another measure needs attention first. Expand the source rows to check the daily peaks and denominators. | **34 late orders in North City, 29 in East Bank.** Five more reports produce a tie. A sixth changes the destination. [Present all 19 slides](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html) or [download the data](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-data.json). |
+
+## Two ways to read the evidence
+
+| [09 · Warm nights, missing records](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) | [10 · The returns paradox](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) |
+| --- | --- |
+| [![At 28°C, one station has 18 qualifying nights while a second could have 15 to 19](docs/portfolio/images/heat.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) | [![The total falls from 8.61% to 5.00% while return rates rise in all five categories](docs/portfolio/images/returns.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) |
+| **Do 18 warm nights make a clear winner?** One site recorded 18 nights with lows at least 28°C. Another had 15 and four missing readings. Try [27°C](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#27) to see when the leader becomes certain. | **Returns fell overall but rose in all five categories.** Using April’s shipment mix and March’s category rates gives 4.15%. Actual returns reached 5.00%, 204 orders above that baseline. The gap is not evidence of a particular cause. |
+| [Explore 31 days](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Eight stations](docs/portfolio/data/heat.json) | [Reverse the calculation order](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates) · [Order counts](docs/portfolio/data/returns.json) |
+
+Both studies use synthetic data. The weather story marks missing readings with hatching. The operating review puts the total and five categories on one scale. Download either HTML for offline use. [View all ten works](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#new)
+
+<details>
+<summary>Watch the 16-second returns example, with animation and source records</summary>
+
+The two categories with the highest return rates fell from 75% to 27.5% of shipments. That shift hides a rise in all five rates. [Inspect the simulated orders](docs/portfolio/data/returns.json).
+
+**[Watch the 16-second demo](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/)** · **[Open live example](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)**
+
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/portfolio/film/click-mobile.gif">
+  <img src="docs/portfolio/film/click-wide.gif" width="760" alt="Switching the scenario changes the hypothetical rate from 4.15% to 9.87%.">
+</picture>
+
+</details>
+
+## One print schedule, three different priorities
+
+The press has shipped 37,250 copies. The dispatch clerk, the scheduler and the quality team all have the same eight rows of data. Which title should each check first?
+
+| [Audit shipments](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#volume) | [Schedule reprints](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) | [Review progress](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#rate) |
+| --- | --- | --- |
+| [![Eight stacks of magazines; each division is 500 copies](docs/portfolio/images/edition.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#volume) | [![Shortfalls and surpluses around the order quantity](docs/portfolio/images/edition-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) | [![Order sizes versus completion rates for seven confirmed titles](docs/portfolio/images/edition-3.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#rate) |
+| **潮生 · 12,600 copies**. Check the largest shipment first. | **故道 · 2,100 short**. This one title accounts for 51.9% of unmet orders. | **候鸟 · 40% filled**. Another 800 copies would bring it to the 80% review line. |
+
+For seven confirmed orders, deliveries trail demand by a net 2,950 copies. But the 1,100 extra copies of two titles cannot fill orders for the others. **The press still owes 4,050 copies.** The eighth title, 初雪, counts toward deliveries only: its order has not been confirmed. [Switch views](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [Check the eight records](docs/portfolio/data/edition.json)
+
+One of ten original studies with synthetic data. The exhibits are in Chinese. [Try your own data without installing anything](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) or [install the skill](#install-and-use).
+
+## 07 · One extra minute changes the preferred bridge
+
+[![Three candidate bridges, one existing bridge and three libraries connected to 18 east-bank blocks](docs/portfolio/images/rivers.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10)
+
+At [ten minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10), the north bridge adds 495 households, 65 more than the south bridge. Change the limit to [eleven minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) and select C5. Its 92 households just make the cut; the south bridge now leads by 27. At [twelve minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#12), even the old crossing alone serves more households.
+
+This is a **fictional network diagram**, not a basemap or a record of measured walking distances. Find the shortest route to any library using the supplied segment times, then subtract households already covered by the old bridge. Disconnected blocks are marked separately. [Nodes and edges](docs/portfolio/data/rivers.json) · [Calculation and drawing](examples/field-notes/rivers.html) · [A regional map example](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/geospatial/story.html)
 
 ## Change the question
 
@@ -128,6 +115,51 @@ Six extra sailings. ¥9,600 more in ticket receipts. Fifteen **fewer** tickets s
 | [![Germination rates, denominators and the inspection threshold](docs/portfolio/images/seeds.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) | [![Intake, completions and the outstanding balance](docs/portfolio/images/repair-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) [![Of 114 overdue items, 86 are waiting on parts](docs/portfolio/images/repair-4.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) |
 | Overall germination improved, but two varieties need a second look. [Inspect the boundary](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [Input](docs/portfolio/data/seeds.json) | Where should repairs begin? [Present in landscape](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [Mobile reader](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) · [Input](docs/portfolio/data/repair.json) |
 
+## Change the data, check the result
+
+[66 chart templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart) · [6 continuous reports](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report) · [6 HTML presentations](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck)
+
+| Store transitions · chart | Coastal readings · report | Night sky · presentation |
+| --- | --- | --- |
+| [![Of 100 matched stores, 13 newly qualified and 17 dropped out](docs/templates/transition.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [![A time-by-station heatmap showing missing readings](docs/templates/editorial/tide.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [![A schedule of observation windows](docs/templates/editorial/observatory.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
+| [A net loss of four hides how many changes?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [Can a missing reading change an alert?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [Is the highest-scoring target worth the time it blocks?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
+
+Paste rows in the browser to recalculate a chart and export SVG, HTML or JSON. Reports and decks use dedicated local Node.js builders with editable JSON. [Chart data contracts](examples/template-library/README.md) · [Report and deck instructions](examples/editorial-templates/README.md)
+
+**What counts as a template?** The library has 66 single-chart templates, six reports and six presentations. Colors, sample datasets, chapters and slides do not add to the count. The ten full works, the [older atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/) of 54 fixed examples and the chart selection inventory are separate.
+
+## Ten studies by decision
+
+- **Look for reversals** · [Returns and mix](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) · [Store transitions](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html)
+- **Check a threshold** · [Overnight heat](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Seedling review](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html)
+- **Allocate resources** · [Bridge access](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) · [Print scheduling](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap)
+- **Find a match** · [Adjacent seats](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [Recording windows](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/wind.html)
+- **Explain a decision** · [Ferry report](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [Repair deck](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html)
+
+All ten cases use synthetic data. The bookshop and returns studies are custom designs, not one-click templates. [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [How these examples were made](examples/field-notes/README.md)
+
+<details>
+<summary>Ten decision types, with charts and ways to verify the result</summary>
+
+## Find a task
+
+| Task | Question | Explore and verify |
+| --- | --- | --- |
+| **Missing data** | Can we name a leader with four readings missing? | [Inspect temperatures](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Change the threshold](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#27) · [Source](docs/portfolio/data/heat.json) |
+| **Mix and rates** | How can the total fall while all groups rise? | [Order mix](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) · [Fixed weights](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates) · [Orders](docs/portfolio/data/returns.json) |
+| **Chart choice** | Which title shipped the most? Which has the largest shortage? | [Change the question](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [Decision atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/decision-atlas/index.html) · [Eight orders](docs/portfolio/data/edition.json) |
+| **Scales** | Can you compare quantities and rates on one scale? | [Replace the data](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet) · [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Check variance](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/target-gap) |
+| **Thresholds** | Does a fall of exactly four points count? | [Check the rule](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [Missing readings](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) · [Five varieties](docs/portfolio/data/seeds.json) |
+| **Flows** | The same number met target both months. Who changed? | [Trace transitions](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html) · [Dependencies](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/distribution-and-network/dependencies.html) · [120 stores](docs/portfolio/data/flow.json) |
+| **Reach** | Can one more minute change the best crossing? | [Follow a path](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) · [Regional map](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/geospatial/story.html) · [Toy network](docs/portfolio/data/rivers.json) |
+| **Dashboards** | Which week needs investigation, and why? | [Switch weeks](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/kpi-operations/index.html) · [Operating review](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/operating-story/report.html) · [Chart atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/dashboard-atlas/atlas.html) |
+| **Reports** | Does more revenue justify adding sailings? | [Read three chapters](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [Report templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report) · [Ferry inputs](docs/portfolio/data/ferry.json) |
+| **Briefings** | With 312 jobs open, which should the team tackle first? | [Play five slides](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [Deck templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck) · [June ledger](docs/portfolio/data/repair.json) |
+
+[All tasks](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#use) · [Selection guide](docs/catalog.md) · [Machine-readable inventory](assets/chart-inventory.json) · [Try different shapes and download SVG](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-shapes.html)
+
+</details>
+
 <a id="autonomous-examples"></a>
 
 ## More work by subject
@@ -138,6 +170,15 @@ Six extra sailings. ¥9,600 more in ticket receipts. Fifteen **fewer** tickets s
 | How do steps, dependencies or states change? | [Diagram atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/diagram-atlas.html) · [Workflows](https://jigongxian900-dotcom.github.io/jee-charts-skill/workflow-diagrams.html) · [Motion](https://jigongxian900-dotcom.github.io/jee-charts-skill/motion-gallery.html) · [Knowledge diagrams](references/knowledge-visuals.md) |
 | How do I turn source materials into a report? | [Extract evidence](references/start-from-materials.md) · [Annual review](references/annual-review.md) · [Technical report](references/model-technical-report.md) · [Layouts](references/report-layouts.md) |
 | Can my records support the conclusion? | [Operating windows](references/operating-window.md) · [Spatial data](references/geospatial-maps.md) · [Specialist methods](references/specialist-entry-index.md) |
+
+<details>
+<summary>Showreel poster and player</summary>
+
+<p>
+  <a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/"><img src="docs/showcase/reel/cover.webp" width="100%" alt="Jee Charts: data graphics, interactive analysis, dashboards, reports and live presentations."></a>
+</p>
+
+</details>
 
 ## Install and use
 

@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="840" viewBox="0 0 800 840" role="img" aria-labelledby="name desc"><title id="name">Jee Charts</title><desc id="desc">Of 120 simulated bookshops, 58 met target in March and again in April. 41 still met target, 17 crossed up and 17 dropped below.</desc><rect width="800" height="840" fill="#0e1d30"/>
+<text x="41" y="97" text-anchor="start" style="font:400 90px Georgia, 'Times New Roman', serif;letter-spacing:-4px;fill:#f7f3e8">Jee</text>
+<text x="155" y="97" text-anchor="start" style="font:italic 400 90px Georgia, 'Times New Roman', serif;letter-spacing:-4px;fill:#f7f3e8">Charts</text>
+<text x="756" y="57" text-anchor="end" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:1.1px;fill:#b9cadf">120 BOOKSHOPS</text>
+<text x="756" y="95" text-anchor="end" style="font:400 22px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:1.1px;fill:#b9cadf">SIMULATION</text>
+<text x="42" y="184" text-anchor="start" style="font:500 50px Georgia, 'Times New Roman', serif;letter-spacing:0px;fill:#f7f3e8">58 met target. The same 58?</text>
+<g transform="translate(20 225) scale(.864)"><path d="M119 56 V235.84" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="100" y="149" text-anchor="end" style="font:400 60px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">58</text>
+<text x="100" y="180" text-anchor="end" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">≥100%</text>
+<path d="M119 263.96 V393.88" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="100" y="332" text-anchor="end" style="font:400 49px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">42</text>
+<text x="111" y="363" text-anchor="end" style="font:400 18px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">80%–&lt;100%</text>
+<path d="M119 422.0 V483.28" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="100" y="456" text-anchor="end" style="font:400 49px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">20</text>
+<text x="100" y="487" text-anchor="end" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">&lt;80%</text>
+<text x="118" y="32" text-anchor="start" style="font:500 24px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#f7f3e8">March</text>
+<path d="M761 56 V235.84" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="780" y="149" text-anchor="start" style="font:400 60px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">58</text>
+<text x="780" y="180" text-anchor="start" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">≥100%</text>
+<path d="M761 263.96 V387.64" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="780" y="329" text-anchor="start" style="font:400 49px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">40</text>
+<text x="769" y="360" text-anchor="start" style="font:400 18px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">80%–&lt;100%</text>
+<path d="M761 415.76 V483.28" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="780" y="453" text-anchor="start" style="font:400 49px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">22</text>
+<text x="780" y="484" text-anchor="start" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">&lt;80%</text>
+<text x="762" y="32" text-anchor="end" style="font:500 24px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#f7f3e8">April</text>
+<g class="thread-low" stroke="#94a7c2" stroke-width="1.52" stroke-opacity="0.59" fill="none">
+<path d="M127 438.6 C415 438.6 465 374.16 753 374.16"/>
+<path d="M127 302.4 C415 302.4 465 305.52 753 305.52"/>
+<path d="M127 371.04 C415 371.04 465 429.24 753 429.24"/>
+<path d="M127 454.2 C415 454.2 465 454.2 753 454.2"/>
+<path d="M127 457.32 C415 457.32 465 457.32 753 457.32"/>
+<path d="M127 305.52 C415 305.52 465 308.64 753 308.64"/>
+<path d="M127 374.16 C415 374.16 465 432.36 753 432.36"/>
+<path d="M127 308.64 C415 308.64 465 311.76 753 311.76"/>
+<path d="M127 311.76 C415 311.76 465 314.88 753 314.88"/>
+<path d="M127 460.44 C415 460.44 465 460.44 753 460.44"/>
+<path d="M127 314.88 C415 314.88 465 318.0 753 318.0"/>
+<path d="M127 318.0 C415 318.0 465 321.12 753 321.12"/>
+<path d="M127 377.28 C415 377.28 465 435.48 753 435.48"/>
+<path d="M127 321.12 C415 321.12 465 324.24 753 324.24"/>
+<path d="M127 324.24 C415 324.24 465 327.36 753 327.36"/>
+<path d="M127 327.36 C415 327.36 465 330.48 753 330.48"/>
+<path d="M127 441.72 C415 441.72 465 377.28 753 377.28"/>
+<path d="M127 330.48 C415 330.48 465 333.6 753 333.6"/>
+<path d="M127 380.4 C415 380.4 465 438.6 753 438.6"/>
+<path d="M127 333.6 C415 333.6 465 336.72 753 336.72"/>
+<path d="M127 336.72 C415 336.72 465 339.84 753 339.84"/>
+<path d="M127 463.56 C415 463.56 465 463.56 753 463.56"/>
+<path d="M127 444.84 C415 444.84 465 380.4 753 380.4"/>
+<path d="M127 447.96 C415 447.96 465 383.52 753 383.52"/>
+<path d="M127 339.84 C415 339.84 465 342.96 753 342.96"/>
+<path d="M127 466.68 C415 466.68 465 466.68 753 466.68"/>
+<path d="M127 342.96 C415 342.96 465 346.08 753 346.08"/>
+<path d="M127 469.8 C415 469.8 465 469.8 753 469.8"/>
+<path d="M127 472.92 C415 472.92 465 472.92 753 472.92"/>
+<path d="M127 383.52 C415 383.52 465 441.72 753 441.72"/>
+<path d="M127 476.04 C415 476.04 465 476.04 753 476.04"/>
+<path d="M127 346.08 C415 346.08 465 349.2 753 349.2"/>
+<path d="M127 479.16 C415 479.16 465 479.16 753 479.16"/>
+<path d="M127 451.08 C415 451.08 465 386.64 753 386.64"/>
+<path d="M127 349.2 C415 349.2 465 352.32 753 352.32"/>
+<path d="M127 482.28 C415 482.28 465 482.28 753 482.28"/>
+<path d="M127 352.32 C415 352.32 465 355.44 753 355.44"/>
+<path d="M127 355.44 C415 355.44 465 358.56 753 358.56"/>
+<path d="M127 358.56 C415 358.56 465 361.68 753 361.68"/>
+<path d="M127 361.68 C415 361.68 465 364.8 753 364.8"/>
+<path d="M127 364.8 C415 364.8 465 367.92 753 367.92"/>
+<path d="M127 367.92 C415 367.92 465 371.04 753 371.04"/>
+<path d="M127 386.64 C415 386.64 465 444.84 753 444.84"/>
+<path d="M127 389.76 C415 389.76 465 447.96 753 447.96"/>
+<path d="M127 392.88 C415 392.88 465 451.08 753 451.08"/>
+</g>
+<g class="thread-stay" stroke="#a7bdd9" stroke-width="1.52" stroke-opacity="0.59" fill="none">
+<path d="M127 57.0 C415 57.0 465 57.0 753 57.0"/>
+<path d="M127 60.12 C415 60.12 465 60.12 753 60.12"/>
+<path d="M127 63.24 C415 63.24 465 63.24 753 63.24"/>
+<path d="M127 66.36 C415 66.36 465 66.36 753 66.36"/>
+<path d="M127 69.48 C415 69.48 465 69.48 753 69.48"/>
+<path d="M127 72.6 C415 72.6 465 72.6 753 72.6"/>
+<path d="M127 75.72 C415 75.72 465 75.72 753 75.72"/>
+<path d="M127 78.84 C415 78.84 465 78.84 753 78.84"/>
+<path d="M127 81.96 C415 81.96 465 81.96 753 81.96"/>
+<path d="M127 85.08 C415 85.08 465 85.08 753 85.08"/>
+<path d="M127 88.2 C415 88.2 465 88.2 753 88.2"/>
+<path d="M127 91.32 C415 91.32 465 91.32 753 91.32"/>
+<path d="M127 94.44 C415 94.44 465 94.44 753 94.44"/>
+<path d="M127 97.56 C415 97.56 465 97.56 753 97.56"/>
+<path d="M127 100.68 C415 100.68 465 100.68 753 100.68"/>
+<path d="M127 103.8 C415 103.8 465 103.8 753 103.8"/>
+<path d="M127 106.92 C415 106.92 465 106.92 753 106.92"/>
+<path d="M127 110.04 C415 110.04 465 110.04 753 110.04"/>
+<path d="M127 113.16 C415 113.16 465 113.16 753 113.16"/>
+<path d="M127 116.28 C415 116.28 465 116.28 753 116.28"/>
+<path d="M127 119.4 C415 119.4 465 119.4 753 119.4"/>
+<path d="M127 122.52 C415 122.52 465 122.52 753 122.52"/>
+<path d="M127 125.64 C415 125.64 465 125.64 753 125.64"/>
+<path d="M127 128.76 C415 128.76 465 128.76 753 128.76"/>
+<path d="M127 131.88 C415 131.88 465 131.88 753 131.88"/>
+<path d="M127 135.0 C415 135.0 465 135.0 753 135.0"/>
+<path d="M127 138.12 C415 138.12 465 138.12 753 138.12"/>
+<path d="M127 141.24 C415 141.24 465 141.24 753 141.24"/>
+<path d="M127 144.36 C415 144.36 465 144.36 753 144.36"/>
+<path d="M127 147.48 C415 147.48 465 147.48 753 147.48"/>
+<path d="M127 150.6 C415 150.6 465 150.6 753 150.6"/>
+<path d="M127 153.72 C415 153.72 465 153.72 753 153.72"/>
+<path d="M127 156.84 C415 156.84 465 156.84 753 156.84"/>
+<path d="M127 159.96 C415 159.96 465 159.96 753 159.96"/>
+<path d="M127 163.08 C415 163.08 465 163.08 753 163.08"/>
+<path d="M127 166.2 C415 166.2 465 166.2 753 166.2"/>
+<path d="M127 169.32 C415 169.32 465 169.32 753 169.32"/>
+<path d="M127 172.44 C415 172.44 465 172.44 753 172.44"/>
+<path d="M127 175.56 C415 175.56 465 175.56 753 175.56"/>
+<path d="M127 178.68 C415 178.68 465 178.68 753 178.68"/>
+<path d="M127 181.8 C415 181.8 465 181.8 753 181.8"/>
+</g>
+<g class="thread-out" stroke="#ff8061" stroke-width="2.02" stroke-opacity="0.88" fill="none">
+<path d="M127 184.92 C415 184.92 465 264.96 753 264.96"/>
+<path d="M127 225.48 C415 225.48 465 416.76 753 416.76"/>
+<path d="M127 228.6 C415 228.6 465 419.88 753 419.88"/>
+<path d="M127 231.72 C415 231.72 465 423.0 753 423.0"/>
+<path d="M127 188.04 C415 188.04 465 268.08 753 268.08"/>
+<path d="M127 191.16 C415 191.16 465 271.2 753 271.2"/>
+<path d="M127 194.28 C415 194.28 465 274.32 753 274.32"/>
+<path d="M127 234.84 C415 234.84 465 426.12 753 426.12"/>
+<path d="M127 197.4 C415 197.4 465 277.44 753 277.44"/>
+<path d="M127 200.52 C415 200.52 465 280.56 753 280.56"/>
+<path d="M127 203.64 C415 203.64 465 283.68 753 283.68"/>
+<path d="M127 206.76 C415 206.76 465 286.8 753 286.8"/>
+<path d="M127 209.88 C415 209.88 465 289.92 753 289.92"/>
+<path d="M127 213.0 C415 213.0 465 293.04 753 293.04"/>
+<path d="M127 216.12 C415 216.12 465 296.16 753 296.16"/>
+<path d="M127 219.24 C415 219.24 465 299.28 753 299.28"/>
+<path d="M127 222.36 C415 222.36 465 302.4 753 302.4"/>
+</g>
+<g class="thread-in" stroke="#7cebd3" stroke-width="2.02" stroke-opacity="0.88" fill="none">
+<path d="M127 264.96 C415 264.96 465 184.92 753 184.92"/>
+<path d="M127 423.0 C415 423.0 465 222.36 753 222.36"/>
+<path d="M127 426.12 C415 426.12 465 225.48 753 225.48"/>
+<path d="M127 268.08 C415 268.08 465 188.04 753 188.04"/>
+<path d="M127 271.2 C415 271.2 465 191.16 753 191.16"/>
+<path d="M127 429.24 C415 429.24 465 228.6 753 228.6"/>
+<path d="M127 274.32 C415 274.32 465 194.28 753 194.28"/>
+<path d="M127 277.44 C415 277.44 465 197.4 753 197.4"/>
+<path d="M127 280.56 C415 280.56 465 200.52 753 200.52"/>
+<path d="M127 283.68 C415 283.68 465 203.64 753 203.64"/>
+<path d="M127 432.36 C415 432.36 465 231.72 753 231.72"/>
+<path d="M127 286.8 C415 286.8 465 206.76 753 206.76"/>
+<path d="M127 435.48 C415 435.48 465 234.84 753 234.84"/>
+<path d="M127 289.92 C415 289.92 465 209.88 753 209.88"/>
+<path d="M127 293.04 C415 293.04 465 213.0 753 213.0"/>
+<path d="M127 296.16 C415 296.16 465 216.12 753 216.12"/>
+<path d="M127 299.28 C415 299.28 465 219.24 753 219.24"/>
+</g></g>
+<path d="M45 681 H755" stroke="#5b6a7c" stroke-width="1"/>
+<text x="43" y="747" text-anchor="start" style="font:400 36px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#7cebd3">17 in</text>
+<text x="254" y="747" text-anchor="start" style="font:400 36px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#ff8061">17 out</text>
+<text x="756" y="747" text-anchor="end" style="font:400 36px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#f7f3e8">41 met both</text>
+<text x="42" y="805" text-anchor="start" style="font:400 26px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">One line per shop  /  Revenue as a share of target</text>
+</svg>

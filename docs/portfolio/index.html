@@ -33,9 +33,240 @@ a{color:inherit;text-decoration:none}a:hover,.links a:hover,.directions a:hover{
 @media(min-width:681px) and (max-width:1220px){.directions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 10px}}
 @media(min-width:381px) and (max-width:680px){.directions{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 5px}.directions a{font-size:clamp(11px,2.79vw,14px);white-space:nowrap}}
 @media(max-width:800px){#new .folio+.folio{border-top:1px solid #c2ccc3}}
+
+.atlas{background:#0e1d30;color:#f7f3e8;--muted:#bacadd;--line:#43566d}
+.atlas .block{padding-bottom:clamp(22px,2.7vw,44px)}
+.atlas a{color:inherit}.atlas a:hover,.atlas button:hover{color:#7cebd3}
+.atlas :focus-visible{outline:3px solid #7cebd3;outline-offset:3px}
+.atlas-nav,.atlas-links,.atlas-tabs,.atlas-copy,.atlas-actions,.atlas-paths{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
+.atlas-nav{justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.atlas-name{font:normal clamp(33px,3.4vw,57px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.06em}
+.atlas-links{font-size:14px;gap:0 clamp(16px,2.3vw,39px)}.atlas-links a{padding:10px 0}
+.atlas-plot{display:grid;grid-template-columns:36% 1fr;gap:2%;align-items:center;margin:clamp(24px,3vw,50px) 0 clamp(16px,2vw,33px)}
+.atlas-question{margin:0;font:600 clamp(32px,3.32vw,54px)/1.24 "Songti SC",SimSun,serif;letter-spacing:-.055em}
+.atlas-question em{font:italic normal 1.24em/.8 Georgia,"Times New Roman",serif;letter-spacing:-.06em}
+.atlas-eyebrow{font-size:clamp(13px,1vw,16px);letter-spacing:.04em;color:var(--muted);margin:0 0 clamp(15px,1.6vw,26px)}
+.atlas-note{font-size:clamp(15px,1.28vw,20px);line-height:1.8;max-width:21em;color:#dee7ef;margin:clamp(15px,1.6vw,26px) 0 0}
+.atlas-note b{color:#7cebd3;font-weight:550}.atlas-note strong{color:#ff977d;font-weight:550}
+.atlas-play{margin-top:clamp(23px,3vw,42px);display:inline-flex;align-items:center;gap:14px;font-size:15px}
+.atlas-play:before{content:"";display:block;width:30px;height:30px;border:1px solid #a1b0c1;border-radius:50%;background:center/11px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 12'%3E%3Cpath d='M2 0 11 6 2 12Z' fill='%23f7f3e8'/%3E%3C/svg%3E")}
+.atlas-art{margin:0;min-width:0}.atlas-art svg{margin:0;display:block}.atlas-art figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+.atlas-art g[class^="thread-"]{transition:opacity .23s ease}.atlas-art .is-dim{opacity:.092}.atlas-art .is-on{stroke-opacity:1;stroke-width:2.2}
+.atlas-tabs{gap:0 clamp(24px,3.2vw,52px);border-block:1px solid var(--line)}
+.atlas-tabs button,.atlas-tabs button[aria-pressed=true]{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:0;border-radius:0;min-height:54px;position:relative;padding:0;background:none;color:#c9d5e1;font-size:15px}
+.atlas-tabs button[aria-pressed=true],.atlas-tabs button:hover{color:#fff}
+.atlas-tabs button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--dot,#f7f3e8)}
+.atlas-tabs button span{font:400 21px/1 Georgia,serif;color:var(--dot,#f7f3e8)}
+.atlas-tabs button:not(:first-child):before{content:"";display:inline-block;background:var(--dot);width:8px;height:8px;border-radius:50%}
+.atlas-copy{justify-content:space-between;margin-top:16px;line-height:1.7;gap:12px 20px}
+.atlas-copy p{margin:0;font-size:16px}.atlas-actions{gap:22px;font-size:14px}
+.atlas-actions a{color:#d5e4ef;text-decoration:underline;text-decoration-color:#71849a;text-underline-offset:5px}
+.atlas-paths{justify-content:space-between;font-size:15px;border-bottom:2px solid var(--ink);padding-bottom:15px;gap:8px 15px}
+.atlas-paths a{padding:7px 0}.atlas-paths em{font:italic 24px Georgia,serif;letter-spacing:-.03em}
+.atlas-paths a:last-child{color:var(--hot)}#inuse{grid-template-columns:1fr 1fr}
+@media(min-width:781px) and (max-width:1100px){
+.atlas-plot{grid-template-columns:37% 1fr}.atlas-question{font-size:3.4vw}.atlas-play{margin-top:18px}.atlas-note{line-height:1.65;font-size:14px}.atlas-art figcaption{margin-top:8px}
+}
+@media(max-width:780px){
+.atlas-nav{padding:12px 0}.atlas-name{font-size:33px}.atlas-links{gap:0 16px;font-size:13px}
+.atlas-plot{display:block;position:relative;margin:23px 0 17px}.atlas-question{font-size:clamp(31px,6vw,43px)}
+.atlas-note{font-size:15px;line-height:1.65;margin-top:12px;max-width:32em}
+.atlas-art{margin:17px auto 0;max-width:520px}.atlas-play{margin-top:15px;font-size:14px;gap:8px}
+.atlas-art figcaption{font-size:12px;margin-top:6px}
+.atlas-tabs{justify-content:space-between;gap:0}
+.atlas-tabs button,.atlas-tabs button[aria-pressed=true]{min-height:56px;gap:5px;flex-wrap:wrap;font-size:13px;align-content:center}
+.atlas-tabs button span{font-size:17px}.atlas-copy p{font-size:14px;min-height:3.35em}.atlas-copy{margin-top:13px;gap:10px}
+.atlas-actions{font-size:13px}.atlas-paths{justify-content:flex-start;gap:0 17px;font-size:14px;padding-bottom:9px}
+.atlas-paths em{font-size:21px}#inuse{grid-template-columns:1fr}.atlas-links .at-index{display:none}
+}
+@media(max-width:560px){
+.atlas-tabs button,.atlas-tabs button[aria-pressed=true]{display:block;padding:7px 0;line-height:1.6;min-height:64px}
+.atlas-tabs button span{display:block;font-size:19px}.atlas-tabs button:not(:first-child):before{width:6px;height:6px;margin-right:4px;vertical-align:2px}
+.atlas-links{gap:0 14px}.atlas-tabs button{min-width:34px}
+.atlas-play{position:absolute;top:-4px;right:0;margin-top:0;font-size:13px}.atlas-play:before{width:23px;height:23px;background-size:9px}
+.atlas-eyebrow{margin-bottom:22px;font-size:12px}.atlas-question{font-size:clamp(30px,8vw,42px)}.atlas-name{font-size:30px}
+}
+@media(max-width:375px){.atlas-name{font-size:27px}.atlas-links{gap:0 10px;font-size:12px}.atlas-play{gap:5px;font-size:12px}.atlas-eyebrow{letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){.atlas-art g[class^="thread-"]{transition:none}}
 </style>
-<main id="top">
-<div class="mast"><div class="id"><a class="wordmark" href="#top">Jee <b>Charts</b><i>.</i></a><span>见数　/　现场笔记<br>FIELD NOTES　01–10</span></div><nav><a href="#use">按问题找作品 ↓</a><a href="../templates/index.html">换数模板</a><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill">GitHub ↗</a></nav></div>
+<div class="atlas" id="top"><div class="block">
+<nav class="atlas-nav" aria-label="Jee Charts">
+<a class="atlas-name" href="#top">Jee <em>Charts</em></a>
+<div class="atlas-links"><a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/">Jee 主页</a><a class="at-index" href="#use">作品索引</a><a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html">Pro 与商用</a><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill">GitHub</a></div>
+</nav>
+<div class="atlas-plot">
+<div><p class="atlas-eyebrow">120 家书店　/　模拟数据</p>
+<h2 class="atlas-question">每月达标的 <em>58</em> 家，<br>还是原来那批吗？</h2>
+<p class="atlas-note">三月和四月，达标数没变。<br>按店号对照，只有 41 家连续达标。<br><b>17 家新达标</b>，另有 <strong>17 家跌出</strong>。</p>
+<a class="atlas-play" href="../showcase/reel/index.html">看作品片 · 25 秒</a></div>
+<figure class="atlas-art">
+<svg viewBox="0 0 880 492" role="img" aria-labelledby="weave-name weave-desc"><title id="weave-name">120 家书店的营业额目标达成率</title><desc id="weave-desc">每条线对应一家书店。三月达标、临界、偏低的分别有 58、42、20 家，四月分别是 58、40、22 家。17 家新达标，17 家跌出。</desc>
+<path d="M119 56 V235.84" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="100" y="149" text-anchor="end" style="font:400 60px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">58</text>
+<text x="100" y="180" text-anchor="end" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">≥100%</text>
+<path d="M119 263.96 V393.88" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="100" y="332" text-anchor="end" style="font:400 49px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">42</text>
+<text x="111" y="363" text-anchor="end" style="font:400 18px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">80%–&lt;100%</text>
+<path d="M119 422.0 V483.28" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="100" y="456" text-anchor="end" style="font:400 49px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">20</text>
+<text x="100" y="487" text-anchor="end" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">&lt;80%</text>
+<text x="118" y="32" text-anchor="start" style="font:500 24px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#f7f3e8">三月</text>
+<path d="M761 56 V235.84" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="780" y="149" text-anchor="start" style="font:400 60px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">58</text>
+<text x="780" y="180" text-anchor="start" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">≥100%</text>
+<path d="M761 263.96 V387.64" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="780" y="329" text-anchor="start" style="font:400 49px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">40</text>
+<text x="769" y="360" text-anchor="start" style="font:400 18px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">80%–&lt;100%</text>
+<path d="M761 415.76 V483.28" stroke="#b9cadf" stroke-width="2.8"/>
+<text x="780" y="453" text-anchor="start" style="font:400 49px Georgia, 'Times New Roman', serif;letter-spacing:-1px;fill:#f7f3e8">22</text>
+<text x="780" y="484" text-anchor="start" style="font:400 23px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#b9cadf">&lt;80%</text>
+<text x="762" y="32" text-anchor="end" style="font:500 24px 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;letter-spacing:0px;fill:#f7f3e8">四月</text>
+<g class="thread-low" stroke="#94a7c2" stroke-width="1.52" stroke-opacity="0.59" fill="none">
+<path d="M127 438.6 C415 438.6 465 374.16 753 374.16"><title>S002 · 79% → 97%</title></path>
+<path d="M127 302.4 C415 302.4 465 305.52 753 305.52"><title>S003 · 95% → 81%</title></path>
+<path d="M127 371.04 C415 371.04 465 429.24 753 429.24"><title>S004 · 92% → 55%</title></path>
+<path d="M127 454.2 C415 454.2 465 454.2 753 454.2"><title>S008 · 77% → 57%</title></path>
+<path d="M127 457.32 C415 457.32 465 457.32 753 457.32"><title>S016 · 66% → 56%</title></path>
+<path d="M127 305.52 C415 305.52 465 308.64 753 308.64"><title>S017 · 80% → 99%</title></path>
+<path d="M127 374.16 C415 374.16 465 432.36 753 432.36"><title>S019 · 85% → 74%</title></path>
+<path d="M127 308.64 C415 308.64 465 311.76 753 311.76"><title>S023 · 98% → 86%</title></path>
+<path d="M127 311.76 C415 311.76 465 314.88 753 314.88"><title>S026 · 87% → 95%</title></path>
+<path d="M127 460.44 C415 460.44 465 460.44 753 460.44"><title>S035 · 70% → 51%</title></path>
+<path d="M127 314.88 C415 314.88 465 318.0 753 318.0"><title>S036 · 98% → 92%</title></path>
+<path d="M127 318.0 C415 318.0 465 321.12 753 321.12"><title>S038 · 93% → 93%</title></path>
+<path d="M127 377.28 C415 377.28 465 435.48 753 435.48"><title>S039 · 95% → 72%</title></path>
+<path d="M127 321.12 C415 321.12 465 324.24 753 324.24"><title>S045 · 88% → 90%</title></path>
+<path d="M127 324.24 C415 324.24 465 327.36 753 327.36"><title>S046 · 92% → 80%</title></path>
+<path d="M127 327.36 C415 327.36 465 330.48 753 330.48"><title>S051 · 99% → 80%</title></path>
+<path d="M127 441.72 C415 441.72 465 377.28 753 377.28"><title>S053 · 60% → 83%</title></path>
+<path d="M127 330.48 C415 330.48 465 333.6 753 333.6"><title>S055 · 89% → 84%</title></path>
+<path d="M127 380.4 C415 380.4 465 438.6 753 438.6"><title>S059 · 96% → 59%</title></path>
+<path d="M127 333.6 C415 333.6 465 336.72 753 336.72"><title>S063 · 85% → 95%</title></path>
+<path d="M127 336.72 C415 336.72 465 339.84 753 339.84"><title>S066 · 92% → 97%</title></path>
+<path d="M127 463.56 C415 463.56 465 463.56 753 463.56"><title>S068 · 60% → 50%</title></path>
+<path d="M127 444.84 C415 444.84 465 380.4 753 380.4"><title>S074 · 54% → 98%</title></path>
+<path d="M127 447.96 C415 447.96 465 383.52 753 383.52"><title>S075 · 74% → 83%</title></path>
+<path d="M127 339.84 C415 339.84 465 342.96 753 342.96"><title>S077 · 87% → 87%</title></path>
+<path d="M127 466.68 C415 466.68 465 466.68 753 466.68"><title>S081 · 72% → 49%</title></path>
+<path d="M127 342.96 C415 342.96 465 346.08 753 346.08"><title>S082 · 91% → 80%</title></path>
+<path d="M127 469.8 C415 469.8 465 469.8 753 469.8"><title>S086 · 60% → 65%</title></path>
+<path d="M127 472.92 C415 472.92 465 472.92 753 472.92"><title>S087 · 56% → 51%</title></path>
+<path d="M127 383.52 C415 383.52 465 441.72 753 441.72"><title>S090 · 96% → 59%</title></path>
+<path d="M127 476.04 C415 476.04 465 476.04 753 476.04"><title>S098 · 56% → 69%</title></path>
+<path d="M127 346.08 C415 346.08 465 349.2 753 349.2"><title>S099 · 81% → 89%</title></path>
+<path d="M127 479.16 C415 479.16 465 479.16 753 479.16"><title>S101 · 66% → 65%</title></path>
+<path d="M127 451.08 C415 451.08 465 386.64 753 386.64"><title>S103 · 77% → 99%</title></path>
+<path d="M127 349.2 C415 349.2 465 352.32 753 352.32"><title>S104 · 94% → 97%</title></path>
+<path d="M127 482.28 C415 482.28 465 482.28 753 482.28"><title>S106 · 68% → 55%</title></path>
+<path d="M127 352.32 C415 352.32 465 355.44 753 355.44"><title>S109 · 95% → 91%</title></path>
+<path d="M127 355.44 C415 355.44 465 358.56 753 358.56"><title>S110 · 96% → 85%</title></path>
+<path d="M127 358.56 C415 358.56 465 361.68 753 361.68"><title>S111 · 93% → 92%</title></path>
+<path d="M127 361.68 C415 361.68 465 364.8 753 364.8"><title>S112 · 93% → 96%</title></path>
+<path d="M127 364.8 C415 364.8 465 367.92 753 367.92"><title>S114 · 85% → 81%</title></path>
+<path d="M127 367.92 C415 367.92 465 371.04 753 371.04"><title>S116 · 90% → 86%</title></path>
+<path d="M127 386.64 C415 386.64 465 444.84 753 444.84"><title>S117 · 92% → 65%</title></path>
+<path d="M127 389.76 C415 389.76 465 447.96 753 447.96"><title>S118 · 81% → 72%</title></path>
+<path d="M127 392.88 C415 392.88 465 451.08 753 451.08"><title>S120 · 86% → 55%</title></path>
+</g>
+<g class="thread-stay" stroke="#a7bdd9" stroke-width="1.52" stroke-opacity="0.59" fill="none">
+<path d="M127 57.0 C415 57.0 465 57.0 753 57.0"><title>S001 · 103% → 104%</title></path>
+<path d="M127 60.12 C415 60.12 465 60.12 753 60.12"><title>S005 · 126% → 107%</title></path>
+<path d="M127 63.24 C415 63.24 465 63.24 753 63.24"><title>S006 · 125% → 116%</title></path>
+<path d="M127 66.36 C415 66.36 465 66.36 753 66.36"><title>S007 · 114% → 103%</title></path>
+<path d="M127 69.48 C415 69.48 465 69.48 753 69.48"><title>S009 · 114% → 125%</title></path>
+<path d="M127 72.6 C415 72.6 465 72.6 753 72.6"><title>S011 · 113% → 113%</title></path>
+<path d="M127 75.72 C415 75.72 465 75.72 753 75.72"><title>S012 · 107% → 110%</title></path>
+<path d="M127 78.84 C415 78.84 465 78.84 753 78.84"><title>S014 · 107% → 122%</title></path>
+<path d="M127 81.96 C415 81.96 465 81.96 753 81.96"><title>S015 · 122% → 106%</title></path>
+<path d="M127 85.08 C415 85.08 465 85.08 753 85.08"><title>S024 · 102% → 123%</title></path>
+<path d="M127 88.2 C415 88.2 465 88.2 753 88.2"><title>S025 · 114% → 122%</title></path>
+<path d="M127 91.32 C415 91.32 465 91.32 753 91.32"><title>S027 · 106% → 119%</title></path>
+<path d="M127 94.44 C415 94.44 465 94.44 753 94.44"><title>S028 · 109% → 119%</title></path>
+<path d="M127 97.56 C415 97.56 465 97.56 753 97.56"><title>S030 · 103% → 104%</title></path>
+<path d="M127 100.68 C415 100.68 465 100.68 753 100.68"><title>S032 · 107% → 126%</title></path>
+<path d="M127 103.8 C415 103.8 465 103.8 753 103.8"><title>S033 · 101% → 102%</title></path>
+<path d="M127 106.92 C415 106.92 465 106.92 753 106.92"><title>S040 · 126% → 115%</title></path>
+<path d="M127 110.04 C415 110.04 465 110.04 753 110.04"><title>S043 · 126% → 114%</title></path>
+<path d="M127 113.16 C415 113.16 465 113.16 753 113.16"><title>S047 · 122% → 111%</title></path>
+<path d="M127 116.28 C415 116.28 465 116.28 753 116.28"><title>S048 · 118% → 116%</title></path>
+<path d="M127 119.4 C415 119.4 465 119.4 753 119.4"><title>S049 · 121% → 117%</title></path>
+<path d="M127 122.52 C415 122.52 465 122.52 753 122.52"><title>S050 · 125% → 125%</title></path>
+<path d="M127 125.64 C415 125.64 465 125.64 753 125.64"><title>S056 · 124% → 127%</title></path>
+<path d="M127 128.76 C415 128.76 465 128.76 753 128.76"><title>S058 · 123% → 112%</title></path>
+<path d="M127 131.88 C415 131.88 465 131.88 753 131.88"><title>S060 · 121% → 106%</title></path>
+<path d="M127 135.0 C415 135.0 465 135.0 753 135.0"><title>S061 · 118% → 100%</title></path>
+<path d="M127 138.12 C415 138.12 465 138.12 753 138.12"><title>S062 · 122% → 120%</title></path>
+<path d="M127 141.24 C415 141.24 465 141.24 753 141.24"><title>S064 · 125% → 101%</title></path>
+<path d="M127 144.36 C415 144.36 465 144.36 753 144.36"><title>S069 · 125% → 127%</title></path>
+<path d="M127 147.48 C415 147.48 465 147.48 753 147.48"><title>S072 · 118% → 106%</title></path>
+<path d="M127 150.6 C415 150.6 465 150.6 753 150.6"><title>S076 · 116% → 110%</title></path>
+<path d="M127 153.72 C415 153.72 465 153.72 753 153.72"><title>S079 · 126% → 107%</title></path>
+<path d="M127 156.84 C415 156.84 465 156.84 753 156.84"><title>S080 · 119% → 111%</title></path>
+<path d="M127 159.96 C415 159.96 465 159.96 753 159.96"><title>S083 · 109% → 124%</title></path>
+<path d="M127 163.08 C415 163.08 465 163.08 753 163.08"><title>S088 · 124% → 119%</title></path>
+<path d="M127 166.2 C415 166.2 465 166.2 753 166.2"><title>S092 · 118% → 110%</title></path>
+<path d="M127 169.32 C415 169.32 465 169.32 753 169.32"><title>S096 · 119% → 103%</title></path>
+<path d="M127 172.44 C415 172.44 465 172.44 753 172.44"><title>S102 · 124% → 111%</title></path>
+<path d="M127 175.56 C415 175.56 465 175.56 753 175.56"><title>S108 · 124% → 101%</title></path>
+<path d="M127 178.68 C415 178.68 465 178.68 753 178.68"><title>S115 · 104% → 124%</title></path>
+<path d="M127 181.8 C415 181.8 465 181.8 753 181.8"><title>S119 · 107% → 110%</title></path>
+</g>
+<g class="thread-out" stroke="#ff8061" stroke-width="2.02" stroke-opacity="0.88" fill="none">
+<path d="M127 184.92 C415 184.92 465 264.96 753 264.96"><title>S010 · 115% → 82%</title></path>
+<path d="M127 225.48 C415 225.48 465 416.76 753 416.76"><title>S021 · 120% → 61%</title></path>
+<path d="M127 228.6 C415 228.6 465 419.88 753 419.88"><title>S022 · 104% → 68%</title></path>
+<path d="M127 231.72 C415 231.72 465 423.0 753 423.0"><title>S029 · 103% → 68%</title></path>
+<path d="M127 188.04 C415 188.04 465 268.08 753 268.08"><title>S034 · 121% → 82%</title></path>
+<path d="M127 191.16 C415 191.16 465 271.2 753 271.2"><title>S044 · 102% → 89%</title></path>
+<path d="M127 194.28 C415 194.28 465 274.32 753 274.32"><title>S052 · 116% → 96%</title></path>
+<path d="M127 234.84 C415 234.84 465 426.12 753 426.12"><title>S057 · 115% → 73%</title></path>
+<path d="M127 197.4 C415 197.4 465 277.44 753 277.44"><title>S067 · 123% → 82%</title></path>
+<path d="M127 200.52 C415 200.52 465 280.56 753 280.56"><title>S071 · 102% → 88%</title></path>
+<path d="M127 203.64 C415 203.64 465 283.68 753 283.68"><title>S073 · 126% → 82%</title></path>
+<path d="M127 206.76 C415 206.76 465 286.8 753 286.8"><title>S089 · 127% → 86%</title></path>
+<path d="M127 209.88 C415 209.88 465 289.92 753 289.92"><title>S091 · 127% → 89%</title></path>
+<path d="M127 213.0 C415 213.0 465 293.04 753 293.04"><title>S100 · 106% → 87%</title></path>
+<path d="M127 216.12 C415 216.12 465 296.16 753 296.16"><title>S105 · 100% → 95%</title></path>
+<path d="M127 219.24 C415 219.24 465 299.28 753 299.28"><title>S107 · 118% → 82%</title></path>
+<path d="M127 222.36 C415 222.36 465 302.4 753 302.4"><title>S113 · 102% → 92%</title></path>
+</g>
+<g class="thread-in" stroke="#7cebd3" stroke-width="2.02" stroke-opacity="0.88" fill="none">
+<path d="M127 264.96 C415 264.96 465 184.92 753 184.92"><title>S013 · 95% → 103%</title></path>
+<path d="M127 423.0 C415 423.0 465 222.36 753 222.36"><title>S018 · 51% → 100%</title></path>
+<path d="M127 426.12 C415 426.12 465 225.48 753 225.48"><title>S020 · 64% → 108%</title></path>
+<path d="M127 268.08 C415 268.08 465 188.04 753 188.04"><title>S031 · 89% → 108%</title></path>
+<path d="M127 271.2 C415 271.2 465 191.16 753 191.16"><title>S037 · 88% → 102%</title></path>
+<path d="M127 429.24 C415 429.24 465 228.6 753 228.6"><title>S041 · 54% → 117%</title></path>
+<path d="M127 274.32 C415 274.32 465 194.28 753 194.28"><title>S042 · 84% → 122%</title></path>
+<path d="M127 277.44 C415 277.44 465 197.4 753 197.4"><title>S054 · 88% → 103%</title></path>
+<path d="M127 280.56 C415 280.56 465 200.52 753 200.52"><title>S065 · 90% → 103%</title></path>
+<path d="M127 283.68 C415 283.68 465 203.64 753 203.64"><title>S070 · 81% → 125%</title></path>
+<path d="M127 432.36 C415 432.36 465 231.72 753 231.72"><title>S078 · 66% → 117%</title></path>
+<path d="M127 286.8 C415 286.8 465 206.76 753 206.76"><title>S084 · 97% → 108%</title></path>
+<path d="M127 435.48 C415 435.48 465 234.84 753 234.84"><title>S085 · 74% → 119%</title></path>
+<path d="M127 289.92 C415 289.92 465 209.88 753 209.88"><title>S093 · 87% → 122%</title></path>
+<path d="M127 293.04 C415 293.04 465 213.0 753 213.0"><title>S094 · 97% → 117%</title></path>
+<path d="M127 296.16 C415 296.16 465 216.12 753 216.12"><title>S095 · 83% → 100%</title></path>
+<path d="M127 299.28 C415 299.28 465 219.24 753 219.24"><title>S097 · 93% → 103%</title></path>
+</g>
+</svg>
+<figcaption>每条线代表一家店，按营业额目标达成率分档</figcaption>
+</figure></div>
+<div class="atlas-tabs" role="group" aria-label="按达标状态筛选门店">
+<button type="button" data-group="all" aria-pressed="true">全部<span>120</span></button>
+<button type="button" data-group="in" style="--dot:#7cebd3" aria-pressed="false">新达标<span>17</span></button>
+<button type="button" data-group="out" style="--dot:#ff977d" aria-pressed="false">跌出<span>17</span></button>
+<button type="button" data-group="stay" style="--dot:#a7bdd9" aria-pressed="false">连续达标<span>41</span></button>
+<button type="button" data-group="low" style="--dot:#94a7c2" aria-pressed="false">均未达标<span>45</span></button>
+</div>
+<div class="atlas-copy"><p id="weave-hint" role="status" aria-live="polite">34 家店跨过了达标线。点「新达标」或「跌出」，单独看这批店。</p>
+<div class="atlas-actions"><a href="flow.html">看完整迁移图 ↗</a><a href="data/flow.json" download>下载 120 家原数 ↓</a></div></div>
+<noscript><style>.atlas-tabs,#weave-hint{display:none}</style></noscript>
+</div></div>
+<main>
+<nav class="atlas-paths" aria-label="按交付形式浏览">
+<em>Index</em><a href="#hall">定制信息图</a><a href="#power">数据看板</a><a href="#returns">交互归因</a><a href="#ferry">连续报告</a><a href="#dispatch">会议演示</a><a href="#use">按问题找作品 ↓</a><a href="../templates/index.html">78 套模板 ↗</a>
+</nav>
 <nav class="directions" aria-label="作品直达"><a href="#hall"><span>01</span>最后一排</a><a href="#wind"><span>02</span>等风小一些</a><a href="#flow"><span>03</span>不变的 58 家</a><a href="#seeds"><span>04</span>苗圃复查</a><a href="#ferry"><span>05</span>白沙线</a><a href="#repair"><span>06</span>巷尾修理铺</a><a href="#rivers"><span>07</span>桥的另一岸</a><a href="#edition"><span>08</span>一表三读</a><a href="#heat"><span>09</span>夜间高温</a><a href="#returns"><span>10</span>退货复核</a></nav>
 <section id="hall"><div class="intro"><div class="ticketline">01　/　剧场座席　·　模拟场次</div><h1>最后一排<em>°</em></h1><div class="lead" id="lead"></div>
 <div class="counter" aria-live="polite"><span id="pairs"></span><b>组</b></div><div id="verdict"></div>
@@ -61,6 +292,21 @@ a{color:inherit;text-decoration:none}a:hover,.links a:hover,.directions a:hover{
 <p>退货率从 8.61% 降到 5.00%，五个品类却全在上升。只换发货结构就能降到 4.15%。多退的 204 单，先查哪一类？</p>
 <div class="links"><a class="go" href="returns.html">切换计算顺序 ↗</a><a href="returns.html" download>下载 HTML</a><a href="data/returns.json" download>源数据</a></div></article>
 </div>
+<div id="inuse" class="twins">
+<article class="folio" id="power">
+<div class="num">数据看板　/　园区充电周报</div>
+<h2><a href="../showcase/kpi.html">下周能多发优惠券吗？</a></h2>
+<a class="plate" href="../showcase/kpi.html"><img loading="lazy" src="../showcase/media/kpi.jpg" width="1600" height="900" alt="充电周报，峰值功率与容量上限同屏比较，下方保留每日趋势。"></a>
+<p>峰值功率到了 428 kW，周收入增长也不能直接决定要不要加推。换一周，看哪天越过上限，再展开每日原值。</p>
+<div class="links"><a class="go" href="../showcase/kpi.html">切换周次 ↗</a><a href="../chart-library/examples/dashboard-atlas/atlas.html">更多看板</a></div>
+</article>
+<article class="folio" id="dispatch">
+<div class="num">会议演示　/　晚餐配送</div>
+<h2><a href="../showcase/dispatch-deck.html">补传几单，就得改派？</a></h2>
+<a class="plate" href="../showcase/dispatch-deck.html"><img loading="lazy" src="../showcase/media/dispatch-1.jpg" width="1600" height="900" alt="晚餐配送演示，比较北城与东岸高峰延迟，判断先派支援的位置。"></a>
+<p>北城延迟 34 单，东岸 29 单。到第 13 页，把东岸补传量从 5 单调到 6 单。刚才还打平，现在东岸要先派人。</p>
+<div class="links"><a class="go" href="../showcase/dispatch-deck.html">放映 19 页 ↗</a><a href="../showcase/dispatch-data.json" download>下载原数</a></div>
+</article></div>
 <div id="use">
 <div class="tochead"><h2>按问题找作品</h2><a href="../templates/index.html">换数模板　66 个单图 · 6 篇报告 · 6 套演示 ↗</a></div>
 <div class="route"><h3>按问题选图</h3><a href="edition.html#gap">交付最多、欠交最多，是同一本吗？</a><div class="links"><a href="edition.html#gap">换个判断 ↗</a><a href="../chart-library/examples/decision-atlas/index.html">复杂选图</a><a href="data/edition.json">八刊原数</a></div></div>
@@ -161,6 +407,25 @@ function redraw(){
 document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=+b.dataset.size;redraw()});
 document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{show=+b.dataset.show;redraw()});
 redraw()
+</script>
+<script>
+(()=>{
+const hint=document.getElementById('weave-hint');
+const notes={"in": "12 家从临界档升到达标，还有 5 家上月不足 80%。S041：54% → 117%。", "out": "13 家跌到临界档，另外 4 家本月不足 80%。S021：120% → 61%。", "stay": "两个月都达标的 41 家，占三月达标门店的 70.7%。S064：125% → 101%。", "low": "45 家连续未达标，其中 10 家两个月都不足 80%。S074：54% → 98%。"};
+notes.all=hint.textContent;
+const tabs=document.querySelectorAll('.atlas-tabs button');
+const tracks=document.querySelectorAll('.atlas-art g[class^="thread-"]');
+for(const button of tabs)button.addEventListener('click',()=>{
+  const key=button.dataset.group;
+  for(const tab of tabs)tab.setAttribute('aria-pressed', String(tab===button));
+  for(const track of tracks){
+    const lit=track.classList.contains('thread-'+key);
+    track.classList.toggle('is-dim',key!=='all'&&!lit);
+    track.classList.toggle('is-on',lit);
+  }
+  hint.textContent=notes[key];
+});
+})();
 </script>
 <script>
 const captions=['从三月到六月，未完成的物件从 180 件增加到 312 件。','六月收件 176 件，修好 124 件，净增加 52 件。','等零件的 144 件，占全部待完成物件的 46%。','超期 114 件中，86 件等零件、15 件在修、10 件待检测、3 件待复验。','先合并缺件清单确认交期，再看同一批久候件修好多少。'];

@@ -1,0 +1,50 @@
+{
+  "request": "画一张图，标出这周需要复核的设备。",
+  "delivery": "figure",
+  "chart": {
+    "kind": "rateBreadth",
+    "metric": "一次通过率",
+    "groupLabel": "设备",
+    "periods": [
+      "第 14 周",
+      "第 15 周"
+    ],
+    "source": "模拟数据 · 2026 年质检记录",
+    "basis": "一次通过件数 / 报检件数。两台设备覆盖全部工件，每件只计一次。",
+    "comparable": true,
+    "completePartition": true,
+    "groups": [
+      {
+        "name": "甲机",
+        "before": {
+          "count": 99,
+          "total": 100
+        },
+        "after": {
+          "count": 190,
+          "total": 200
+        }
+      },
+      {
+        "name": "乙机",
+        "before": {
+          "count": 95,
+          "total": 100
+        },
+        "after": {
+          "count": 94,
+          "total": 100
+        }
+      }
+    ],
+    "rule": {
+      "direction": "decrease",
+      "operator": "greaterThan",
+      "thresholdPp": "1",
+      "minGroups": 2,
+      "localAction": "本班复核{groups}",
+      "sharedAction": "两台设备本班一起复核",
+      "noAction": "照常抽检"
+    }
+  }
+}

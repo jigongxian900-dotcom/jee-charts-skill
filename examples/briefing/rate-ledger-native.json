@@ -1,0 +1,193 @@
+{
+  "title": "服务回访｜四周未结率",
+  "projection": true,
+  "source": {
+    "kind": "fixture",
+    "label": "模拟数据 · 回访工单",
+    "note": "每周期应跟进工单为分母，截止未结为分子；假设口径一致，未调查原因。"
+  },
+  "facts": {
+    "limit": {
+      "value": 4,
+      "unit": "%",
+      "format": "rate",
+      "label": "未结率上限"
+    },
+    "n1": {
+      "value": 31,
+      "label": "未结件",
+      "unit": "件",
+      "format": "int"
+    },
+    "d1": {
+      "value": 800,
+      "label": "应跟进件",
+      "unit": "件",
+      "format": "int"
+    },
+    "r1": {
+      "value": 3.875,
+      "label": "未结率",
+      "unit": "%",
+      "format": "rate"
+    },
+    "n2": {
+      "value": 40,
+      "label": "未结件",
+      "unit": "件",
+      "format": "int"
+    },
+    "d2": {
+      "value": 1000,
+      "label": "应跟进件",
+      "unit": "件",
+      "format": "int"
+    },
+    "r2": {
+      "value": 4,
+      "label": "未结率",
+      "unit": "%",
+      "format": "rate"
+    },
+    "n3": {
+      "value": 40,
+      "label": "未结件",
+      "unit": "件",
+      "format": "int"
+    },
+    "d3": {
+      "value": 999,
+      "label": "应跟进件",
+      "unit": "件",
+      "format": "int"
+    },
+    "r3": {
+      "value": 4.004004004004004,
+      "label": "未结率",
+      "unit": "%",
+      "format": "rate"
+    },
+    "n4": {
+      "value": 58,
+      "label": "未结件",
+      "unit": "件",
+      "format": "int"
+    },
+    "d4": {
+      "value": 1250,
+      "label": "应跟进件",
+      "unit": "件",
+      "format": "int"
+    },
+    "r4": {
+      "value": 4.64,
+      "label": "未结率",
+      "unit": "%",
+      "format": "rate"
+    }
+  },
+  "charts": {
+    "trend": {
+      "kind": "trend",
+      "reference": "limit",
+      "rows": [
+        {
+          "label": "第1周",
+          "fact": "r1",
+          "numerator": "n1",
+          "denominator": "d1"
+        },
+        {
+          "label": "第2周",
+          "fact": "r2",
+          "numerator": "n2",
+          "denominator": "d2"
+        },
+        {
+          "label": "第3周",
+          "fact": "r3",
+          "numerator": "n3",
+          "denominator": "d3"
+        },
+        {
+          "label": "第4周",
+          "fact": "r4",
+          "numerator": "n4",
+          "denominator": "d4"
+        }
+      ],
+      "rateContext": {
+        "denominatorLabel": "应跟进",
+        "numeratorLabel": "未结",
+        "rateLabel": "未结率",
+        "display": "ledger",
+        "direction": "upper"
+      }
+    }
+  },
+  "pages": [
+    {
+      "layout": "poster",
+      "title": "未结率连续两周越线，第4周超8件",
+      "topic": "四周过程",
+      "note": "上限为 4%；第2、3周按两位小数显示均为 4%。",
+      "fact": "r4",
+      "chart": "trend",
+      "analysis": [
+        {
+          "label": "判断拐点",
+          "text": "第3周未结件数没增加，但应跟进少1件，使同样的40件越过上限。",
+          "refs": [
+            "n2",
+            "d2",
+            "n3",
+            "d3"
+          ]
+        },
+        {
+          "label": "比较严重度",
+          "text": "第4周按当周分母最多允许50件未结，实际58件。",
+          "refs": [
+            "n4",
+            "d4",
+            "limit"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "decision",
+      "title": "先核两周越线清单，再决定是否调班",
+      "topic": "核查安排",
+      "note": "先复核口径和未结原因，不把周度越线直接归因于排班。",
+      "fact": "r4",
+      "suppressHero": true,
+      "logic": [
+        {
+          "subject": "第3周 · 边界",
+          "fact": "r3",
+          "reading": "显示值接近上限，原值多1件",
+          "action": "核对是否少计应跟进工单",
+          "link": "checks"
+        },
+        {
+          "subject": "第4周 · 高偏离",
+          "fact": "r4",
+          "reading": "实际58件，高于允许的50件",
+          "action": "按队列核对积压与回访记录",
+          "link": "checks"
+        }
+      ],
+      "analysis": [
+        {
+          "label": "决定条件",
+          "text": "下一轮同时记录应跟进量、未结量与队列；查明原因前不统一调班。",
+          "refs": [
+            "r3",
+            "r4"
+          ]
+        }
+      ]
+    }
+  ]
+}

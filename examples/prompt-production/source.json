@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "window": "W7",
+  "unit": "单",
+  "areas": [
+    {
+      "name": "南",
+      "timely": 36,
+      "total": 45
+    },
+    {
+      "name": "北",
+      "timely": 32,
+      "total": 55
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Jee 吉吉的图表、演示与品牌作品：亲手切换一张图的口径，打开一份可编辑的演示，或追踪一个视觉细节如何变成整套品牌。">
+<meta name="theme-color" content="#f8f7f3">
+<meta name="referrer" content="no-referrer">
+<title>Jee 吉吉 · 作品选集</title>
+<style>
+:root{--paper:#f8f7f3;--ink:#191917;--dim:#5f605b;--line:#cbc9c2;--red:#b83320;--serif:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--space:clamp(20px,4.9vw,86px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;background:none;color:inherit;padding:0;border:0;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+a:hover,.icon:hover,.more:hover{color:var(--red)}
+button:disabled{cursor:default}
+[hidden]{display:none!important}h1,h2,p,figure{margin:0}
+.frame{width:min(1540px,100%);padding:0 var(--space);margin:auto}
+header,footer,.line,.tools,.mast,.number,.cta,.cap,.caption,.filmnav{display:flex;align-items:center}
+header{justify-content:space-between;gap:25px;padding:20px 0 18px;border-bottom:1px solid var(--ink)}
+.logo{font:bold 45px/.95 "Times New Roman",serif;letter-spacing:-.077em}
+.logo span{color:var(--red)}
+.mast{gap:22px}
+h1{border-left:1px solid var(--line);padding-left:22px;font-size:15px;font-weight:600;letter-spacing:.16em}
+.mono{font:12px/1.4 var(--mono);letter-spacing:.07em;font-variant-numeric:tabular-nums}
+.mast .mono{color:var(--dim);font-size:11px;letter-spacing:.12em;margin-left:-12px}
+header nav{display:flex;gap:clamp(14px,2.4vw,36px);font-size:14px;align-items:center}
+header nav a{position:relative;padding:8px 0;white-space:nowrap}
+header nav a[aria-current=true]{font-weight:650}
+header nav a[aria-current=true]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);position:absolute;top:calc(50% - 3px);left:-12px}
+main{padding-top:clamp(28px,3vw,54px)}
+.feature{display:grid;grid-template-columns:minmax(240px,26fr) minmax(0,69fr);column-gap:5%;grid-template-areas:"text art" "link bar";row-gap:14px}
+.copy{grid-area:text;display:flex;flex-direction:column;align-items:flex-start;padding:2px 0 12px;min-width:0}
+.number{width:max-content;gap:15px;color:var(--dim);margin-bottom:clamp(32px,5.3vw,90px)}
+.number:before{content:'';display:block;width:34px;height:2px;background:var(--red)}
+.number b{font-weight:600;color:var(--red)}
+h2{font-family:var(--serif);font-size:clamp(42px,4.8vw,78px);font-weight:600;letter-spacing:-.055em;line-height:1.15;text-wrap:balance}
+.en{font:italic clamp(22px,2.05vw,36px)/1.12 var(--serif);letter-spacing:-.03em;color:var(--dim);margin-top:8px}
+.story{font-size:clamp(15px,1.2vw,18px);line-height:1.95;margin-top:clamp(21px,2.3vw,42px);text-wrap:pretty;color:#43443f;max-width:20em}
+.format{margin-top:auto;padding-top:24px;color:var(--dim);font-size:13px;letter-spacing:.05em}
+.links{grid-area:link;display:flex;align-items:center;gap:18px}
+.cta{font-size:15px;font-weight:600;border-bottom:1px solid currentColor;gap:14px;line-height:2.15}
+.cta svg{color:var(--red)}
+.more{font-size:13px;color:var(--dim);white-space:nowrap}
+.art{grid-area:art;position:relative;display:flex;justify-content:center;align-items:center;aspect-ratio:16/10;width:100%;overflow:hidden;background:#e9e7e1;isolation:isolate;cursor:zoom-in}
+.art img,.thumb img,dialog img{display:block;width:100%;height:100%;object-fit:contain}
+.art img{position:absolute;inset:0}
+.art:after,.preview:after{position:absolute;content:"";inset:0;pointer-events:none;border:1px solid #0000000b}
+.art .icon{position:absolute;right:14px;bottom:14px;background:#f8f7f3f2;color:var(--ink);opacity:0;transition:opacity .18s}
+.art:hover .icon,.art:focus-visible .icon{opacity:1}
+svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.6}
+.line{justify-content:space-between;grid-area:bar;gap:12px}
+.cap{font-size:13px;gap:14px;color:var(--dim)}
+.cap .mono{font-size:11px;white-space:nowrap;color:var(--red)}
+.tools{gap:8px;flex-shrink:0}
+.icon{display:grid;place-items:center;width:40px;height:40px}
+.icon svg{width:24px;height:24px}
+.tools .icon:last-child{margin-right:-7px}
+.count{min-width:52px;text-align:center;color:var(--dim);font-size:12px}
+.bar{width:1px;background:var(--line);height:16px;margin:0 10px}
+.film{margin-top:clamp(25px,3vw,54px);padding-top:15px;border-top:1px solid var(--ink)}
+.filmnav{justify-content:space-between;margin-bottom:16px;gap:15px}
+.filmnav a{font-size:13px;color:var(--dim);padding:4px 0}
+.filmnav a:hover{color:var(--red)}
+.filmnav strong{font-size:14px;font-weight:600;letter-spacing:.02em}
+.thumbrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,30px)}
+.thumb{display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:left;min-width:0}
+.preview{aspect-ratio:16/10;display:block;position:relative;background:#e9e7e1;overflow:hidden}
+.preview img{position:absolute;inset:0}
+.thumb[data-reel] .preview{background:#1e1c18}.thumb[data-reel] .preview:after{content:"▶   0:30";position:absolute;color:#fff;display:grid;place-items:end;bottom:0;inset:0;padding:10px 15px;font:12px var(--mono);background:linear-gradient(to top,#14121080,transparent 34%)}.thumb[aria-current=true] .preview{outline:2px solid var(--red);outline-offset:3px}
+.thumb[aria-current=true] .caption,.thumb:hover .caption{color:var(--red)}
+.caption{gap:10px;font-size:15px;line-height:1.4}
+.caption .mono{font-size:11px;color:var(--dim)}
+.thumb[aria-current=true] .caption .mono{color:var(--red)}
+footer{justify-content:space-between;margin-top:42px;border-top:1px solid var(--line);padding:20px 0 30px;color:var(--dim);font-size:12px;gap:12px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px}
+footer a{white-space:nowrap}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;border:0;margin:0;padding:20px;color:white;background:#151514}
+dialog[open]{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center}
+dialog::backdrop{background:#151514}
+dialog .line{width:100%;max-width:1540px;gap:8px}
+dialog .count{color:#eee}
+dialog .icon:hover,dialog a:hover{color:#ffcfc2}
+dialog .imagebox{flex:1;min-height:0;width:100%;overflow:auto;overscroll-behavior:contain}
+dialog img{cursor:zoom-in}
+dialog img.zoom{cursor:zoom-out;width:auto;height:auto;min-width:100%;margin:auto}
+body:has(dialog[open]){overflow:hidden}
+.notice{font-size:14px;max-width:25em;padding:1.5em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:841px) and (max-width:1060px){.feature{column-gap:3%}.number{margin-bottom:23px}.story{line-height:1.65;margin-top:20px}.format{padding-top:15px}.copy{padding:0}.en{font-size:21px}.cta{font-size:14px}.links{gap:12px}.cap{gap:8px}.tools{gap:2px}.count{min-width:48px}.bar{margin:0 5px}}
+@media(max-width:840px){
+header{gap:14px;padding:16px 0}.mast{gap:15px}.mast .mono{display:none}h1{font-size:14px;letter-spacing:.08em;padding-left:15px}header nav{gap:24px}
+.feature{grid-template-columns:1fr;grid-template-areas:"art" "bar" "text" "link";gap:9px}.copy{position:relative;display:block;padding-top:20px;border-top:1px solid var(--line);padding-bottom:0}
+.number{margin-bottom:14px;gap:10px}.number:before{width:22px}.story{margin-top:15px;max-width:39em;line-height:1.85}.en{display:inline-block;margin:0 0 0 14px}
+h2{display:inline;font-size:40px}.format{padding:0;position:absolute;right:0;top:20px;font-size:12px}.links{margin-top:5px}
+main{padding-top:20px}.film{margin-top:30px}.thumbrow{grid-template-columns:1fr 1fr;gap:20px}.caption{font-size:14px}.filmnav{margin-bottom:14px}footer{margin-top:28px}
+}
+@media(max-width:580px){
+header{display:block;padding:18px 0 0}.logo{font-size:37px}.mast .mono{display:block;font-size:10px;margin-left:auto}.mast{gap:14px}h1{font-size:13px;padding-left:14px}
+header nav{margin-top:12px;justify-content:space-between;gap:12px;font-size:14px}header nav a{padding:9px 0 12px}header nav a[aria-current=true]::before{height:3px;top:auto;bottom:-1px;left:0;width:100%;border-radius:0}
+main{padding-top:16px}.cap{font-size:12px;gap:0}.cap .mono{display:none}.tools{gap:0}.icon{width:38px;height:40px}.tools .icon:last-child{margin-right:-5px}.count{font-size:11px;min-width:45px}.bar{margin:0 5px}.number{font-size:11px;margin-bottom:12px;gap:8px}.format{font-size:11px;top:20px;letter-spacing:0}.copy{padding-top:20px}h2{font-size:37px}.en{font-size:19px}.story{font-size:15px;margin-top:12px}.thumbrow{gap:20px 16px}.filmnav strong{font-size:13px}.filmnav a,.caption{font-size:13px}.caption{gap:6px}.caption .mono{font-size:10px}footer{font-size:11px}dialog{padding:12px}dialog .line{font-size:13px}
+}
+@media(max-width:389px){.en{display:block;margin:4px 0 0}.format{font-size:10px}.number{font-size:10px;gap:6px}.number:before{width:14px}.mast .mono{display:none}.cap{font-size:11px}.caption .mono{display:none}.icon{width:34px}.count{min-width:41px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol><symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol><symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol></svg>
+<div class="frame">
+<header>
+<div class="mast"><a class="logo" href="#brand" aria-label="Jee 吉吉作品集首页">Jee<span>.</span></a><h1>作品选集</h1><span class="mono" lang="en">SELECTED WORKS</span></div>
+<nav aria-label="作品分类" id="categories"><a href="#brand">品牌视觉</a><a href="#ppt">演示文稿</a><a href="#charts">交互图表</a></nav>
+</header>
+<noscript><p>请直接浏览 <a href="https://github.com/jigongxian900-dotcom/jee-brand-skill">品牌视觉</a>、<a href="https://github.com/jigongxian900-dotcom/jee-ppt-skill">演示文稿</a> 或 <a href="../showcase/">交互图表</a>。</p></noscript>
+<main>
+<section aria-label="在展作品" class="feature">
+<div class="copy" aria-live="polite" aria-atomic="true">
+<div class="number mono"><b id="folio"></b><span id="series"></span></div>
+<h2 id="title"></h2><p id="en" class="en" lang="en"></p>
+<p id="story" class="story"></p><p id="format" class="format"></p>
+</div>
+<div class="links"><a class="cta" id="open" href="#"><span id="action"></span><svg aria-hidden="true"><use href="#out"/></svg></a><a class="more" href="#" id="related"></a></div>
+<button type="button" id="art" class="art" aria-label="放大作品"><img id="hero" alt="" fetchpriority="high"><span class="icon" aria-hidden="true"><svg><use href="#expand"/></svg></span><span id="fallback" class="notice" hidden>预览暂时无法加载，请通过作品链接查看原稿。</span></button>
+<div class="line"><div class="cap"><span class="mono" id="plate"></span><span id="caption"></span></div><div class="tools"><button class="icon" id="enlarge" aria-label="全屏查看"><svg aria-hidden="true"><use href="#expand"/></svg></button><span class="bar"></span><span id="controls" class="tools"></span></div></div>
+</section>
+<section class="film" aria-label="本辑作品">
+<div class="filmnav"><strong id="group"></strong><a id="all" href="#">在 GitHub 查看 ↗</a></div>
+<div id="thumbs" class="thumbrow"></div>
+</section>
+</main>
+<footer><span>Jee 吉吉　/　作品采用虚构项目与示例数据，均为设计示范。</span><nav aria-label="GitHub 仓库"><a href="https://github.com/jigongxian900-dotcom/jee-brand-skill">Jee Brand ↗</a><a href="https://github.com/jigongxian900-dotcom/jee-ppt-skill">Jee PPT ↗</a><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill">Jee Charts ↗</a></nav></footer>
+</div>
+<dialog id="viewer" aria-label="作品大图"><div class="line"><span id="vtitle"></span><div class="tools"><span id="vcontrols" class="tools"></span><span class="bar"></span><button class="icon" id="exit" aria-label="关闭大图"><svg aria-hidden="true"><use href="#close"/></svg></button></div></div><div class="imagebox"><img id="large" alt="" tabindex="0" role="button" aria-label="切换原始尺寸" aria-pressed="false"></div></dialog>
+<script src="collection.js"></script>
+</body>
+</html>

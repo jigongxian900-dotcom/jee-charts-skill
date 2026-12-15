@@ -96,7 +96,7 @@
     $('#prev').disabled = i===0;
     $('#next').disabled = i===scenes.length-1;
     for(const button of pageTurns) button.disabled = button.dataset.action==='prev' ? i===0 : i===scenes.length-1;
-    history.replaceState(null,'','#'+(i+1));
+    if(window.top===window)history.replaceState(null,'','#'+(i+1));
     if (change) stage.dispatchEvent(new CustomEvent('jee:after-page', {detail:change}));
     playMotion(scene);
     schedule();
@@ -205,6 +205,7 @@
     if(button.hasAttribute('data-variant')){setVariant(button);return;}
     const action=button.dataset.action;
     if(action==='prev'||action==='next'){closePlayback();show(current+(action==='next'?1:-1));}
+    if(action==='still'){closePlayback();scenes[current].classList.remove('moving');}
     if(action==='replay'){closePlayback();playMotion(scenes[current]);}
     if(action==='overview')openGallery();
     if(action==='sources'&&sources){closePlayback();sources.showModal();}

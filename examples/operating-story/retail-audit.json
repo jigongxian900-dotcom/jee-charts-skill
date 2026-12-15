@@ -1,0 +1,109 @@
+{
+  "format": "report",
+  "title": "四区门店整改验收",
+  "operatingStory": {
+    "measure": "整改验收",
+    "unit": "项",
+    "scope": "4—7月 · 四片区 · 经营演示，全部为模拟数据",
+    "comparable": true,
+    "coverage": "complete",
+    "rows": [
+      {
+        "period": "2026-04",
+        "group": "城东",
+        "actual": 35,
+        "plan": 40
+      },
+      {
+        "period": "2026-05",
+        "group": "城东",
+        "actual": 46,
+        "plan": 44
+      },
+      {
+        "period": "2026-06",
+        "group": "城东",
+        "actual": 51,
+        "plan": 46
+      },
+      {
+        "period": "2026-07",
+        "group": "城东",
+        "actual": 49,
+        "plan": 48
+      },
+      {
+        "period": "2026-04",
+        "group": "城南",
+        "actual": 30,
+        "plan": 38
+      },
+      {
+        "period": "2026-05",
+        "group": "城南",
+        "actual": 34,
+        "plan": 40
+      },
+      {
+        "period": "2026-06",
+        "group": "城南",
+        "actual": 31,
+        "plan": 44
+      },
+      {
+        "period": "2026-07",
+        "group": "城南",
+        "actual": 28,
+        "plan": 45
+      },
+      {
+        "period": "2026-04",
+        "group": "城西",
+        "actual": 43,
+        "plan": 39
+      },
+      {
+        "period": "2026-05",
+        "group": "城西",
+        "actual": 42,
+        "plan": 40
+      },
+      {
+        "period": "2026-06",
+        "group": "城西",
+        "actual": 42,
+        "plan": 42
+      },
+      {
+        "period": "2026-07",
+        "group": "城西",
+        "actual": 45,
+        "plan": 44
+      },
+      {
+        "period": "2026-04",
+        "group": "城北",
+        "actual": 37,
+        "plan": 37
+      },
+      {
+        "period": "2026-05",
+        "group": "城北",
+        "actual": 42,
+        "plan": 41
+      },
+      {
+        "period": "2026-06",
+        "group": "城北",
+        "actual": 39,
+        "plan": 43
+      },
+      {
+        "period": "2026-07",
+        "group": "城北",
+        "actual": 47,
+        "plan": 46
+      }
+    ]
+  }
+}

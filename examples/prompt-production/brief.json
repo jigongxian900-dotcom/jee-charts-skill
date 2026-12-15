@@ -1,0 +1,97 @@
+{
+  "destination": "projection",
+  "question": "最近七天应先复核哪个组？",
+  "source": "source.json",
+  "facts": {
+    "south": {
+      "at": "/areas/0/timely",
+      "value": 36,
+      "unit": "单",
+      "unitAt": "/unit",
+      "identity": [
+        {
+          "at": "/areas/0/name",
+          "equals": "南"
+        }
+      ]
+    },
+    "southTotal": {
+      "at": "/areas/0/total",
+      "value": 45,
+      "unit": "单"
+    },
+    "north": {
+      "at": "/areas/1/timely",
+      "value": 32,
+      "unit": "单",
+      "unitAt": "/unit",
+      "identity": [
+        {
+          "at": "/areas/1/name",
+          "equals": "北"
+        }
+      ]
+    },
+    "northTotal": {
+      "at": "/areas/1/total",
+      "value": 55,
+      "unit": "单"
+    },
+    "southRate": {
+      "calc": {
+        "op": "rate",
+        "inputs": [
+          "south",
+          "southTotal"
+        ]
+      },
+      "value": 80,
+      "unit": "%"
+    },
+    "northRate": {
+      "calc": {
+        "op": "rate",
+        "inputs": [
+          "north",
+          "northTotal"
+        ],
+        "decimals": 1
+      },
+      "value": 58.2,
+      "unit": "%"
+    }
+  },
+  "pages": [
+    {
+      "id": "p1",
+      "question": "哪组及时率低？",
+      "scope": "W7 南北组；只有观察差异，不支持原因推断。",
+      "refs": [
+        "southRate",
+        "northRate"
+      ],
+      "chartTask": {
+        "intent": "rank",
+        "rows": [
+          {
+            "label": "南",
+            "actual": "southRate"
+          },
+          {
+            "label": "北",
+            "actual": "northRate"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "question": "该去核对哪些原始数量？",
+      "scope": "仅北组；未给目标，不判断达成。",
+      "refs": [
+        "north",
+        "northTotal"
+      ]
+    }
+  ]
+}

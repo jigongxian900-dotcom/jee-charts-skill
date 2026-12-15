@@ -1,0 +1,36 @@
+{
+  "scope": "模拟烘焙连锁订货额",
+  "unit": "万元",
+  "rows": [
+    {
+      "month": "2026-01",
+      "status": "observed",
+      "actual": 69,
+      "target": 85
+    },
+    {
+      "month": "2026-02",
+      "status": "observed",
+      "actual": 74,
+      "target": 87
+    },
+    {
+      "month": "2026-03",
+      "status": "observed",
+      "actual": 92,
+      "target": 90
+    },
+    {
+      "month": "2026-04",
+      "status": "observed",
+      "actual": 96,
+      "target": 92
+    },
+    {
+      "month": "2026-05",
+      "status": "future",
+      "actual": null,
+      "target": 98
+    }
+  ]
+}

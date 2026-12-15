@@ -1,0 +1,18 @@
+.jp-water,.jp-dual{--loss:#99472f;--gain:#256d55;--flat:#53676a;--zero:#8da4a4;--total:#344e50;font-variant-numeric:tabular-nums;padding:4px 0 1px}
+.jp-key{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:#47615d;margin:2px 0 5px}.jp-key b{color:#214846;font-size:12px}
+.jp-water-grid,.jp-grid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));text-align:center}.jp-step,.jp-point{min-width:0;display:grid;justify-items:center}.jp-lift,.jp-mini{width:100%;position:relative;height:clamp(66px,11vw,113px);background:transparent}
+.jp-lift::before,.jp-mini::before{content:"";position:absolute;width:100%;bottom:var(--zero,50%);border-top:1px solid #a1b2ad;left:0}
+.jp-lift i{position:absolute;width:44%;left:28%;bottom:var(--low);height:var(--span);border-radius:1px}
+.jp-lift i.is-zero{height:1px}.jp-lift i.total{background:var(--total)}
+.jp-lift em{position:absolute;left:72%;width:56%;bottom:var(--edge);border-top:1px dashed #819a93;z-index:1}
+.jp-step strong,.jp-point b{font-size:13px;font-weight:750}.jp-step small,.jp-date{font-size:11px;color:#355651}
+.jp-step .loss,.jp-point.loss b{color:#873e28}.jp-step .gain,.jp-point.gain b{color:#205d49}.jp-lift .loss,.jp-point.loss i{background:var(--loss)}.jp-lift .gain,.jp-point.gain i{background:var(--gain)}.jp-lift .flat,.jp-point.flat i{background:var(--flat)}
+.jp-track+.jp-track{margin-top:10px}.jp-mini{height:52px}.jp-mini i{position:absolute;width:36%;max-width:30px;left:50%;transform:translateX(-50%);height:var(--size)}
+.jp-point.gain i{bottom:50%}.jp-point.loss i{top:50%}.jp-date{border-top:1px solid #ced9d2;padding-top:3px;font-weight:700}.jp-dual-block+.jp-dual-block{margin-top:16px}
+.jr-matrix .peak{box-shadow:inset 0 0 0 1.5px currentColor}
+.jr-editorial[data-edition=diagnosis] h1{font-size:clamp(31px,4vw,60px);max-width:22em;text-wrap:balance}.jr-editorial[data-edition=diagnosis] .hero-body{grid-template-columns:1fr;gap:0}.jr-editorial[data-edition=diagnosis] .editorial-lede-stat{display:none}
+.jr-editorial[data-edition=diagnosis] .chapter h2{text-wrap:balance;font-size:clamp(23px,3.1vw,35px)}.jr-editorial[data-edition=diagnosis] .jr-matrix td{font-size:clamp(10px,1.3vw,13px)}
+@media screen and (max-width:570px){.jp-step strong,.jp-point b{font-size:11px}.jp-step small,.jp-date{font-size:10px}.jp-mini{height:42px}.jp-key{font-size:10px}}
+@media print{.jp-water,.jp-dual{print-color-adjust:exact;-webkit-print-color-adjust:exact}.jp-lift{height:23mm}.jp-mini{height:10mm}}
+
+.jr-editorial .editorial-lede-stat.is-positive b{color:var(--positive)}

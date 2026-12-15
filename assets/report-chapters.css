@@ -86,3 +86,5 @@
   .longform :is(.doc-prose,.doc-table,.doc-evidence){break-inside:avoid}
   .longform .doc-chapter-head{break-after:avoid}
 }
+
+.jr-chapter-lead{display:flex;align-items:baseline;gap:12px;margin:10px 0 18px;padding:7px 0;border-bottom:1px solid currentColor;font-size:.95em}.jr-chapter-lead a{flex:none;font-weight:700}@media print{.jr-chapter-lead{break-inside:avoid}}

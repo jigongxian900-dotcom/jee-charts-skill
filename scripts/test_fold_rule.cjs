@@ -1,0 +1,16 @@
+'use strict';
+const A=require('node:assert/strict'),{assemble}=require('./build_evidence_deck.cjs'),{facts,span}=require('./fold-rule.cjs');
+const d={metric:'准时率',yes:'准时',no:'未准时',base:'应交',unit:'件',target:90,entities:['北站','南站'],periods:['一','二','三'],counts:[[[9,10],[18,20]],[[8,10],[20,20]],[[7,10],[20,20]]]};
+let plan={dataset:d,source:'来源：模拟',title:'示例',style:'fold-rule',projection:true,pages:[{question:'locate',topic:'对照',title:'北站末期低于目标',action:'先核北站明细。'}]};
+const h=assemble(plan);A.match(h,/data-benchmark="90"/);A.match(h,/data-first="90"/);A.match(h,/data-last="70"/);A.match(h,/−20 个百分点/);A.doesNotMatch(h,/class="dominant|class="headline-data/);A.deepEqual(facts(d).last,[27,30]);A.equal(facts(d).focus.nm,'北站');A.deepEqual(span([89,90,94]).every(Number.isFinite),true);
+A.throws(()=>assemble({...plan,dataset:{...d,counts:[[[0,0]]]}}));A.throws(()=>assemble({...plan,pages:[{...plan.pages[0],question:'cause'}]}));
+let wide=assemble({...plan,pages:[{...plan.pages[0],layout:'wide'}]});A.match(wide,/data-composition="wide"/);
+let trend=assemble({...plan,pages:[{...plan.pages[0],question:'crossing'}]});A.match(trend,/data-week="2" data-rate="90"/);
+const allGreen={...d,target:70,entities:['北京','广州'],counts:[[[7,10],[10,10]],[[8,10],[10,10]],[[9,10],[10,10]]]};
+const auto={...plan,dataset:allGreen,pages:[{...plan.pages[0],title:'两站均达标',action:'按期跟踪。',question:undefined,claim:{scope:'entities',compare:'threshold'}}]};
+A.match(assemble(auto),/全站过线/);A.doesNotMatch(assemble(auto),/低于目标/);A.equal(facts(allGreen).focus.nm,'北京');A.match(assemble(auto),/data-benchmark="70"/);A.match(assemble(auto),/\+20 个百分点/);
+A.throws(()=>assemble({...auto,pages:[{...auto.pages[0],question:'crossing'}]}));A.throws(()=>assemble({...auto,pages:[{...auto.pages[0],claim:{scope:'entities',compare:'cause'}}]}));
+const perfect={...allGreen,counts:[[[10,10],[10,10]],[[10,10],[10,10]],[[10,10],[10,10]]]};
+const perfectPage=assemble({...plan,dataset:perfect,pages:[{...plan.pages[0],question:'crossing',title:'两站均足额完成',action:'按期跟踪。'}]});
+A.match(perfectPage,/全网无未准时/);A.doesNotMatch(perfectPage,/NaN|0 \/ 0/);
+console.log('Fold-rule contract, data, route selection, both compositions, and opt-in HTML checks passed.');

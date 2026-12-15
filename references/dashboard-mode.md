@@ -15,7 +15,7 @@
 
 ## 离线联动看板
 
-读者要比较两年或两期时，用就绪数据生成一份离线联动 HTML。先对账两期总量与分项。点月份时保留整段走势，同时更新指标、构成和明细。点类别时保留其他类别作为参照。两期原值、差额、完整范围和导出参数由同一份记录计算。[两期联动作品](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/latest/port-of-los-angeles-dashboard.html)
+读者要比较两年或两期时，用就绪数据生成一份离线联动 HTML。先对账两期总量与分项。点月份时保留整段走势，同时更新指标、构成和明细。点类别时保留其他类别作为参照。两期原值、差额、完整范围和导出参数由同一份记录计算。[两期联动作品](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/latest/port-of-los-angeles-dashboard.html)
 
 需要持续刷新或账户权限时，接入可用的工作台制作能力。复用已有指标定义、颜色语义与选择动作。
 

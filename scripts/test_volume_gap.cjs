@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),x=require('./render_volume_gap.cjs'),s=require('../examples/professional-reports/volume-gap.json');
+const d=x.diagnose(s.managementLedger);
+assert.deepEqual(d.top.map(r=>r.label),['城市旗舰']);assert.deepEqual(d.lowest.map(r=>r.label),['校园店']);assert.deepEqual(d.loci,[{group:'校园店',month:'10 月',v:-41}]);assert.equal(d.total.actual,1621);assert.equal(d.total.target,1703);assert.equal(d.total.delta,-82);assert.equal(d.distinct,true);
+const flip=structuredClone(s.managementLedger);for(const q of flip.periods){q.rows[0][1]=q.rows[0][0]-45;q.rows[1][1]=q.rows[1][0]+5};const e=x.diagnose(flip);assert.equal(e.lowest[0].label,'城市旗舰');assert.equal(e.distinct,false);
+const tie=structuredClone(s.managementLedger);for(const q of tie.periods)for(const r of q.rows)r[1]=r[0];const z=x.diagnose(tie);assert.equal(z.total.delta,0);assert.deepEqual(z.lowest,[]);assert.ok(!x.render(tie).includes('NaN'));tie.periods[0].rows[0][1]=null;assert.throws(()=>x.diagnose(tie));console.log('Volume/gap: rank divergence, role reversal, all on plan and missing-data rejection');

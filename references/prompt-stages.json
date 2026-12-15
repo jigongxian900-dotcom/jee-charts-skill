@@ -1,0 +1,66 @@
+{
+  "analysis": {
+    "instruction": "回答这一页的问题，而不是把来源概括一遍。先对齐窗口、对象、单位和分母，从原值找反例；缺报与零分开。分清可观察变化与待证原因，把可能改变行动的证据缺口留下。",
+    "fields": [
+      "claim",
+      "counterexample",
+      "boundary",
+      "missing"
+    ],
+    "refs": [
+      "references/evidence-decisions.md",
+      "references/data-story-and-insights.md"
+    ]
+  },
+  "chart": {
+    "instruction": "从读者要辨认的关系出发，给出首选、可成立的备选和弃用理由。说明原值如何映射到轴、半径或位置、是否共尺、基准与缺口；回答不同问题才能组合多图。数据条件不够时退回原值表，不为新颖换图。",
+    "fields": [
+      "primary",
+      "alternative",
+      "mapping",
+      "rejectedReason"
+    ],
+    "refs": [
+      "references/operating-chart-match.md",
+      "references/chart-choice.md"
+    ]
+  },
+  "design": {
+    "instruction": "把本页最关键读数做成第一眼的落点，确定直接标值、参照物、对齐和留白；固定整套语义配色与字阶，具体构图由本页问题决定。用标签或线型作第二重编码，不用色彩单独表达；装饰不得经过读数区域。",
+    "fields": [
+      "focalPoint",
+      "encoding",
+      "labels",
+      "fallback"
+    ],
+    "refs": [
+      "references/color-system.md",
+      "references/art-direction.md"
+    ]
+  },
+  "compose": {
+    "instruction": "按本页问题把判断、主证、反例、核查动作排出先后。删去只重复标题或主图的数字卡。必要时编排多幅共轴证据；图与原表分别服务判断和精确核对。输出既有渲染器的计划，不生成截图替代数量几何。",
+    "fields": [
+      "order",
+      "mainEvidence",
+      "reading",
+      "actionBoundary"
+    ],
+    "refs": [
+      "references/composition-reasoning.md"
+    ]
+  },
+  "review": {
+    "instruction": "不要按提示词或自评给分。拿冻结原值和最终尺寸的实渲看图：遮住标题辨对象、差距和基准；核分子分母、端点与印出的数，对照反例、行动范围与跨页读序。写出原值 / 绘值 / 尺度 / 偏差 / 被遮挡标签；缺图或量尺不能证明时留待核，不算通过。",
+    "fields": [
+      "sourceCheck",
+      "geometryCheck",
+      "readback",
+      "disposition"
+    ],
+    "refs": [
+      "references/figure-proof.md",
+      "references/production-gate.md"
+    ]
+  }
+}

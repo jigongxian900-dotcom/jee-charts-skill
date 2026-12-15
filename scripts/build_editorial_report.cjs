@@ -1,10 +1,10 @@
-
 'use strict';
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const charts = require('./editorial-charts.cjs');
+const management=require('./management-layers.cjs');
 const {projectedPair,referenceTable} = require('./briefing-figures.cjs');
 const {linkedPeriod} = require('./linked-period.cjs');
 const evidence = require('./build_evidence_shapes.cjs');
@@ -140,7 +140,13 @@ function comparisonTotals(f) {
     '<div><dt>'+h(label)+'</dt><dd><strong>'+h(value)+'</strong><span>'+h(unit)+'</span></dd></div>').join('')+'</dl>';
 }
 function plate(f, role='', sideCaption=false, showTotals=false) {
+  if(f.kind==='operatingChronology'||f.kind==='operatingContribution'){
+    const o=require('./operating-story.cjs');
+    return f.kind==='operatingChronology'?o.chronology(f):o.contribution(f);
+  }
+  if(management.kinds.includes(f.kind))return management.exhibit(f,f.ledger);
   const classes = role.split(' ').filter(v=>['span-4','span-5','span-6','span-7','span-8','feature','tonal','offset','tall'].includes(v));
+  if(f.kind==='rateBreadth') return require('./rate-breadth.cjs').draw({...f,source:f.evidenceSource??f.source},{id:f.id,roleClass:['ed-figure',...classes].join(' '),host:'report',headingId:f.breadthHeadingId,sourceHref:f.breadthCredit,includeStyle:false});
   const title='<h2>'+h(f.title)+'</h2>';
   const unit=[f.measure,f.unit].filter(Boolean).join(' · ');
   const note=f.note?'<p class="figure-note">'+h(f.note)+'</p>':'';
@@ -186,6 +192,8 @@ function table(input, heading) {
     '</tbody></table></div></section>';
 }
 function resolveFigures(p){
+  if(p.figures?.some(figure=>figure.kind==='rateBreadth'&&figure.comparisonGroup!==undefined))
+    p={...p,figures:require('./rate-breadth.cjs').align(p.figures)};
   if(!p.figures?.some(figure=>figure.kind==='fromQuestion'))return p;
   const {resolveQuestionFigure}=require('./question-figure.cjs');
   return {...p,figures:p.figures.map(figure=>resolveQuestionFigure(figure,p.comparisonTables))};
@@ -221,6 +229,9 @@ function reportOrder(p,figures) {
   return order;
 }
 function build(p, {reviewSourceHash} = {}) {
+  if(p.capacityAnalysis!==undefined)return require('./capacity-analysis.cjs').build(p);
+  if(p.changeAndMix!==undefined)return require('./change-and-mix.cjs').build(p);
+  if(p.operatingStory!==undefined)p=require('./operating-story.cjs').prepare(p);
   const longform=p.chapters!==undefined;
   if(longform)assert.ok(p.format==='report'&&!p.single&&!p.order,'Use the continuous report preset and a chapter plan');
   if(p.openingLayout!==undefined)assert.ok(longform&&p.openingLayout==='wide-evidence'&&p.heroChart,
@@ -228,7 +239,7 @@ function build(p, {reviewSourceHash} = {}) {
   if(!longform&&require('./comparison-editions.cjs').matches(p,'report'))return require('./comparison-editions.cjs').report(p);
   assert.ok(formats.has(p.format),'Choose a fixed page preset');
   assert.ok(!('width' in p || 'height' in p),'Use a page preset');
-  p=resolveFigures(p);
+  p=resolveFigures(management.bind(p));
   const primary=p.figures?.find(f=>f.id===p.heroChart);
   const review=reviewSourceHash!==undefined;
   if(review) assert.ok(primary&&/^[a-f\d]{64}$/.test(reviewSourceHash),'Review requires a named primary figure and source hash');
@@ -245,6 +256,17 @@ function build(p, {reviewSourceHash} = {}) {
     const form = f.form==='auto' || (!f.form && evidenceSpread && f.readingFocus) ? figureFormChoices(f,styleId)[0] : f.form;
     return [f.id,{...f,form}];
   }));
+  // The action lives inside the evidence, including an exported crop.
+  // A chapter that leads with it should not repeat it as a second headline.
+  const breadthChapters = new Map();
+  if(longform && Array.isArray(p.chapters))for(const chapter of p.chapters){
+    const lead=chapter?.blocks?.[0];
+    if(lead?.type!=='evidence'||lead.refs?.length!==1)continue;
+    const figure=figures.get(lead.refs[0]);
+    if(figure?.kind!=='rateBreadth')continue;
+    figure.breadthHeadingId='chapter-'+chapter.id+'-title';
+    breadthChapters.set(chapter.id,require('./rate-breadth.cjs').model(figure).action);
+  }
   const layout = p.layout||'standard';
   const readingArticle=layout==='reading-article';
   if(readingArticle){
@@ -294,9 +316,18 @@ function build(p, {reviewSourceHash} = {}) {
     p.periodComparison?'':summary(p);
   const document=longform?require('./report-chapters.cjs').renderChapters(p.chapters,p.sources,(id,cite)=>{
     const figure=figures.get(id);
+    if(figure?.kind==='rateBreadth'&&figure.source){
+      cite(figure.source,figure.locator); // validate source, even though the link is inline
+      figure.breadthCredit='#doc-source-'+figure.source;
+      const credit=p.sources.find(s=>s.id===figure.source);
+      figure.evidenceSource=figure.evidenceSource||credit.label;
+      if(figure.locator&&!figure.evidenceSource.includes(figure.locator))
+        figure.evidenceSource+=' · '+figure.locator;
+      return insert(id,'feature');
+    }
     const html=insert(id,'feature');
     return html+(figure.source?'<p class="doc-source">'+cite(figure.source,figure.locator)+'</p>':'');
-  },block=>'<div class="table-scroll">'+referenceTable(block,'ed-table lookup-values')+'</div>'):null;
+  },block=>'<div class="table-scroll">'+referenceTable(block,'ed-table lookup-values')+'</div>',breadthChapters):null;
   assert.equal(used.size,figures.size,'Include each figure in the reading plan');
   const src = /^https?:[/][/]/.test(p.source||'')?p.source:'';
   if(p.direction)assert.ok(directions.has(p.direction),'Choose a known editorial direction');
@@ -304,7 +335,7 @@ function build(p, {reviewSourceHash} = {}) {
     ['monthly','weekly','dashboard','brief'].includes(layout) ? 'overview' :
     ['story','journal','annual','almanac'].includes(layout) ? 'narrative' :
     ['research','collage','people','poster'].includes(layout) ? 'feature' : 'standard';
-  const body='<main class="edition'+(longform?' longform doc-business':'')+(p.single?' single':'')+(evidenceSpread?' jee-evidence-spread':'')+'"><header class="masthead">'+(anonymous?'':'<a class="signature" href="#" aria-label="见数，回到开头">见数</a>')+
+  const body='<main class="edition'+(longform?' longform doc-business':'')+(p.operatingRhythm?' op-edition':'')+(p.single?' single':'')+(evidenceSpread?' jee-evidence-spread':'')+'"><header class="masthead">'+(anonymous?'':'<a class="signature" href="#" aria-label="见数，回到开头">见数</a>')+
     '<span class="mast-tools mast-label">'+h(p.chapter||'')+'</span>'+textControl()+'</header>'+
     '<div class="hero"'+(p.openingLayout?' data-doc-opener="wide-evidence"':'')+'><div class="hero-copy"'+(review?' data-draft-region="copy"':'')+'>'+ (p.scope&&p.scope!==p.chapter?'<p class="scope">'+h(p.scope)+'</p>':'')+
     '<h1>'+headline(p.title,p.figures||[],p.titlePhrases)+'</h1>'+
@@ -318,6 +349,7 @@ function build(p, {reviewSourceHash} = {}) {
     .some(mark=>body.includes(mark));
   return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<title>'+h(p.title)+(anonymous?'':' · 见数')+'</title><style>'+faces+'\n'+evidence.style+'\n'+css+(p.direction?directionStyles:'')+'\n'+formsCss+
+    (body.includes('data-management-figure')?asset('management-layers.css'):'')+
     (body.includes('data-axis-transition')?asset('axis-transition.css'):'')+
     (body.includes('data-rank-timeline')?asset('rank-timeline.css'):'')+
     (edition||readingArticle?'\n'+editionStyles:'')+(identity?asset('jee-identity.css'):'')+
@@ -327,7 +359,7 @@ function build(p, {reviewSourceHash} = {}) {
     (stages?'\n'+asset('evidence-stage.css'):'')+
     (kpis?'\n'+asset('report-kpi.css'):'')+
     (usesPeriodReview?'\n'+asset('period-review.css'):'')+
-    (longform?'\n'+asset('report-chapters.css'):'')+
+    (longform?'\n'+asset('report-chapters.css'):'')+(p.figures?.some(f=>f.kind==='rateBreadth')?'\n'+asset('rate-breadth.css'):'')+(p.operatingRhythm?'\n'+asset('operating-story.css'):'')+
     '\n:root{'+(identity&&!style&&!p.palette&&!p.direction?jee.identityTokens:themeVars(p.palette||p.direction||style?.palette||(readingArticle?'ink-research':editions[edition]?.palette)||'ink-research'))+'}</style></head><body data-format="'+p.format+
     '"'+(identity?' data-identity="jee"':'')+(style?' data-report-style="'+styleId+'"':'')+' data-layout="'+h(layout)+'" data-direction="'+h(p.direction||'')+'" data-edition="'+h(edition)+'" data-composition="'+composition+'" data-letter="standard">'+body+'<script type="application/json" id="source-data">'+
     JSON.stringify(p).replaceAll('<','\\u003c')+'</script>'+

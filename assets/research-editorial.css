@@ -1,0 +1,45 @@
+/* 同一证据序列在三种阅读顺序中的试稿。研究报告独立作用域。 */
+body[data-edition]:not([data-edition="classic"]){--on:#153c39;--contrast:#91442d;--positive:#246452;--rule:#b6cbc2;color:#20332f;background:#fcfcf7}
+[data-edition]:not([data-edition="classic"]) .hero-in,
+[data-edition]:not([data-edition="classic"]) main,
+[data-edition]:not([data-edition="classic"]) nav{max-width:1050px}
+[data-edition]:not([data-edition="classic"]) .eyebrow{border-top:5px solid var(--on);font-weight:650;color:var(--on)}
+[data-edition]:not([data-edition="classic"]) .hero dd{font-family:Georgia,serif}
+[data-edition]:not([data-edition="classic"]) .chapter{border-top:1px solid var(--rule)}
+[data-edition]:not([data-edition="classic"]) .chapter-head{display:grid;grid-template-columns:minmax(50px,.18fr) minmax(0,1fr);gap:14px;align-items:baseline;margin-bottom:9px}
+.chapter-flag{display:flex;align-items:baseline;gap:7px;color:var(--on);border-left:3px solid var(--on);padding-left:7px;font-size:12px;font-weight:700;letter-spacing:.03em}.chapter-flag span:first-child{font:700 22px/1 Georgia}
+[data-edition]:not([data-edition="classic"]) .ev-label{border-color:var(--rule)}
+[data-edition]:not([data-edition="classic"]) .ev-label small{color:var(--on)}
+[data-edition]:not([data-edition="classic"]) .v5-bars,[data-edition]:not([data-edition="classic"]) .v5-effects{--blue:#315956;--pos:#246452;--neg:#91442d}
+.reading-brief{border-block:1px solid var(--rule);margin:12px 0 15px;font-size:13px;break-inside:avoid}
+.reading-brief-head,.reading-row{display:grid;grid-template-columns:minmax(66px,.54fr) minmax(110px,1fr) minmax(144px,1.8fr);column-gap:12px;align-items:baseline;padding:6px 0}
+.reading-brief-head{color:var(--on);font-size:12px}
+.reading-brief-head span{grid-column:2/4}
+.reading-row{border-top:1px solid #dbe6de}
+.reading-row p{margin:0!important;font-size:12px}.reading-num{display:flex;flex-wrap:wrap;gap:0 10px;font-variant-numeric:tabular-nums;font-size:12px}.reading-num b{font-variant-numeric:tabular-nums}.reading-num b.neg{color:var(--contrast)}.reading-num b.pos{color:var(--positive)}
+.archive-slice h3{color:var(--on);font-size:14px;margin:12px 0 3px;break-after:avoid-page}.archive-slice h3 span{font-weight:500;margin-left:12px;color:#475e57}
+[data-edition="audit"] .hero dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-edition="audit"] .hero dl div{display:flex;gap:12px;align-items:baseline}
+[data-edition="audit"] .hero dd{font-size:clamp(16px,3vw,28px)}
+@media screen and (max-width:640px){[data-edition]:not([data-edition="classic"]) .chapter-head{display:block}.reading-brief-head,.reading-row{grid-template-columns:minmax(54px,.35fr) minmax(0,1fr);gap:4px 8px}.reading-row p{grid-column:2}.reading-brief-head span{grid-column:2}.chapter-flag span:first-child{font-size:17px}}
+@media print{[data-edition]:not([data-edition="classic"]) .hero-in,[data-edition]:not([data-edition="classic"]) main{max-width:none}[data-edition]:not([data-edition="classic"]) .chapter-head{grid-template-columns:110px 1fr;gap:8px}.reading-brief,.reading-row{break-inside:avoid}.archive-slice{break-inside:avoid-page}.archive-slice .table{overflow:visible}.archive-slice + .archive-slice{break-before:page}.reading-brief{margin:7px 0}.reading-brief-head,.reading-row{padding:4px 0}}
+
+@media print{body[data-edition]:not([data-edition=classic]) #action{break-inside:avoid-page}}
+/* 三套独立读法，数字、字体与刻度角色保留共同语法。 */
+.dispatch{border-block:1px solid #aac3b3;display:grid;grid-template-columns:minmax(120px,.27fr) minmax(0,1fr);gap:18px;align-items:stretch;margin:10px 0 16px;break-inside:avoid}
+.dispatch-lead{border-left:5px solid #1b4c43;padding:10px 0 8px 12px;display:flex;flex-direction:column;gap:6px;color:#215649}
+.dispatch-lead span{font-size:10px;letter-spacing:.08em}.dispatch-lead strong{font-size:22px;font-weight:700;line-height:1.28}.dispatch-lead a{font-size:11px;color:#215649}
+.dispatch .reading-brief{border:0;margin:0}.dispatch .reading-row{padding:4px 0}
+[data-edition="evidence"] main{max-width:1120px}
+[data-edition="evidence"] .proof-led{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,.94fr);gap:18px;align-items:start}
+[data-edition="evidence"] .proof-figures{min-width:0}
+[data-edition="evidence"] .proof-copy{border-left:2px solid #a4beae;padding-left:13px;font-size:14px}
+[data-edition="evidence"] .proof-copy .reading-row,[data-edition="evidence"] .proof-copy .reading-brief-head{grid-template-columns:1fr}
+[data-edition="evidence"] .proof-copy .reading-brief-head span{grid-column:1}
+.audit-lead{border:1px solid #a4bcad;padding:8px 12px;margin:12px 0;color:#204a3f;break-inside:avoid}.audit-lead p{font-size:13px}
+[data-edition="audit"] .archive-slice{border-top:3px double #709484}
+@media screen and (max-width:780px){[data-edition="evidence"] .proof-led{display:block}.proof-copy{margin:10px 0}}
+@media screen and (max-width:640px){.dispatch{display:block}.dispatch-lead{padding:6px 0 6px 10px;flex-direction:row;align-items:baseline;flex-wrap:wrap}.dispatch-lead strong{font-size:16px}.dispatch-lead a{margin-left:auto}}
+@media print{.dispatch{grid-template-columns:110px minmax(0,1fr);gap:8px;margin:5px 0 8px}.dispatch-lead strong{font-size:15px}.dispatch-lead a{display:none}.dispatch .reading-brief{font-size:10px}.dispatch .reading-row p{font-size:9px}.dispatch .reading-num{font-size:9px}.dispatch .reading-row{grid-template-columns:40px 114px 1fr;gap:6px;padding:3px 0}[data-edition="evidence"] .proof-led{display:block}[data-edition="evidence"] .proof-copy{font-size:10pt}[data-edition="audit"] #annex{break-before:auto}}
+
+@media print{body[data-edition]:not([data-edition=classic]){background:white}.dispatch .reading-row p{font-size:10px}.dispatch .reading-num,.dispatch .reading-brief-head{font-size:10px}.dispatch .reading-row{grid-template-columns:42px 117px 1fr}}

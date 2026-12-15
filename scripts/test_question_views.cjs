@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {model,render}=require('./question-views.cjs');
+const src=require('../examples/question-figure/goal-views-example.json');
+const m=model(src);
+assert.equal(m.reconciled,true);assert.equal(m.net,-30);
+assert.deepEqual(m.rows.map(r=>r.delta),[-25,5,-10]);assert.equal(m.rows[0].rate,.6875);
+const html=render(m);assert.match(html,/商场店达成率最低：68.75%/);assert.match(html,/商场店缺口最大：25 万元/);assert.match(html,/街边店实绩最高：65 万元/);
+const zero=model({...src,whole:[130,70],rows:[['A',0,10],['B',130,60]]});
+assert.equal(zero.rows[0].rate,null);assert.equal(zero.rows[0].delta,10);
+const miss=model({...src,rows:[['A',80,null],...src.rows.slice(1)]});assert.equal(miss.reconciled,false);assert.equal(miss.rows[0].delta,null);
+assert.throws(()=>model({...src,rows:[['A',5,-2],src.rows[1]]}),/nonnegative/);assert.doesNotMatch(html,/<script src|https?:/);
+const tied=model({...src,whole:[120,100],rows:[['A',60,50],['B',60,50]]});assert.match(render(tied),/A、B实绩最高/);
+console.log('Verified same input, mixed signs, missing vs zero target, reconciliation, ties, and distinct question-led readings.');

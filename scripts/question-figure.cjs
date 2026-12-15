@@ -221,6 +221,13 @@ function resolveQuestionFigure(figure,tables){
 if(require.main===module){
   try{
     const [file,intent,flag,...extra]=process.argv.slice(2);
+    if(file&&intent==='auto'&&!extra.length&&(flag===undefined||flag==='--html')){
+      const x=JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
+      const r=require('./pair-viz.cjs').draw(x);
+      assert.ok(r.route.id.startsWith('c25-'),'auto requires a C25 question and its two-period source');
+      if(flag==='--html')process.stdout.write(require('./c25-page.cjs').single(r)); else process.stdout.write(JSON.stringify(r,null,2)+'\n');
+      return;
+    }
     assert.ok(file&&intents.includes(intent)&&!extra.length&&(flag===undefined||flag==='--figure'),
       'node scripts/question-figure.cjs source.json <'+intents.join('|')+'> [--figure]');
     const result=chooseFigure(JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')),intent);

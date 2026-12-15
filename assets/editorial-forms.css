@@ -340,7 +340,7 @@
   [data-rate-sequence="playing"] .growth-compare .track::before{animation:bar-reading 160ms ease-out 150ms both}
   [data-rate-sequence="playing"] .growth-compare .ed-bar .bar{animation:bar-in 680ms cubic-bezier(.22,.65,.25,1) 310ms both}
   [data-rate-sequence="playing"] .growth-compare .ed-bar b{animation:bar-reading 170ms ease-out 990ms both}
-  [data-rate-sequence="playing"] .growth-compare .rate-gap{animation:rate-gap-arrival 260ms ease-out 1160ms both}
+  [data-rate-sequence="playing"] .growth-compare .rate-gap{animation:rate-gap-arrival 260ms ease-out 1320ms both}
   @keyframes rate-gap-arrival{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 }
 [data-rate-sequence="complete"] .growth-compare :is(.ed-bar,.bar,b,.rate-gap){animation:none}

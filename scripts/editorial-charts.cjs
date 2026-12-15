@@ -1,4 +1,3 @@
-
 'use strict';
 
 const assert = require('node:assert/strict');
@@ -1249,6 +1248,9 @@ Object.assign(chart,require('./editorial-forms.cjs')({h,n,svg,group,tx,dot,line,
 chart.rankConcentration=rankConcentration;
 Object.assign(chart,evidenceStages);
 function draw(f) {
+  if(f.kind==='thresholdRun')return require('./threshold-run.cjs').draw({...f,embedded:true});
+  if(f.kind==='channelEconomics')return '<style>'+require('fs').readFileSync(require('path').join(__dirname,'../assets/editorial-evidence-r2.css'),'utf8')+'</style>'+require('./editorial-evidence-r2.cjs').channelFigure(f);
+  if(f.kind==='alignedCost')return require('./aligned-cost.cjs').alignedCost({...f,rows:f.data,caption:false});
   if(f.kind==='deltaBars')return require('./briefing-encodings.cjs').deltaBars(f,{h,bar:bars});
   if(f.kind==='precisionCompare')return require('./precision-comparison.cjs').precisionComparison(f);
   if(f.kind==='axisTransition')return require('./axis-transition.cjs').axisTransition(f);

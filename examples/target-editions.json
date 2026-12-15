@@ -1,0 +1,28 @@
+{
+  "title": "最大缺口不在最大区",
+  "scope": "模拟订货数据 · 11月实际与同期目标",
+  "unit": "万元",
+  "direction": "higher",
+  "rows": [
+    {
+      "label": "西城商圈",
+      "actual": 116,
+      "target": 108
+    },
+    {
+      "label": "河东片区",
+      "actual": 52,
+      "target": 78
+    },
+    {
+      "label": "城南片区",
+      "actual": 71,
+      "target": 75
+    },
+    {
+      "label": "新开商圈",
+      "actual": null,
+      "target": 20
+    }
+  ]
+}

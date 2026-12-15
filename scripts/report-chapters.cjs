@@ -5,13 +5,13 @@ const {h}=require('./editorial-charts.cjs');
 const named=value=>typeof value==='string'&&value.trim();
 const validId=value=>typeof value==='string'&&/^[a-z][a-z0-9-]*$/.test(value);
 
-function renderChapters(chapters,sources,evidence,renderTable) {
+function renderChapters(chapters,sources,evidence,renderTable,inlineHeadings=new Map()) {
   assert.ok(Array.isArray(chapters)&&chapters.length>=2,'A continuous report needs distinct chapters');
   assert.ok(Array.isArray(sources)&&sources.length,'Give the report its sources');
   const references=new Map();
   for(const source of sources){
-    assert.ok(validId(source.id)&&!references.has(source.id)&&named(source.label)&&/^https?:\/\//.test(source.url),
-      'Each source needs a unique id, title and public URL');
+    assert.ok(validId(source.id)&&!references.has(source.id)&&named(source.label)&&(/^https?:\/\//.test(source.url)||chapters.some(c=>source.url==='#chapter-'+c.id)),
+      'Each source needs a unique id, title and public URL or known chapter anchor');
     references.set(source.id,source);
   }
   const cite=(id,locator)=>{
@@ -47,11 +47,14 @@ function renderChapters(chapters,sources,evidence,renderTable) {
   const sections=chapters.map((chapter,i)=>{
     assert.ok(validId(chapter.id)&&!seen.has(chapter.id)&&named(chapter.label)&&named(chapter.title)&&chapter.blocks?.length,
       'Each chapter needs a unique id, navigation label, title and content');
+    if(chapter.leadFrom!==undefined)assert.ok(chapter.leadFrom&&seen.has(chapter.leadFrom.chapter)&&named(chapter.leadFrom.text),'Chapter transition must cite an earlier chapter and explain why it matters');
     seen.add(chapter.id);
     const id='chapter-'+chapter.id;
-    return '<section class="doc-chapter" id="'+h(id)+'" aria-labelledby="'+h(id)+'-title"><header class="doc-chapter-head">'+
-      '<span class="doc-index">'+String(i+1).padStart(2,'0')+'</span><h2 id="'+h(id)+'-title">'+h(chapter.title)+'</h2>'+
-      '</header>'+chapter.blocks.map(blockHtml).join('')+'</section>';
+    const action=inlineHeadings.get(chapter.id);
+    const title=action?(action===chapter.title?'':'<span>'+h(chapter.title)+'</span>'):'<h2 id="'+h(id)+'-title">'+h(chapter.title)+'</h2>';
+    return '<section class="doc-chapter" id="'+h(id)+'" aria-labelledby="'+h(id)+'-title"><header class="doc-chapter-head'+(action?' br-chapter-label':'')+'">'+
+      '<span class="doc-index">'+String(i+1).padStart(2,'0')+'</span>'+title+
+      '</header>'+(chapter.leadFrom?'<p class="jr-chapter-lead"><a href="#chapter-'+h(chapter.leadFrom.chapter)+'">接上章</a>'+h(chapter.leadFrom.text)+'</p>':'')+chapter.blocks.map(blockHtml).join('')+'</section>';
   }).join('');
   const nav='<nav class="doc-nav" aria-label="报告章节">'+chapters.map(c=>'<a href="#chapter-'+h(c.id)+'">'+h(c.label)+'</a>').join('')+
     '<a href="#doc-sources">来源</a></nav>';

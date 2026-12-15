@@ -101,6 +101,7 @@ function audit(input) {
     quarterChange:base?current.quarters.map(({quarter,values},i)=>({quarter,change:compare(values,base.quarters[i].values,metrics)})):null,
     partitions:(input.partitions||[]).map(partition=>partitionFacts(partition,current,base,metrics)),
     bridge:volumeAndRate(input.volumeAndRate,current,base,metrics),
+    ...(input.operatingWindow?{operatingWindow:require("./operating-window.cjs").operatingWindow(input.operatingWindow,current,base,metrics)}:{}),
   };
 }
 

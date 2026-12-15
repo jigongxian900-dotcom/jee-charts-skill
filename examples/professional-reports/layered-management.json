@@ -1,0 +1,123 @@
+{
+  "format": "report",
+  "layout": "annual",
+  "title": "订货低于计划，先核商场店的缺口",
+  "scope": "2026 年 9–11 月｜经营复盘",
+  "lead": "对比总额、逐月差额和分组抵消，区分影响大小与相对达成。",
+  "heroChart": "result",
+  "figures": [
+    {
+      "id": "result",
+      "kind": "managementComparison",
+      "question": "做到了多少，离目标差多少？"
+    },
+    {
+      "id": "months",
+      "kind": "managementTrend",
+      "question": "缺口集中在哪个月，还是每个月都弱？"
+    },
+    {
+      "id": "groups",
+      "kind": "managementBridge",
+      "question": "谁拉低总体，谁抵消了缺口？"
+    }
+  ],
+  "order": [
+    [
+      "@",
+      "什么时候拉开差距",
+      "逐月核对。",
+      "time"
+    ],
+    [
+      "months",
+      "feature"
+    ],
+    [
+      "@",
+      "哪些门店值得先核查",
+      "金额差决定影响大小；未核实业务原因不作归因。",
+      "segment"
+    ],
+    [
+      "groups",
+      "feature"
+    ]
+  ],
+  "managementLedger": {
+    "scope": "2026 年 9–11 月 · 同期计划/实绩",
+    "unit": "万元",
+    "source": "模拟月报台账",
+    "groups": [
+      "商场店",
+      "街边店",
+      "社区店",
+      "枢纽店"
+    ],
+    "periods": [
+      {
+        "label": "9 月",
+        "rows": [
+          [
+            80,
+            64
+          ],
+          [
+            35,
+            25
+          ],
+          [
+            95,
+            91
+          ],
+          [
+            30,
+            35
+          ]
+        ]
+      },
+      {
+        "label": "10 月",
+        "rows": [
+          [
+            70,
+            60
+          ],
+          [
+            40,
+            31
+          ],
+          [
+            90,
+            88
+          ],
+          [
+            30,
+            33
+          ]
+        ]
+      },
+      {
+        "label": "11 月",
+        "rows": [
+          [
+            85,
+            54
+          ],
+          [
+            45,
+            40
+          ],
+          [
+            100,
+            96
+          ],
+          [
+            33,
+            41
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),p=require('node:path');
+const {prepare}=require('./evidence-contracts.cjs'),{draw}=require('./pair-viz.cjs'),{render}=require('./render_long_operating_report.cjs'),{assemble}=require('./build_evidence_deck.cjs');
+const target={intent:'target',unit:'万元',viewLabel:'续约营收',orderedTime:true,neutral:true,rows:[[210,200],[223,290],[null,300],[232,270],[null,295]].map(([actual,target],i)=>({label:(i+2)+'月',actual,target,status:actual!==null?'reported':i===2?'missing':'plan-only'}))};
+const structural={intent:'contribution',readingTask:'scale-and-change',unit:'万元',neutral:true,partition:'exclusive-and-complete',periods:['2026-02','2026-03'],before:550,after:569,rows:[
+ {label:'沿海',first:302,last:310},{label:'西部',first:63,last:115},{label:'中部',first:160,last:119},{label:'新区',first:25,last:25}
+]};
+const tm=prepare('target.period',target).data;
+assert.equal(tm.rows[1].gap,-67);assert.equal(tm.rows[1].actual-tm.rows[0].actual,13);
+assert.equal(tm.rows[2].state,'missing');assert.equal(tm.rows[4].state,'plan-only');assert.equal(tm.rows[4].ratio,null);
+const sm=prepare('contribution.structure',structural).data;
+assert.equal(sm.net,19);assert.equal(sm.steps.reduce((n,r)=>n+r.delta,0),19);
+assert.equal([...sm.steps].sort((a,b)=>b.delta-a.delta)[0].label,'西部');
+assert.equal([...sm.steps].sort((a,b)=>b.last-a.last)[0].label,'沿海');
+assert.throws(()=>draw({...structural,before:549}),/reconcile/);
+assert.throws(()=>draw({...structural,partition:'unknown'}),/完整互斥/);
+assert.throws(()=>draw({...structural,beforeUnit:'家'}),/单位冲突/);
+const conflict=structuredClone(structural);conflict.rows[0].afterUnit='家';
+assert.throws(()=>draw(conflict),/单位冲突/);
+const collapsed=structuredClone(structural);collapsed.rows=collapsed.rows.map(r=>({...r,first:0,last:0}));collapsed.before=collapsed.after=0;
+assert.doesNotMatch(draw(collapsed).html,/NaN|Infinity/);
+const fig1=draw(target).html,fig2=draw(structural).html;
+assert.match(fig1,/data-v6-evidence="target.period"/);assert.match(fig2,/data-v6-evidence="contribution.structure"/);
+const data={brand:'合成案例',source:'模拟数据',scope:'两个月同范围，单位万元',rows:structural.rows.flatMap(q=>structural.periods.map((month,i)=>({month,region:q.label,planDays:20,actualDays:20,planRevenue:(i?140:125)*1e4,actualRevenue:(i?q.last:q.first)*1e4})))};
+const sections=['','trend','structure','bridge','actions','append'].map((chart,i)=>({id:'stage'+i,label:'经营记录',title:chart==='structure'?'区域规模与净变化':'续约营收证据',before:['本段只补核查口径。'],after:[],chart}));
+const report=render(data,{title:'续约营收简报',deck:'两期分区证据',sections,actions:[]});
+assert.match(report,/data-v6-evidence="target.period"/);assert.match(report,/data-v6-evidence="contribution.structure"/);
+assert.match(report,/data-group="西部" data-first="63" data-last="115" data-delta="52"/);
+const d={title:'续约营收检查',projection:true,source:{kind:'fixture',label:'模拟案例',note:'两张图使用各自明确期间和范围。'},facts:{},charts:{},pages:[]};
+const fact=(id,value,label)=>{d.facts[id]={value,label,unit:'万元',format:'int'};return id;};
+d.charts.month={kind:'target-track',direction:'higher',interval:1,neutral:true,rows:target.rows.map((r,i)=>({label:r.label,x:i,status:r.status,target:fact('t'+i,r.target,'目标'),fact:r.actual===null?null:fact('a'+i,r.actual,'实际')}))};
+d.charts.mix={kind:'signed-bridge',view:'structure',neutral:true,periods:structural.periods,partition:structural.partition,open:fact('start',structural.before,'基期合计'),close:fact('end',structural.after,'本期合计'),rows:structural.rows.map((r,i)=>({label:r.label,before:fact('start'+i,r.first,'基期'),fact:fact('end'+i,r.last,'本期')}))};
+d.pages.push({layout:'poster',title:'同期实绩与计划',topic:'核查跨期证据',note:'图内保留原值与实绩状态。',chart:'month',fact:'a1',analysis:[{label:'复核',text:'再核查指标分项与来源。',refs:['a1','t1']}]});
+d.pages.push({layout:'bridge',title:'区域规模与增量',topic:'核查两期实绩',note:'分组与两期合计对账。',chart:'mix',fact:'end',analysis:[{label:'复核',text:'按分区核对变动构成。',refs:['start','end']}]});
+d.pages.push({layout:'decision',title:'下一步核查',topic:'对账',note:'按统一范围确认数据。',fact:'end',suppressHero:true,logic:[{subject:'规模',fact:'end',reading:'复核本期分组',action:'按区域核对明细',link:'checks'},{subject:'增量',fact:'start',reading:'确认两期口径一致',action:'对账基期数据',link:'checks'}],analysis:[{label:'复核',text:'从图中保留分组核查索引。',refs:['start','end']}]});
+const deck=assemble(d);
+assert.match(deck,/data-observation="plan-only"/);assert.match(deck,/data-group="中部" data-first="160" data-last="119" data-delta="-41"/);
+const hide='<div class="commentary"><p>这两道题的数据都是模拟经营记录。分析仅补查证方向，不负责提供图中缺失的数字。</p></div>';
+const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jee Charts V6｜图内证据验证</title><style>body{margin:0;background:#f7f8f7;color:#263644;font:17px/1.55 "Microsoft YaHei",system-ui,sans-serif}main{width:min(1120px,calc(100% - 44px));margin:36px auto 55px}header{border-top:5px solid #274f75;padding:16px 0 22px;border-bottom:1px solid #b4c0c9}h1{font-size:clamp(29px,4.2vw,58px);line-height:1.1;margin:.2em 0 .5em;letter-spacing:-.04em}h2{font-size:clamp(23px,2.5vw,35px);font-weight:720;margin:.2em 0 .5em}p{margin:.45em 0}small,footer{color:#516274}section{padding:24px 0;border-bottom:1px solid #b4c0c9}button,summary{cursor:pointer}button{font:inherit;border:1px solid #617481;background:white;color:inherit;padding:6px 10px;margin-top:8px}details{padding-top:.7em}footer{padding-top:1em}@media(max-width:520px){main{width:calc(100% - 28px);margin:18px auto}section{padding:18px 0}}</style><main><header><small>JEE CHARTS V6 / 首轮测试</small><h1>先看图，再看分析</h1><p>两个未在上轮使用的模拟题。关闭图外说明，检查单看图能不能说清经营变化。</p><button id="mask" aria-pressed="false">隐藏图外说明</button></header><section id="target"><h2>01　月度续约营收</h2>'+fig1+hide+'<details class="commentary"><summary>读图题与核对答案</summary><p>3 月实际是涨还是跌，为什么缺口反而扩大？4 月与 6 月是否能按 0 算？</p><p>实际由 210 升到 223 万元，目标由 200 升到 290 万元，实际减目标从 +10 变为 −67。4 月实绩未报，6 月只有计划，两者都不是零。</p></details></section><section id="structure"><h2>02　区域规模与贡献</h2>'+fig2+hide+'<details class="commentary"><summary>读图题与核对答案</summary><p>规模最大和增量贡献最大的是同一个区吗？谁抵消了增量？</p><p>沿海本期规模最大（310 万元），西部增量贡献最高（+52 万元），中部抵消 41 万元，全区仍净增 19 万元。</p></details></section><footer>本页及配套长报告、演示样稿均为隔离候选生成；不是独立读者盲测。</footer></main><script>mask.onclick=()=>{const hidden=mask.getAttribute("aria-pressed")!=="true";mask.setAttribute("aria-pressed",String(hidden));mask.textContent=hidden?"显示图外说明":"隐藏图外说明";document.querySelectorAll(".commentary").forEach(x=>x.hidden=hidden)}</script>';
+const dir=process.argv[2];
+if(dir){fs.writeFileSync(p.join(dir,'Jee Charts V6｜图内证据验证.html'),html);fs.writeFileSync(p.join(dir,'V6 长报告.html'),report);fs.writeFileSync(p.join(dir,'V6 16比9 演示.html'),deck);}
+console.log('PASS six native output routes, fact reconciliation, mixed-unit rejection, distinct scale and delta leaders, missing and plan-only, true zero rows');

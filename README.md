@@ -1,8 +1,43 @@
-# Jee Charts
+<p>
+<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/readme/returns-zh-mobile.svg">
+    <img src="assets/readme/returns-zh.svg" width="100%" alt="Jee Charts：总体退货率从 8.61% 降到 5.00%，五类均上升。点击打开 16 秒真实演示。">
+  </picture>
+</a>
+</p>
 
-**[见数 · 十个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[换数模板库](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)　 [商业授权](COMMERCIAL.md)
+**Jee Charts** 是给 AI 助手用的可视化技能，能做交互图、连续报告和 HTML 演示。
 
-Jee Charts 是给 AI 助手用的数据可视化技能。告诉它你要做什么决定，再给数据。交付物可以是一张能追到原数的交互图、一篇连续报告，或一套 16:9 HTML 演示。
+总体从 **8.61% 降到 5.00%**。退货率最高的两类商品，发货占比从 75% 降到 27.5%。[原数](docs/portfolio/data/returns.json)
+
+**[观看 16 秒演示 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/)** · **[打开交互案例 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)** · [作品集](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/) · [78 套模板](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/) · [安装](#安装与第一次使用) · [English](README.en.md)
+
+~~~sh
+npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
+~~~
+
+<details>
+<summary>看四秒切换预览（动图）</summary>
+
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/portfolio/film/click-mobile.gif">
+  <img src="docs/portfolio/film/click-wide.gif" width="760" alt="在两个假设间切换，4.15% 变为 9.87%。">
+</picture>
+
+</details>
+
+[商业授权](COMMERCIAL.md) · [许可范围](LICENSE-SCOPE.md)
+
+## 按问题看十件作品
+
+- **找出反差** · [退货率与发货结构](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) · [同店达标迁移](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html)
+- **设定边界** · [八站夜温](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [苗圃复查](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html)
+- **安排资源** · [三座桥的覆盖](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) · [同一张排期表](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap)
+- **找可行组合** · [剧场连座](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [连续三小时录音](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/wind.html)
+- **呈现结论** · [白沙线连续报告](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [修理铺五页演示](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html)
+
+十件作品均用模拟数据。首图根据退货案例专门设计，不是安装后直接套用的模板。[图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [案例如何制作](examples/field-notes/README.md)
 
 ## 两种现场：数据新闻与经营复核
 

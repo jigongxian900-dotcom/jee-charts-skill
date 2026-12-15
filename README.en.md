@@ -1,8 +1,43 @@
-# Jee Charts
+<p>
+<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/readme/returns-en-mobile.svg">
+    <img src="assets/readme/returns-en.svg" width="100%" alt="Jee Charts: overall returns fell from 8.61% to 5.00% while all five categories rose. Open the 16-second demo.">
+  </picture>
+</a>
+</p>
 
-**[Field Notes · Ten original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[Template library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md) · [Commercial licensing](COMMERCIAL.md)
+**Jee Charts** turns data into interactive figures, continuous reports and HTML presentations for AI agents.
 
-Jee Charts is a data visualization skill for AI agents. Start with a decision and the underlying records. Build an interactive figure, a continuous report or a 16:9 HTML presentation.
+The two categories with the highest return rates fell from 75% to 27.5% of shipments. That shift hides a rise in all five rates. [Inspect the simulated orders](docs/portfolio/data/returns.json).
+
+**[Watch the 16-second demo ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/)** · **[Open live example ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)** · [Gallery](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/) · [Library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/) · [Install](#install-and-use) · [中文](README.md)
+
+~~~sh
+npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
+~~~
+
+<details>
+<summary>See the four-second interaction preview (GIF)</summary>
+
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/portfolio/film/click-mobile.gif">
+  <img src="docs/portfolio/film/click-wide.gif" width="760" alt="Switching the scenario changes the hypothetical rate from 4.15% to 9.87%.">
+</picture>
+
+</details>
+
+[Commercial licensing](COMMERCIAL.md) · [License scope](LICENSE-SCOPE.md)
+
+## Ten studies by decision
+
+- **Look for reversals** · [Returns and mix](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) · [Store transitions](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html)
+- **Check a threshold** · [Overnight heat](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Seedling review](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html)
+- **Allocate resources** · [Bridge access](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) · [Print scheduling](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap)
+- **Find a match** · [Adjacent seats](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [Recording windows](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/wind.html)
+- **Explain a decision** · [Ferry report](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [Repair deck](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html)
+
+All ten cases use synthetic data. The returns study is a custom design, not a built-in one-click template. [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [How these examples were made](examples/field-notes/README.md)
 
 ## Two ways to read the evidence
 

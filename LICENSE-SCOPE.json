@@ -78,13 +78,13 @@
     {
       "path": "README.en.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "569783095849074ceed50a0e7454d1d8f8fdf143c093edf9a3f7714862af305c",
+      "release_sha256": "ccaeb6cba82a52042dd8bcef77b66dfce86e950a05b71b01bddd0c86df5a26f6",
       "legacy_sha256": "ba7eb2a5d822ba39fd244b12b2a2b8b99f8846a9dcdc312941d8b2a792e24eab"
     },
     {
       "path": "README.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "610dfb1138b061a67ccc4135b7c26b9d5f5b9ef7aebc83ba96637bba38c9a42d",
+      "release_sha256": "8f154adda7f5176a721d185b12b61d2cbce9f4d3e521243590d3775c66d626b8",
       "legacy_sha256": "b4dd66a519a04fe8d987f49e4a8f150aac58ef616a51bf732f573a4796467a37"
     },
     {
@@ -739,6 +739,30 @@
       "path": "assets/rate-context.css",
       "status": "new-first-party",
       "release_sha256": "34590b8c7f14483ec9c3fd98dd208b6bbe2f5d6bb44ef81ef1594a8afe46dad4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/returns-en-mobile.svg",
+      "status": "new-first-party",
+      "release_sha256": "1feceee76eacce237bd43b8c3a663bcd6876c42c18fadf0fbf215b725d001caf",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/returns-en.svg",
+      "status": "new-first-party",
+      "release_sha256": "48de97a45f62604d492843b3f2e895933c87555621f9e45b92ae7a31e505ebfc",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/returns-zh-mobile.svg",
+      "status": "new-first-party",
+      "release_sha256": "1c891b4981305165005b8af53e8e071f5107b7da8030e2fe49bb039f7185323d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/returns-zh.svg",
+      "status": "new-first-party",
+      "release_sha256": "68f7c6d863f4b21c194778e825c9096430c44e4aeb89e7d92ef3d486667fb128",
       "legacy_sha256": null
     },
     {
@@ -2197,6 +2221,42 @@
       "path": "docs/portfolio/ferry.html",
       "status": "new-first-party",
       "release_sha256": "dc51a8257bbb0009a98059c988cb76fa3ca7bcd56a3d9eb4eb3246ba7105726e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/film/click-mobile.gif",
+      "status": "new-first-party",
+      "release_sha256": "56bbbc6ac9e31798ca731d62ebbe346ba1c7ef8a461a0cdcfa0f204a4e0c164d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/film/click-wide.gif",
+      "status": "new-first-party",
+      "release_sha256": "693805e42f34d061c4f748134c01e6d794cc52c8cb6f196126a0e4e6ce65b6d2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/film/index.html",
+      "status": "new-first-party",
+      "release_sha256": "3db91c1f8f26c5eac91df1c2dc54ad84cb7d6c7334f57383242eb2d4150cabc1",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/film/jee-charts-demo.mp4",
+      "status": "mixed-media-and-original",
+      "release_sha256": "0c8a0cccb458163480947765b1d5579ac59a1f807fe8ee5ff39fefafa8f72f12",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/film/music-license.txt",
+      "status": "third-party-preserve",
+      "release_sha256": "a951b5c37da6c196071c718917413994e8241d1da5462c43a42a0281de3dfff0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/film/poster.png",
+      "status": "new-first-party",
+      "release_sha256": "e794a81bfaf89aa6b8dafcaa0fef2d80e595f53df8ce0d7eb716c9c1c2f3e588",
       "legacy_sha256": null
     },
     {

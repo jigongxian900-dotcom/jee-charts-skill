@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>退货率下降，哪条产品线变好了？ · 青原户外 | Jee Charts</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#111720;--gray:#536070;--blue:#164cdd;--risk:#b62c25;--rule:#cbd1d9;--bg:#fff;--mist:#f1f5f9}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.5 "Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1560px;margin:auto;padding:23px clamp(20px,4.5vw,80px) 20px}
+header,footer,.lede,.cap,.switch,.walk,.middle,.decision,#paths{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{font-size:14px;letter-spacing:.05em;border-bottom:4px solid var(--fg);padding-bottom:10px}
+header b{font:italic bold 25px Georgia;letter-spacing:-1.6px}
+header strong{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;min-height:41px;padding:0}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lede{margin:20px 0 24px;align-items:flex-end;gap:24px}
+h1{font-size:clamp(32px,3.85vw,64px);line-height:1.17;letter-spacing:-.055em;margin:0;font-weight:760}
+h1 strong{color:var(--risk);font-weight:inherit}
+.lede p{font-size:14px;color:var(--gray);margin:0;max-width:29%;line-height:1.65}
+.body{display:grid;grid-template-columns:32fr 68fr;gap:clamp(24px,3.6vw,60px)}
+.col{min-width:0}
+.cap,.switch{padding:10px 0;min-height:53px;border-top:1.6px solid var(--fg)}
+h2{font-size:20px;line-height:1.35;margin:0;font-weight:700;letter-spacing:-.02em}
+.cap span{font-size:13px;color:var(--gray)}
+#ribbon{display:block;width:100%;height:auto;max-height:352px;overflow:visible}
+.stream{position:relative}
+#mixnote,.decision p{margin:6px 0 0;color:var(--gray);font-size:14px}
+#mixnote b,.contrast{color:var(--blue)}
+#rates{width:100%;--proportions:minmax(53px,.75fr) minmax(81px,1.26fr) minmax(84px,1.29fr) minmax(154px,3.14fr) minmax(70px,1fr)}
+.row{display:grid;grid-template-columns:var(--proportions);gap:12px;align-items:center;border-top:1px solid #e1e5eb;min-height:49px;line-height:1.4}
+.row>span{text-align:right;white-space:nowrap}
+.row>span:first-child{text-align:left;font-weight:600}
+.row.labels{color:var(--gray);font-size:13px;border-top:0;min-height:43px}
+.row.labels>span:first-child{font-weight:400}
+.row.total{border-top:1.4px solid var(--fg);border-bottom:1.4px solid var(--fg);min-height:63px;color:var(--blue);font-weight:700}
+.row.total+div{border-top:none}
+.row.total .rate{font-size:18px}
+.rate{display:grid;grid-template-columns:57px minmax(40px,1fr) 57px;gap:7px;align-items:center;font-size:16px}
+.rate b:first-child{font-weight:500;color:var(--gray)}
+.rate b:last-child,.up{color:var(--risk);font-weight:650}
+.total .rate b{color:var(--blue)}
+.meter{background:#e7e9ed;position:relative;height:1px}
+.meter i{position:absolute;top:-2px;height:5px;background:currentColor;color:var(--risk)}
+.meter i:after,.meter i:before{content:"";width:9px;height:9px;border-radius:50%;position:absolute;background:currentColor;right:-4.5px;top:-2px}
+.meter i:before{background:white;border:2px solid currentColor;box-sizing:border-box;left:-4.5px}
+.total .meter i{color:var(--blue)}
+.total .meter i:before{background:var(--blue)}
+.total .meter i:after{background:white;border:2px solid var(--blue);box-sizing:border-box}
+.rateKey{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+#from{display:inline-block;width:10px;height:10px;border:2px solid var(--gray);border-radius:50%}
+#to{display:inline-block;width:10px;height:10px;background:var(--gray);border-radius:50%}
+#scale{color:var(--gray);font-size:13px;margin-top:9px;text-align:right}
+.switch{margin-top:22px;padding:8px 0;gap:12px}
+#paths{gap:0}
+#paths button{font-size:14px;padding:0 14px;color:var(--gray);border:1px solid var(--rule)}
+#paths button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#fff;font-weight:600}
+.decomp{display:grid;grid-template-columns:60fr 40fr;gap:clamp(24px,3.6vw,60px);align-items:center;padding:8px 0 18px}
+.walk{gap:8px}
+.stage{min-width:95px}
+.stage small,.step small{display:block;font-size:13px;color:var(--gray);text-align:center}
+.stage b{display:block;font-size:clamp(30px,3.15vw,54px);font-weight:650;letter-spacing:-.04em;text-align:center;line-height:1.21}
+.stage.focus b{color:var(--blue)}
+.step{flex:1;text-align:center;line-height:1.4}
+.step b{display:block;border-bottom:1px solid currentColor;position:relative;font-size:16px;padding-bottom:3px}
+.step b:after{content:"";border-left:5px solid currentColor;border-block:3px solid transparent;position:absolute;bottom:-3px;right:0}
+.step small{margin-top:3px;white-space:nowrap}
+.step.down{color:var(--blue)}
+#check{font-size:14px;color:var(--gray);margin:10px 0 0}
+.decision{border-left:3px solid var(--risk);padding-left:18px;display:block}
+.decision strong{font-size:20px}
+.decision strong em{color:var(--risk);font-style:normal}
+#contributions{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}
+#contributions span{font-size:13px;color:var(--gray)}
+#contributions b{color:var(--fg);margin-right:3px}
+#contributions i{display:block;background:#a9b1bc;height:5px;margin-top:4px}
+#contributions .hot b{color:var(--risk)}
+#contributions .hot i{background:var(--risk)}
+#detail{border-top:1px solid var(--rule);font-size:14px}
+summary{cursor:pointer;padding:12px 0}
+#detail p{margin:6px 0 13px;color:var(--gray)}
+footer{align-items:center;border-top:2px solid var(--fg);font-size:13px;color:var(--gray);gap:16px}
+footer p{margin:8px 0}
+#download{white-space:nowrap;text-decoration:underline;text-underline-offset:4px;color:var(--fg)}
+@media(max-width:1190px){
+ main{padding-inline:3.6vw}
+ .body{gap:26px;grid-template-columns:31fr 69fr}
+ .row{font-size:14px;gap:6px}
+ .rate,.row.total .rate{font-size:14px;grid-template-columns:53px 1fr 53px;gap:5px}
+ .row{min-height:42px}
+ .row.total{min-height:54px}
+ .row.total .rate b:first-child{font-weight:600}
+ .row.labels{font-size:12px}
+ .rateKey{font-size:12px}
+ .decomp{gap:22px;grid-template-columns:58fr 42fr}
+ .stage{min-width:80px}
+ h2{font-size:18px}
+ #contributions b{display:block}
+}
+@media(max-width:1000px){
+ .body{grid-template-columns:1fr}
+ .mixCol{order:2}
+ .stream{display:flex;align-items:center;gap:20px;justify-content:center}
+ #ribbon{width:55%;max-width:420px}
+ #mixnote{width:32%;font-size:17px}
+ .decomp{grid-template-columns:1fr}
+ #contributions b{display:inline}
+ .lede{display:block;margin:17px 0}
+ .lede p{max-width:100%;margin-top:8px}
+ h1{font-size:clamp(32px,5vw,45px)}
+}
+@media(max-width:640px){
+ main{padding:14px clamp(13px,4vw,24px)}
+ header{font-size:11px;letter-spacing:0;padding-bottom:8px;border-bottom-width:3px}
+ header b{font-size:21px}
+ header span{display:none}
+ h1{font-size:clamp(27px,7.7vw,38px);letter-spacing:-.038em}
+ h1 strong{display:block}
+ .lede p{font-size:13px}
+ .cap{gap:6px;min-height:42px}
+ .cap span{font-size:11px}
+ h2{font-size:16px}
+ .row{font-size:14px;min-height:62px;grid-template-columns:1fr 1.25fr 1.25fr;row-gap:4px;padding:7px 0}
+ .row.total{min-height:64px}
+ .row.labels{min-height:30px;font-size:12px;row-gap:4px}
+ .row>span:nth-child(4){grid-column:1/3}
+ .rate,.row.total .rate{font-size:14px;grid-template-columns:51px 1fr 51px;gap:5px}
+ .rate b:first-child{text-align:left}
+ .rateKey{font-size:12px;justify-content:space-between}
+ .meter i{height:3px;top:-1px}
+ .meter i:after,.meter i:before{width:6px;height:6px;top:-1.5px;right:-3px}
+ .meter i:before{left:-3px;border-width:1px}
+ .total .meter i:after{border-width:1px}
+ #scale{font-size:12px;text-align:left}
+ .stream{display:block}
+ #ribbon{width:100%;max-height:330px;margin:auto}
+ #mixnote{width:100%;font-size:14px}
+ .switch{align-items:flex-start;flex-direction:column;gap:8px;padding-top:13px}
+ #paths{width:100%}
+ #paths button{flex:1;padding:0 5px;font-size:13px}
+ .walk{gap:3px}
+ .stage{min-width:52px}
+ .stage b{font-size:clamp(19px,5.6vw,30px)}
+ .stage small,.step small{font-size:11px}
+ .step b{font-size:12px}
+ #check,.decision p{font-size:13px}
+ .decision{padding-left:11px}
+ .decision strong{font-size:17px}
+ #contributions{gap:5px}
+ #contributions b{display:block}
+ #contributions span{font-size:12px}
+ footer{display:block;padding-top:3px}
+ footer p{font-size:12px}
+}
+</style>
+<body data-id="returns"><main>
+<header><b>Jee Charts.</b><span>10　/　经营复核</span><strong>青原户外　 /　 模拟订单</strong></header>
+<div class="lede"><h1>退货率下降，<strong>五类商品却都在升</strong></h1><p>3 月与 4 月发货批次，各观察满 30 天。<br>订单只含一类商品，每单最多计一次实退。</p></div>
+<div class="body">
+<section class="col mixCol"><div class="cap"><h2>发货结构变了</h2><span>占当月发货单数</span></div>
+<div class="stream"><svg id="ribbon" role="img" viewBox="0 0 400 368"></svg><p id="mixnote"></p></div></section>
+<section class="col"><div class="cap"><h2>总体和品类，方向相反</h2><span>退货单 / 发货单</span></div>
+<div id="rates"></div><div id="scale">所有点共用 0% 到 15% 的标尺，右列为退货率之差。</div></section>
+</div>
+<section><div class="switch"><h2>把两种变化分开算</h2><div id="paths" role="group" aria-label="选择替换顺序"></div></div>
+<div class="decomp" aria-live="polite"><div><div class="walk" id="walk"></div><p id="check"></p></div>
+<aside class="decision"><strong id="target"></strong><div id="contributions"></div><p id="action"></p></aside></div>
+</section>
+<details id="detail"><summary>核对计算口径与基准单数</summary><div id="math"></div></details>
+<footer><p>青原户外 · 模拟数据。两种顺序都只是算术拆分。要判断质量变化，还要核对退货原因、渠道和批次。</p><button id="download">下载原始 JSON</button></footer>
+</main>
+<script id="data" type="application/json">{"title":"退货率降了，哪条产品线变好了？","source":"青原户外 · 3 月与 4 月发货批次，模拟订单。","basis":"一个订单只含一种品类，发货后完整观察 30 天，期内首次实退记 1 单。按发货月归组，不跨批重复。退货率＝期内退货单 ÷ 已发货单。","columns":["品类","3月发货","3月退货","4月发货","4月退货"],"rows":[["徒步鞋",9000,1080,3000,405],["硬壳衣",6000,480,3600,342],["速干裤",2400,120,3000,165],["保温杯",1600,32,5400,135],["头巾",1000,10,9000,153]]}</script>
+<script>
+const $=s=>document.querySelector(s),each=(sel,f)=>document.querySelectorAll(sel).forEach(f);
+const D=JSON.parse($('#data').textContent),f=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=(rows,col)=>rows.reduce((n,r)=>n+r[col],0);
+$('#download').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)+'\n'],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=document.body.dataset.id+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+const btns=(items,group,ix)=>items.map((t,i)=>'<button data-'+group+'="'+i+'" aria-pressed="'+(ix===i)+'">'+esc(t)+'</button>').join('');
+const ink='#112f36',muted='#526968',blue='#145d78',red='#b44324',paper='#f8f7ef';
+const tx=(x,y,s,size,fill=ink,a='middle',w=500)=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>';
+const rows=D.rows,columns=[1,2,3,4].map(i=>total(rows,i));
+const [n0,r0,n1,r1]=columns;
+const data=rows.map(([name,a,b,c,d])=>({name,a,b,c,d,left:a/n0,right:c/n1,old:b/a,now:d/c}));
+const before=r0/n0,after=r1/n1;
+const pct=(v,d=2)=>(v*100).toFixed(d)+'%',delta=v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(2);
+const entries=data.map(r=>[r.name,Math.round(r.d-r.old*r.c)]);
+const baseOrders=Math.round(data.reduce((sum,r)=>sum+r.old*r.c,0));
+const mixFirst=baseOrders/n1,rateFirst=data.reduce((sum,r)=>sum+r.now*r.left,0);
+const high=entries.slice().sort((a,b)=>b[1]-a[1])[0];
+function drawFlows(){
+ const colors=['#1239a5','#3e66d2','#aabce3','#cfdaee','#e5eaf1'],x=113,w=174,bar=20,h=310;
+ const label=(x,y,t,color='#222c39',size=16,a='start',bold=500)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+color+'" font-size="'+size+'" font-weight="'+bold+'">'+t+'</text>';
+ let s=label(5,25,'3 月　'+f(n0)+' 单','#465061',16)+label(395,25,'4 月　'+f(n1)+' 单','#465061',16,'end');
+ let l=45,r=45;
+ for(const [i,item] of data.entries()){
+  const u=l+item.left*h,v=r+item.right*h,x1=x+bar,x2=x+w-bar;
+  s+='<path d="M'+x1+' '+l+' C195 '+l+' 205 '+r+' '+x2+' '+r+' L'+x2+' '+v+' C205 '+v+' 195 '+u+' '+x1+' '+u+' Z" fill="'+colors[i]+'" stroke="white" stroke-width="1.25" opacity=".76"/>';
+  s+='<path d="M'+x+' '+l+'H'+x1+'V'+u+'H'+x+'ZM'+x2+' '+r+'H'+(x+w)+'V'+v+'H'+x2+'Z" fill="'+colors[i]+'" stroke="white" stroke-width="1"/>';
+  const shade=i<2?'#1749c5':'#172131';
+  s+=label(5,(l+u)/2+5+(i===3?-2:i===4?2:0),item.name,shade,15)+label(x-7,(l+u)/2+5+(i===3?-2:i===4?2:0),pct(item.left,item.left*100%1?1:0),shade,16,'end',650);
+  s+=label(x+w+7,(r+v)/2+5,pct(item.right,item.right*100%1?1:0),shade,16,'start',650)+label(395,(r+v)/2+5,item.name,shade,15,'end');
+  l=u;r=v;
+ }
+ const svg=$('#ribbon');svg.innerHTML=s;
+ svg.setAttribute('aria-label',data.map(x=>x.name+' '+pct(x.left,1)+' 变为 '+pct(x.right,1)).join('；'));
+ $('#mixnote').innerHTML='退货率最高的徒步鞋、硬壳衣，发货占比合计从 <b>'+pct(data[0].left+data[1].left,0)+'</b> 降到 <b>'+pct(data[0].right+data[1].right,1)+'</b>。低退货率的头巾成了最大品类。';
+}
+function drawRates(){
+ const group=[{name:'全部',a:n0,b:r0,c:n1,d:r1,old:before,now:after},...data];
+ $('#rates').innerHTML='<div class="row labels"><span>品类</span><span>3 月</span><span>4 月</span><span class="rateKey"><i id="from"></i>3 月　退货率　4 月<i id="to"></i></span><span>百分点</span></div>'+group.map((r,i)=>{
+  const lo=Math.min(r.old,r.now),size=Math.abs(r.old-r.now);
+  return '<div class="row '+(i===0?'total':'category')+'"><span>'+r.name+'</span><span>'+f(r.b)+' / '+f(r.a)+'</span><span>'+f(r.d)+' / '+f(r.c)+'</span><span class="rate"><b>'+pct(r.old)+'</b><i class="meter"><i style="left:'+lo/.15*100+'%;width:'+size/.15*100+'%"></i></i><b>'+pct(r.now)+'</b></span><span class="'+(i?'up':'')+'">'+(r.now>r.old?'↑ ':'↓ ')+delta(r.now-r.old)+'</span></div>';
+ }).join('');
+}
+const point=(label,value,em=false)=>'<div class="stage'+(em?' focus':'')+'"><small>'+label+'</small><b>'+pct(value)+'</b></div>';
+const step=(caption,d)=>'<div class="step '+(d>0?'up':'down')+'"><b>'+delta(d)+'</b><small>'+caption+'</small></div>';
+function paint(i){
+ each('[data-way]',el=>el.setAttribute('aria-pressed',String(+el.dataset.way===i)));
+ const share='换结构',rate='换退货率',middle=i?rateFirst:mixFirst;
+ $('#walk').innerHTML=point('3 月',before)+step(i?rate:share,middle-before)+point('假设值',middle,true)+step(i?share:rate,after-middle)+point('4 月',after);
+ $('#check').textContent=(i?'保留 3 月发货占比，只换成 4 月各品类退货率。':'保留 3 月各品类退货率，只换成 4 月发货占比。')+'两步合计 '+delta(after-before)+' 个百分点。';
+}
+$('#paths').innerHTML=btns(['先换发货结构','先换品类退货率'],'way',0);
+const routes=['mix','rates'];
+each('[data-way]',b=>b.onclick=()=>{const i=+b.dataset.way;paint(i);try{history.replaceState(null,'','#'+routes[i])}catch{}});
+$('#target').innerHTML='4 月比基准多退 <em>'+f(r1-baseOrders)+' 单</em>，先查'+high[0];
+$('#contributions').innerHTML=entries.map(([name,v])=>'<span class="'+(v===high[1]?'hot':'')+'"><b>'+name+'</b> +'+v+'<i style="width:'+v/high[1]*100+'%"></i></span>').join('');
+$('#action').textContent='按 4 月实际发货量、3 月各品类退货率估算，基准为 '+f(baseOrders)+' 单。'+high[0]+'多出 '+high[1]+' 单，先抽查退货原因。';
+$('#math').innerHTML='<p>月退货率＝退货单数之和 ÷ 发货单数之和。按原始单数计算，再显示两位小数。先换发货占比时，中间值＝Σ（4 月品类发货占比 × 3 月同品类退货率）；另一种顺序则反过来。顺序影响两部分大小，不改变净差。</p><p>固定 4 月发货量，按 3 月各品类退货率算基准：'+data.map(r=>r.name+' '+f(r.c)+' × '+pct(r.old)+' = '+f(r.c*r.old)+' 单').join('；')+'。实际 '+f(r1)+' 单，减去基准 '+f(baseOrders)+' 单，多出 '+f(r1-baseOrders)+' 单。此处始终以 4 月的发货量为准。</p>';
+function start(){paint(location.hash==='#rates'?1:0)}
+drawFlows();drawRates();start();window.addEventListener('hashchange',start);
+</script></body></html>

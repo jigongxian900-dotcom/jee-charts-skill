@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>夜里还有多热？ · 澄港气象手记 | Jee Charts</title>
+<style>
+*{box-sizing:border-box}
+:root{--sky:#111329;--text:#fff9eb;--soft:#bdc3d9;--line:#373b5a;--warm:#ff8767;--lime:#ffdd88;--serif:Georgia,"Songti SC","STSong","SimSun",serif}
+body{margin:0;background:var(--sky);color:var(--text);font:16px/1.5 Arial,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1530px;margin:auto;padding:28px clamp(20px,5.2vw,90px) 20px}
+header,footer,.controls,.read,.intro,.key,.keys,.dayNav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{font-size:13px;color:var(--soft);letter-spacing:.045em}
+header{padding-bottom:13px;border-bottom:1px solid var(--line)}
+header b{color:var(--text);font:italic bold 24px Georgia;letter-spacing:-1.6px}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;min-height:40px}
+button:focus-visible,input:focus-visible{outline:3px solid #87e4ff;outline-offset:3px}
+.intro{margin:23px 0 20px;align-items:end;gap:28px}
+.intro>div{flex:1}
+h1{margin:4px 0;font:600 clamp(36px,3.55vw,62px)/1.21 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+h1 strong,.dayNav output,.hot{color:var(--warm)}
+h1 strong{font-size:1.13em;white-space:nowrap}
+#basis{color:var(--soft);font-size:16px;max-width:40%;margin:0 0 4px;text-wrap:pretty}
+.kicker{letter-spacing:.18em;color:var(--lime);font-size:13px}
+.controls{border-block:1px solid var(--line);padding:9px 0}
+.control{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.control span{font-size:14px;color:var(--soft)}
+#threshold{display:flex;gap:4px}
+#threshold button{width:72px;font-size:17px}
+#threshold button[aria-pressed=true]{border-radius:2px;background:var(--text);color:var(--sky);font-weight:700}
+.keys{font-size:13px;gap:14px}
+.key{gap:6px;white-space:nowrap}
+.key i{display:inline-block;width:14px;height:14px;background:var(--swatch)}
+.data{--side:clamp(80px,10%,140px);--sum:clamp(124px,15%,212px);--value:clamp(76px,8%,110px);--pitch:4px}
+.band{display:grid;grid-template-columns:var(--side) 1fr var(--sum) var(--value);column-gap:16px;align-items:center}
+.daily{padding-top:16px;align-items:end}
+.daily label,.daily .label{font-size:14px;color:var(--soft)}
+.daily .label em{font:600 15px/1.3 Arial,sans-serif;color:var(--text)}
+.daily b{font:600 14px/1.5 Arial,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:var(--pitch)}
+.day{height:88px;position:relative;display:flex;flex-direction:column;justify-content:end;align-items:stretch;text-align:center;cursor:pointer;font-size:13px;line-height:18px}
+.day i{display:block;width:100%;height:calc(var(--nb) * 8px);background:var(--warm)}
+.slash,.key .slash,.day i.slash,.extent{background:repeating-linear-gradient(120deg,#313651 0 3px,#a4acc3 3px 4.5px)}
+.date{font-size:12px;text-align:center;line-height:28px;color:var(--soft)}
+.date>span,.tile{position:relative;cursor:pointer}
+.active:after{position:absolute;content:"";inset:-1px;outline:2px solid var(--text);pointer-events:none}
+.date>.active:after{display:none}
+.date>.active{color:var(--text);font-weight:700}
+.site{padding:4px 0;min-height:42px}
+.siteName{font-size:16px;font-weight:550}
+.tile{height:33px;border-radius:1px;background:#303956}
+.tile.low{background:#303956}
+.tile.warm{background:#ff8370}
+.tile.mid{background:#ffb26d}
+.tile.high{background:#ffdf91}
+.tile.slash{background:repeating-linear-gradient(120deg,#313651 0 4px,#a4acc3 4px 6px)}
+.totals{display:flex;gap:11px;align-items:center}
+.extent,.bar{height:8px;position:absolute;top:0;left:0}
+.bar{background:var(--warm)}
+.rail{position:relative;height:8px;background:#2b304d;flex:1}
+.totals b{min-width:53px;font-size:17px}
+.totals b small{font-size:.8em;color:var(--soft)}
+.temp{text-align:right;letter-spacing:.015em;font-weight:600}
+.head{text-align:right;color:var(--soft);font-size:14px}
+.head time{font-weight:bold;color:var(--text)}.head{white-space:nowrap}
+.read{margin:18px 0 12px;padding:12px 0;border-block:1px solid var(--line)}
+.dayNav{justify-content:flex-start;gap:8px}
+.dayNav output{white-space:nowrap;font:bold 22px Georgia;width:80px;text-align:center}
+.dayNav button{border:1px solid var(--line);width:40px}
+input{width:clamp(112px,23vw,340px);accent-color:#ff9e76;cursor:ew-resize}
+#caption{font-size:16px;margin:0;text-wrap:pretty}
+footer p{max-width:82%;margin:0;font-size:12px;line-height:1.7}
+#download{padding:0;white-space:nowrap;color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.visually{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:1020px){
+ .intro{display:block;margin:18px 0}
+ #basis{max-width:none;margin-top:8px}
+ .keys{gap:9px}
+ .control{gap:4px}
+ .data{--pitch:2px}
+ .band{column-gap:10px}
+ .read{gap:12px}
+ .siteName,.temp{font-size:14px}
+}
+@media(max-width:800px){
+ main{padding:16px clamp(14px,4vw,26px)}
+ header{font-size:11px;gap:4px;letter-spacing:0}
+ header b{font-size:21px}
+ header span:nth-child(2){display:none}
+ .intro{margin:14px 0}
+ h1{font-size:clamp(27px,7vw,38px);line-height:1.25}
+ #basis{font-size:14px}
+ .controls,.read,footer{display:block}
+ .control,.keys,.dayNav{justify-content:space-between}
+ .control span{font-size:13px}
+ #threshold button{width:54px;font-size:15px}
+ .keys{font-size:12px;margin-top:6px;flex-wrap:wrap;gap:4px}
+ .key{gap:4px}
+ .key i{width:11px;height:11px}
+ .band{grid-template-columns:auto 1fr 58px;column-gap:8px}
+ .grid{grid-column:1/-1;grid-row:2}
+ .daily{padding-top:11px;row-gap:6px}.daily .label,.head{font-size:12px}
+ .daily .label:nth-child(3){text-align:right}
+ .day{height:77px;font-size:11px}
+ .day i{height:calc(var(--nb) * 7px)}
+ .date{line-height:22px;font-size:11px}
+ .date span{visibility:hidden}
+ .date span:nth-child(5n),.date span:first-child,.date span:last-child{visibility:visible}
+ .date span:nth-child(30){visibility:hidden}
+ .date span:last-child{display:flex;justify-content:flex-end}
+ .date span:nth-child(30),.date span:not(:nth-child(5n)):not(:first-child):not(:last-child){font-size:0}
+ .site{padding:3px 0;row-gap:2px}
+ .siteName,.temp,.totals b{font-size:13px}
+ .tile{height:14px}
+ .totals{gap:6px;flex-direction:row-reverse}
+ .totals b{min-width:40px;text-align:right}
+ .rail{max-width:33vw;height:5px}
+ .extent,.bar{height:5px}
+ .read{margin:12px 0;padding:10px 0}
+ .dayNav{gap:5px}
+ .dayNav output{font-size:19px;width:68px}
+ .dayNav input{flex:1;min-width:50px}
+ #caption{font-size:14px;margin-top:6px}
+ footer p{max-width:100%;font-size:12px}
+}
+@media(max-width:390px){
+ .keys{font-size:11px}
+ .control span{font-size:12px}
+ #threshold button{width:43px}
+ .daily .label,.head{font-size:11px}
+ .date{font-size:10px}
+ .grid.date span{display:flex;justify-content:center;min-width:0}
+ .date{overflow:clip}
+ .date span{font-size:9px;letter-spacing:-.06em}
+ .date span:last-child{justify-content:flex-end}
+ .keys{gap:2px;letter-spacing:-.02em}
+ .key{gap:2px}
+ .key i{width:8px;height:8px}
+ .keys{font-size:10px}
+ .day{font-size:10px}
+ .dayNav output{width:68px;font-size:17px}
+ .data{--pitch:1.5px}
+ .day.active:after,.tile.active:after{inset:0;outline-width:1.5px}
+}
+</style>
+<body data-id="heat"><main>
+<header><b>Jee Charts.</b><span>09　/　城市气象手记</span><span>澄港　·　7 月　/　模拟观测</span></header>
+<section class="intro">
+<div><div class="kicker">夜里还有多热？</div><h1 id="answer" aria-live="polite"></h1></div>
+<p id="basis"></p>
+</section>
+<div class="controls">
+ <div class="control"><span>夜间最低温 ≥</span><div id="threshold" role="group" aria-label="调整最低温门槛"></div></div>
+ <div class="keys" id="keys"></div>
+</div>
+<div class="data" id="chart"></div>
+<div class="read">
+ <div class="dayNav"><button id="prev" aria-label="前一天">←</button><output for="date" id="when"></output><input id="date" type="range" min="1" max="31" value="20" aria-label="选择七月日期，查八站原温度"><button id="next" aria-label="后一天">→</button></div>
+ <p id="caption" aria-live="polite"></p>
+</div>
+<footer><p id="source"></p><button id="download">下载原始 JSON</button></footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+const $=s=>document.querySelector(s),each=(sel,f)=>document.querySelectorAll(sel).forEach(f);
+const D=JSON.parse($('#data').textContent),f=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=(rows,col)=>rows.reduce((n,r)=>n+r[col],0);
+$('#download').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)+'\n'],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=document.body.dataset.id+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+const btns=(items,group,ix)=>items.map((t,i)=>'<button data-'+group+'="'+i+'" aria-pressed="'+(ix===i)+'">'+esc(t)+'</button>').join('');
+const ink='#112f36',muted='#526968',blue='#145d78',red='#b44324',paper='#f8f7ef';
+const tx=(x,y,s,size,fill=ink,a='middle',w=500)=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(s)+'</text>';
+const sites=D.data,days=sites[0].low.length;
+let ti=1,day=19;
+$('#threshold').innerHTML=btns(D.thresholds.map(t=>t+'°C'),'t',ti);
+each('[data-t]',e=>e.onclick=()=>{ti=+e.dataset.t;paint();try{history.replaceState(null,'','#'+D.thresholds[ti])}catch{}});
+function active(i){return i===day?' active':''}
+function paint(){
+ const t=D.thresholds[ti];
+ const hot=v=>v!==null&&v>=t;
+ const scores=sites.map(({name,low})=>{
+  const hit=low.filter(hot).length,lost=low.filter(v=>v===null).length;
+  return {name,low,hit,lost,max:hit+lost}
+ }).sort((a,b)=>b.hit-a.hit||b.max-a.max);
+ const [a,...others]=scores;
+ const b=others.slice().sort((a,b)=>b.max-a.max)[0],sure=b.max<a.hit;
+ $('#answer').innerHTML=a.name+' <strong>'+a.hit+' 夜</strong>，'+(sure?'确实最多':'第一还没定');
+ $('#basis').textContent='只数最低温 ≥ '+t+'°C 的夜晚。'+b.name+'已测到 '+b.hit+' 夜，还有 '+b.lost+' 夜缺测，'+(sure?'即使都达线也只有 '+b.max+' 夜，仍少 '+(a.hit-b.max)+' 夜。':'若都达线可达 '+b.max+' 夜。'+(b.max>a.hit?'先补查这 '+b.lost+' 夜的记录。':'两站可能并列。'));
+ $('#keys').innerHTML=['低于 '+t+'°',t+'° 至 <'+(t+1)+'°',(t+1)+'° 至 <'+(t+2)+'°','≥ '+(t+2)+'°','缺测'].map((s,i)=>'<span class="key"><i class="'+(i===4?'slash':'')+'" style="--swatch:'+['#303956','#ff8370','#ffb26d','#ffdf91','none'][i]+'"></i>'+s+'</span>').join('');
+ const counts=Array.from({length:days},(_,i)=>[sites.filter(s=>hot(s.low[i])).length,sites.filter(s=>s.low[i]===null).length]);
+ const [hits,lost]=counts[day],known=sites.length-lost;
+ let out='<div class="band daily"><div class="label">达线站数</div><div class="grid">'+
+ counts.map(([k,l],i)=>'<div class="day'+active(i)+'" data-day="'+i+'" title="7 月 '+(i+1)+' 日：'+k+' 站达线，'+l+' 站缺测"><span>'+k+'</span><i class="slash" style="--nb:'+l+'"></i><i style="--nb:'+k+'"></i></div>').join('')+'</div>'+
+ '<div class="label">全月夜数 · <em>实测</em> 至上限</div><div class="head"><time>'+(day+1)+' 日</time> · °C</div></div>';
+ out+='<div class="band"><span></span><div class="grid date">'+counts.map((_,i)=>'<span class="'+active(i)+'" data-day="'+i+'">'+(i+1)+'</span>').join('')+'</div></div>';
+ for(const s of scores){
+  const v=s.low[day];
+  out+='<div class="band site"><span class="siteName">'+s.name+'</span><div class="grid">'+s.low.map((v,i)=>{
+   const color=v===null?'slash':v<t?'low':v<t+1?'warm':v<t+2?'mid':'high';
+   return '<span class="tile '+color+active(i)+'" data-day="'+i+'" title="'+s.name+'，7 月 '+(i+1)+' 日：'+(v===null?'缺测':v.toFixed(1)+'°C')+'"></span>';
+  }).join('')+'</div><span class="totals"><b>'+s.hit+(s.lost?'<small>–'+s.max+'</small>':'')+'</b><span class="rail"><i class="bar" style="width:'+s.hit/days*100+'%"></i><i class="extent" style="left:'+s.hit/days*100+'%;width:'+s.lost/days*100+'%"></i></span></span><span class="temp'+(hot(v)?' hot':'')+'">'+(v===null?'缺测':v.toFixed(1))+'</span></div>';
+ }
+ $('#chart').innerHTML=out;
+ each('[data-day]',e=>e.onclick=()=>select(+e.dataset.day));
+ each('[data-t]',e=>e.setAttribute('aria-pressed',String(+e.dataset.t===ti)));
+ $('#when').textContent='07/'+String(day+1).padStart(2,'0');
+ $('#date').value=day+1;
+ $('#caption').textContent='7 月 '+(day+1)+' 日：'+known+' 站有记录，'+hits+' 站达线，'+lost+' 站缺测。';
+ $('#source').textContent='00:00–06:00 最低温，按达线夜数排序。斜纹表示缺测，上限假定缺测全部达线。点日期或用方向键查原数。模拟站点，不代表整片区域。';
+}
+function select(i){day=(i+days)%days;paint()}
+$('#date').oninput=e=>select(+e.target.value-1);
+$('#prev').onclick=()=>select(day-1);
+$('#next').onclick=()=>select(day+1);
+function start(){const i=D.thresholds.indexOf(Number(location.hash.slice(1)));ti=i<0?1:i;paint()}
+window.addEventListener('hashchange',start);start();
+</script></body></html>

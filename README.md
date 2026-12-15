@@ -1,8 +1,18 @@
 # Jee Charts
 
-**[见数 · 八个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[换数模板库](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)
+**[见数 · 十个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[换数模板库](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)
 
 Jee Charts 是给 AI 助手用的数据可视化技能。告诉它你要做什么决定，再给数据。交付物可以是一张能追到原数的交互图、一篇连续报告，或一套 16:9 HTML 演示。
+
+## 两种现场：数据新闻与经营复核
+
+| [09　夜里还有多热？ ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) | [10　退货率的反差 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) |
+| --- | --- |
+| [![夜间最低温：沿江新城有 18 夜达到 28°C，城西货场因缺测可能有 15 至 19 夜](docs/portfolio/images/heat.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) | [![青原户外：总体由 8.61% 降至 5.00%，五个品类退货率却都上升](docs/portfolio/images/returns.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) |
+| **18 夜是不是第一？** 沿江新城有 18 夜最低温达到 28°C。城西货场已知 15 夜，另有 4 夜缺测。把门槛改为 [27°C](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#27)，再看有没有站点能追上。 | **总退货率下降，五类却全在升。** 只换发货结构就能从 8.61% 降到 4.15%。4 月实际 5.00%，比基准多退 204 单，其中头巾多 63 单。先查原因，不把算术拆分当成质量结论。 |
+| [查 31 天逐站气温](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [八站数据](docs/portfolio/data/heat.json) | [调换计算顺序](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates) · [两月订单](docs/portfolio/data/returns.json) |
+
+两件均为模拟数据，按各自问题定制。气象报道用斜纹标缺测，经营复核用同一把尺比较总体和分组。两者都能下载 HTML 离线使用。[浏览十个现场](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#new)
 
 ## 同一张排期表，先查哪本刊物？
 
@@ -15,12 +25,14 @@ Jee Charts 是给 AI 助手用的数据可视化技能。告诉它你要做什�
 
 七本有订单的刊物，交付比订单合计少 2,950 册。但《潮生》和《风向》多交的 1,100 册不能替别的刊物补缺，**逐刊还得补 4,050 册**。《初雪》的订单待核，只计交付量。[打开交互图](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [核对八行原数](docs/portfolio/data/edition.json)
 
-这是八个原创模拟案例之一。点图可操作，点输入可复算。想用自己的数据，先试[不用安装的换数模板](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b)；需要定制，直接看[安装与第一次使用](#安装与第一次使用)。
+这是十个原创模拟案例之一。点图可操作，点输入可复算。想用自己的数据，先试[不用安装的换数模板](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b)；需要定制，直接看[安装与第一次使用](#安装与第一次使用)。
 
 ## 从你要做的判断出发
 
 | 用途 | 先问一句 | 打开作品、试操作、核对依据 |
 | --- | --- | --- |
+| **缺测与排名** | 4 夜没读数，能排出第一名吗？ | [逐日查温](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [换门槛](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#27) · [核对缺测](docs/portfolio/data/heat.json) |
+| **结构与分组** | 总体下降，为什么各组都在升？ | [看发货结构](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) · [固定结构](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates) · [核订单](docs/portfolio/data/returns.json) |
 | **按问题选图** | 交付最多、欠交最多，是同一本吗？ | [换个判断](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [复杂选图](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/decision-atlas/index.html) · [八刊原数](docs/portfolio/data/edition.json) |
 | **图型与量尺** | 计划量和完成率，能否共用一把尺？ | [换一组数据](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet) · [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [核对偏差](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/target-gap) |
 | **阈值与缺测** | 刚好下降 4 个百分点，要不要复查？ | [看复查线](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [缺测处理](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) · [五个品种](docs/portfolio/data/seeds.json) |
@@ -43,7 +55,7 @@ Jee Charts 是给 AI 助手用的数据可视化技能。告诉它你要做什�
 
 单图能直接粘贴表格，换数后导出 SVG、HTML 和 JSON。连续报告与演示采用各自的编排脚本，替换 JSON 后在本地生成。[单图字段与使用说明](examples/template-library/README.md) · [报告与演示重建方法](examples/editorial-templates/README.md)
 
-**怎样计数？** 78 套按用途和数据结构分为 66 + 6 + 6。配色、换一组示例数据、报告章节和演示页不重复计算。八个完整作品、[历史图谱](https://jigongxian900-dotcom.github.io/jee-charts-skill/)的 54 个固定数据示例和选图目录都不计入模板数。
+**怎样计数？** 78 套按用途和数据结构分为 66 + 6 + 6。配色、换一组示例数据、报告章节和演示页不重复计算。十个完整作品、[历史图谱](https://jigongxian900-dotcom.github.io/jee-charts-skill/)的 54 个固定数据示例和选图目录都不计入模板数。
 
 ## 07　桥的另一岸：多给一分钟，选址就变了
 
@@ -144,7 +156,7 @@ node scripts/build_evidence_deck.cjs examples/briefing/rate-ledger-native.json o
 
 - **输入**：准备好范围、期间、单位、分母、阈值和缺测标记。制作入口读取结构化 JSON；报告和演示还需要编排计划。生成的 HTML 可能内嵌输入，分享前检查隐藏字段及读者权限。
 - **输出**：`ready` 代表能生成 HTML；`author` 需要专门设计或切换制作方法；`review` 先复核数据和规则；`multiple` 需要拆成交付物。以上都不是审美评分。HTML 演示不等于可编辑 PPTX。[入口说明](references/first-draft-entry.md)
-- **作品复核**：运行 `node examples/field-notes/build.cjs --check` 复核八份 HTML 和首页。01–03、07–08 是 `author` 路径下专门编写的图形、交互和算法；04–06 由现役单图、报告和演示脚本直接生成。首页的切图与导览属于展示层。浏览器测试另需 Playwright 和 Chromium。[复算、窄屏与键盘检查](examples/field-notes/README.md)
+- **作品复核**：运行 `node examples/field-notes/build.cjs --check` 复核十份 HTML 和首页。01–03、07–10 是 `author` 路径下专门编写的图形、交互和算法；04–06 由现役单图、报告和演示脚本直接生成。首页的切图与导览属于展示层。浏览器测试另需 Playwright 和 Chromium。[复算、窄屏与键盘检查](examples/field-notes/README.md)
 
 ## 仓库里有什么
 
@@ -154,7 +166,7 @@ node scripts/build_evidence_deck.cjs examples/briefing/rate-ledger-native.json o
 | --- | --- |
 | [SKILL.md](SKILL.md) · [references/](references/) | Agent 入口、选图和检查方法 |
 | [scripts/](scripts/) · [examples/first-draft/](examples/first-draft/) | 生成脚本、测试与可运行输入 |
-| [docs/portfolio/](docs/portfolio/) · [examples/field-notes/](examples/field-notes/) | 八个完整作品、数据、定制源码与验证 |
+| [docs/portfolio/](docs/portfolio/) · [examples/field-notes/](examples/field-notes/) | 十个完整作品、数据、定制源码与验证 |
 | [docs/templates/](docs/templates/) · [examples/template-library/](examples/template-library/) · [examples/editorial-templates/](examples/editorial-templates/) | 换数模板与重建方法 |
 | [往期案例](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/) · [早期展厅](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/) | 保留原链接的历史作品 |
 

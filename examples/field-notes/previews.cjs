@@ -5,8 +5,9 @@ const {chromium}=require('playwright-core');
  const browser=await chromium.launch({headless:true,...(process.env.JEE_BROWSER_PATH?{executablePath:process.env.JEE_BROWSER_PATH}:{})});
  try{
  const root=path.resolve(__dirname,'../../docs/portfolio');
- for(const [name,w,h] of [['seats',1370,910],['wind',1360,880],['flow',1380,858],['seeds',1024,945],['ferry',1290,844],['repair',1440,810],['rivers',1350,875],['edition',1350,875]]){
-   const exp=name==='rivers'||name==='edition';if(process.argv.includes('--new-only')&&!exp)continue;
+ for(const [name,w,h] of [['seats',1370,910],['wind',1360,880],['flow',1380,858],['seeds',1024,945],['ferry',1290,844],['repair',1440,810],['rivers',1350,875],['edition',1350,875],['heat',1360,930],['returns',1360,930]]){
+   const exp=name==='rivers'||name==='edition',scenario=name==='heat'||name==='returns';
+   if(process.argv.includes('--new-only')&&!exp||process.argv.includes('--scenarios')&&!scenario)continue;
    const page=await browser.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});
    page.on('pageerror',e=>{throw e});
    await page.goto(require('node:url').pathToFileURL(path.join(root,name+'.html')).href);

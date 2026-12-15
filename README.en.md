@@ -1,8 +1,18 @@
 # Jee Charts
 
-**[Field Notes · Eight original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[Template library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md)
+**[Field Notes · Ten original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[Template library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md)
 
 Jee Charts is a data visualization skill for AI agents. Start with a decision and the underlying records. Build an interactive figure, a continuous report or a 16:9 HTML presentation.
+
+## Two ways to read the evidence
+
+| [09 · Warm nights, missing records ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) | [10 · The returns paradox ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) |
+| --- | --- |
+| [![At 28°C, one station has 18 qualifying nights while a second could have 15 to 19](docs/portfolio/images/heat.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) | [![The total falls from 8.61% to 5.00% while return rates rise in all five categories](docs/portfolio/images/returns.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) |
+| **Do 18 warm nights make a clear winner?** One site recorded 18 nights with lows at least 28°C. Another had 15 and four missing readings. Try [27°C](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#27) to see when the leader becomes certain. | **Returns fell overall but rose in all five categories.** Using April’s shipment mix and March’s category rates gives 4.15%. Actual returns reached 5.00%, 204 orders above that baseline. The gap is not evidence of a particular cause. |
+| [Explore 31 days](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Eight stations](docs/portfolio/data/heat.json) | [Reverse the calculation order](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates) · [Order counts](docs/portfolio/data/returns.json) |
+
+Both studies use synthetic data. The weather story marks missing readings with hatching. The operating review puts the total and five categories on one scale. Download either HTML for offline use. [View all ten works](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#new)
 
 ## One print schedule, three different priorities
 
@@ -15,12 +25,14 @@ The press has shipped 37,250 copies. The dispatch clerk, the scheduler and the q
 
 For seven confirmed orders, deliveries trail demand by a net 2,950 copies. But the 1,100 extra copies of two titles cannot fill orders for the others. **The press still owes 4,050 copies.** The eighth title, 初雪, counts toward deliveries only: its order has not been confirmed. [Switch views](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [Check the eight records](docs/portfolio/data/edition.json)
 
-One of eight original studies with synthetic data. The exhibits are in Chinese. [Try your own data without installing anything](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) or [install the skill](#install-and-use).
+One of ten original studies with synthetic data. The exhibits are in Chinese. [Try your own data without installing anything](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) or [install the skill](#install-and-use).
 
 ## Find a task
 
 | Task | Question | Explore and verify |
 | --- | --- | --- |
+| **Missing data** | Can we name a leader with four readings missing? | [Inspect temperatures](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) · [Change the threshold](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#27) · [Source](docs/portfolio/data/heat.json) |
+| **Mix and rates** | How can the total fall while all groups rise? | [Order mix](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix) · [Fixed weights](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates) · [Orders](docs/portfolio/data/returns.json) |
 | **Chart choice** | Which title shipped the most? Which has the largest shortage? | [Change the question](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [Decision atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/decision-atlas/index.html) · [Eight orders](docs/portfolio/data/edition.json) |
 | **Scales** | Can you compare quantities and rates on one scale? | [Replace the data](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet) · [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Check variance](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/target-gap) |
 | **Thresholds** | Does a fall of exactly four points count? | [Check the rule](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [Missing readings](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) · [Five varieties](docs/portfolio/data/seeds.json) |
@@ -43,7 +55,7 @@ One of eight original studies with synthetic data. The exhibits are in Chinese. 
 
 Paste rows in the browser to recalculate a chart and export SVG, HTML or JSON. Reports and decks use dedicated local Node.js builders with editable JSON. [Chart data contracts](examples/template-library/README.md) · [Report and deck instructions](examples/editorial-templates/README.md)
 
-**What counts as a template?** The library has 66 single-chart templates, six reports and six presentations. Colors, sample datasets, chapters and slides do not add to the count. The eight full works, the [older atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/) of 54 fixed examples and the chart selection inventory are separate.
+**What counts as a template?** The library has 66 single-chart templates, six reports and six presentations. Colors, sample datasets, chapters and slides do not add to the count. The ten full works, the [older atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/) of 54 fixed examples and the chart selection inventory are separate.
 
 ## 07 · One extra minute changes the preferred bridge
 
@@ -144,7 +156,7 @@ Change `rule.operator` in a copy of the [quality input](examples/first-draft/qua
 
 - **Inputs:** establish scope, periods, units, denominators, thresholds and missingness. The renderer reads structured JSON. Reports and decks need an editorial plan. Output HTML can contain source records, so check embedded fields and access rights before sharing.
 - **Outputs:** `ready` means HTML can be rendered. `author` requires a custom design or a specialized path. `review` means check the data or rules; `multiple` means split the deliverables. None is a quality score. An HTML presentation is not an editable PPTX. [Routing guide](references/first-draft-entry.md)
-- **Verification:** run `node examples/field-notes/build.cjs --check` to check all eight works and the gallery. Cases 01–03 and 07–08 use bespoke graphics, calculations and interactions after the skill selects `author`. Cases 04–06 come directly from the figure, report and deck builders. The gallery’s preview controls are part of the website. Browser tests additionally require Playwright and Chromium. [Calculation, narrow-screen and keyboard checks](examples/field-notes/README.md)
+- **Verification:** run `node examples/field-notes/build.cjs --check` to check all ten works and the gallery. Cases 01–03 and 07–10 use bespoke graphics, calculations and interactions after the skill selects `author`. Cases 04–06 come directly from the figure, report and deck builders. The gallery’s preview controls are part of the website. Browser tests additionally require Playwright and Chromium. [Calculation, narrow-screen and keyboard checks](examples/field-notes/README.md)
 
 ### A small Python alternative
 
@@ -165,7 +177,7 @@ This selected public release **6.0.0-rc.13.2+public.1** contains a subset of the
 | --- | --- |
 | [SKILL.md](SKILL.md) · [references/](references/) | Agent entry, chart selection and review guides |
 | [scripts/](scripts/) · [examples/first-draft/](examples/first-draft/) | Builders, tests and runnable inputs |
-| [docs/portfolio/](docs/portfolio/) · [examples/field-notes/](examples/field-notes/) | Eight complete exhibits, data, bespoke sources and tests |
+| [docs/portfolio/](docs/portfolio/) · [examples/field-notes/](examples/field-notes/) | Ten complete exhibits, data, bespoke sources and tests |
 | [docs/templates/](docs/templates/) · [examples/template-library/](examples/template-library/) · [examples/editorial-templates/](examples/editorial-templates/) | Template library and rebuild instructions |
 | [Previous work](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/) · [Earlier studio](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/) | Preserved historical links |
 

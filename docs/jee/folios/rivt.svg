@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RIVT / woven patch and care strip" width="1400" height="788" viewBox="0 0 1400 788" font-family="Arial,Helvetica,sans-serif"><title>RIVT / woven patch and care strip</title>
+      <rect x="0" y="0" width="1400" height="788" fill="#122537"/>
+      <g transform="translate(60 211)"><rect x="0" y="0" width="836" height="356" fill="#ff6e1a"/><rect x="17" y="17" width="802" height="322" fill="none" stroke="#141912" stroke-width="3" stroke-dasharray="13 8"/>
+      <g transform="translate(58 90) scale(1.68)" fill="#141912" fill-rule="evenodd">
+      <path d="M0 0H49Q84 0 84 34Q84 57 66 64L89 100H54L35 69H30V100H0ZM30 24V45H44Q54 45 54 34T44 24Z"/>
+      <path d="M96 0H126V100H96ZM132 0H164L183 64L202 0H234L200 100H166ZM240 0H326V26H298V100H268V26H240Z"/>
+      <path d="M339 22H427V45H339ZM339 60H427V83H339Z"/>
+    </g></g>
+      <g transform="translate(970 56)"><rect x="0" y="0" width="360" height="676" fill="#f6f2dd"/>
+      <rect x="15" y="15" width="330" height="646" fill="none" stroke="#141912" stroke-width="3" stroke-dasharray="13 8"/><g transform="translate(47 60) scale(0.625)" fill="#141912" fill-rule="evenodd">
+      <path d="M0 0H49Q84 0 84 34Q84 57 66 64L89 100H54L35 69H30V100H0ZM30 24V45H44Q54 45 54 34T44 24Z"/>
+      <path d="M96 0H126V100H96ZM132 0H164L183 64L202 0H234L200 100H166ZM240 0H326V26H298V100H268V26H240Z"/>
+      <path d="M339 22H427V45H339ZM339 60H427V83H339Z"/>
+    </g>
+      <text x="45" y="207" font-size="27" font-family="Courier New, monospace">REPAIR RECORD</text>
+      <rect x="45" y="235" width="270" height="4" fill="#141912"/>
+      <g transform="translate(55 281)" fill="none" stroke="#141912" stroke-width="4">
+      <path d="M89 0L39 21L0 151L45 160L65 87V187H185V87L205 160L250 151L211 21L161 0L125 41Z"/>
+      <path d="M125 41V187M65 87L39 21M185 87L211 21M65 169H185M78 66H110V101H78ZM141 66H173V101H141Z"/>
+      <path d="M201 112L237 103M204 126L240 117" stroke="#ff6e1a" stroke-width="9"/>
+      </g>
+      <text x="45" y="531" font-size="22" font-family="Courier New, monospace">LEFT ELBOW</text>
+      <text x="45" y="569" font-size="22" font-family="Courier New, monospace">DOUBLE BAR TACK</text>
+      <rect x="45" y="596" width="270" height="9" fill="#141912"/><rect x="45" y="614" width="270" height="9" fill="#141912"/>
+      </g></svg>

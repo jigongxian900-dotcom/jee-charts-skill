@@ -1,40 +1,133 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jee 吉吉的作品现场：可操作的数据图、可编辑的演示、能跨物料的品牌设计。"><title>Jee 吉吉｜作品现场</title><link rel="stylesheet" href="exhibit.css"></head>
-<body><a class="skip" href="#main">跳到展品</a><div class="wrap"><header class="mast"><a class="signature" href="./" aria-label="Jee 吉吉主页">Jee.<span>吉吉</span></a><nav aria-label="主导航"><a href="#works">作品与工具</a><a href="../studio/">案例索引</a><a href="pro.html">Pro 与授权 ↗</a></nav></header>
-<main id="main">
-<header class="lead"><h1>作品现场</h1><p><span class="micro">JEE / SELECTED WORKS</span></p></header>
-<div id="exhibit" class="exhibit">
-<section class="scene clock" id="exhibit-charts" role="tabpanel" aria-labelledby="show-charts">
- <div class="scene-copy"><p class="place micro">01 / JEE CHARTS · 城市节律</p><h2>一座城市的<br>晚高峰</h2><p class="itemtext">把 24 小时的地铁、公交和骑行放到同一只钟面。切换时段，不只看总量，还看构成。</p>
- <div class="controls">
-  <div class="controls-mobile"><div class="readout"><span id="sum">322</span><span>千次出行</span></div><div id="window" class="window">16:00–20:00</div></div>
-  <div class="times" aria-label="切换出行时段"><button type="button" data-period="0" aria-pressed="false">早高峰</button><button type="button" data-period="1" aria-pressed="false">午间</button><button type="button" data-period="2" aria-pressed="true">晚高峰</button><button type="button" data-period="3" aria-pressed="false">夜间</button></div>
-  <div class="legend" id="modes" aria-live="polite"><span><i style="--c:#ddec94"></i>地铁 169</span><span><i style="--c:#8fc4c2"></i>公交 91</span><span><i style="--c:#e7a18a"></i>骑行 62</span></div>
- </div>
- <a class="scene-link" href="../showcase/motion/rhythm.html">打开原作 ↗</a></div>
- <figure class="chart"><img class="prev-static" id="clock-poster" src="assets/chart.webp" alt="晚高峰环形图：24 小时，地铁、公交、骑行" width="640" height="634"><svg id="clock" hidden viewBox="0 0 580 565" role="img" aria-label="城市出行时钟：晚高峰 322 千次出行"></svg><figcaption class="scale-note">每扇一小时 / 半径按同一尺度</figcaption></figure>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jee · 图表、演示与品牌设计</title>
+<meta name="description" content="Jee 的三个设计 Skill 和它们的作品。亲手试连座图、拆开一份提案、把三款杯垫印成单色。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:image" content="https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/folios/zuzu.webp">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body id="top">
+<a class="skip" href="#works">跳到作品</a>
+<header class="mast"><div class="page">
+<h1><a href="#top" aria-label="Jee 吉吉，回到精选作品"><svg class="logo" viewBox="0 0 156 58" aria-hidden="true"><defs><path id="letter" fill-rule="evenodd" d="M0 34C0 62 37 62 41 41H27Q25 44.8 21 44.8Q14.5 44.8 14 37.8H42C45 5.5 0 5.5 0 34ZM14 29.8Q14.7 24 21 24.1Q27.4 24.1 28 29.8Z"/></defs><path d="M22 3H39V36C39 62 -2 62 0 35H15C15 43 22 43 22 35Z"/><use href="#letter" x="41"/><use href="#letter" x="85"/><g class="fan" transform="translate(128 22)"><path fill="#e63a18" d="M-1 -4L-9 -19Q-2 -22 5 -21L1 -4Z"/><path fill="#ffb80d" d="M3 -3L8 -20Q15 -18 19 -12L5 -1Z"/><path fill="#164fda" d="M5 1L21 -9Q25 -3 25 4L5 3Z"/></g></svg></a></h1>
+<nav aria-label="作品章节"><a href="#charts">图表</a><a href="#ppt">演示</a><a href="#brand">品牌</a></nav>
+<a href="#install" class="get">安装<span>与授权</span> ↓</a>
+</div></header>
+<main id="works">
+<noscript><style>.opening{grid-template-columns:1.55fr 1fr}.seg,.flip,.trial,.scrub,.compare,.ends,.tools input,.tools button,.tools label,.installrow button,.ticket,.boxoffice,#clock,.weather,#fruit-art,#motion-art{display:none}.open{pointer-events:none}.masonry{position:static}.clockcopy{padding-left:5%}.rhythm{display:block}.head{margin-top:1em}noscript a{color:var(--blue);text-decoration:underline}.item noscript img{height:auto}</style><div class="page">图表互动和翻页需要 JavaScript。<a href="#install">直接访问仓库与原作</a></div></noscript>
+<section class="page opening masonry" aria-label="精选作品">
+<article class="item"><button type="button" class="open" data-open="zuzu"><span class="plate"><img src="folios/zuzu.webp" alt="ZUZU 鲜果汽水" width="1100" height="619" fetchpriority="high" decoding="sync"></span><span class="cap"><strong>ZUZU 鲜果汽水 <i aria-hidden="true">↗</i></strong><small>Jee Brand</small></span></button></article>
+<article class="item" id="seats">
+<noscript><a href="../portfolio/seats.html"><img alt="最后一排，48 张余票中只有 10 组双人连座" width="1370" height="910" src="../portfolio/images/seats.png"></a></noscript><div class="boxoffice">
+<div class="count"><div><b>48</b><span>张余票<br>能坐几组？</span></div><small>海棠剧场　19:30<br>342 席 · 模拟场次</small></div>
+<svg viewBox="0 0 780 430" role="img" id="hall" aria-label="剧场座位分布"></svg>
+<div class="ticket"><div id="party"><div role="group" class="seg" aria-label="同行人数"><button aria-pressed="true">2 人</button><button aria-pressed="false">3 人</button><button aria-pressed="false">4 人</button></div></div><strong aria-live="polite" id="pairs">10 组连座</strong></div>
+</div>
+<button type="button" class="open" data-open="seats"><span class="cap"><strong>最后一排 <i aria-hidden="true">↗</i></strong><small>Jee Charts</small></span></button></article>
+<article class="item"><button type="button" class="open" data-open="rain"><span class="plate"><img src="folios/rain1.webp" alt="城市雨落之后" width="1600" height="900" loading="lazy" decoding="async"></span><span class="cap"><strong>城市雨落之后 <i aria-hidden="true">↗</i></strong><small>Jee PPT</small></span></button></article>
+<article class="item"><button type="button" class="open" data-open="rivt"><span class="plate"><img src="folios/rivt.webp" alt="RIVT 修补工坊" width="1100" height="619" loading="lazy" decoding="async"></span><span class="cap"><strong>RIVT 修补工坊 <i aria-hidden="true">↗</i></strong><small>Jee Brand</small></span></button></article>
 </section>
-<section class="scene focus-art pear" id="exhibit-ppt" role="tabpanel" aria-labelledby="show-ppt" hidden>
- <img src="assets/exhibit-pear.webp" alt="黄毛毡梨子在钴蓝背景上跨过胶带，原课件生图底板" width="1200" height="675" loading="lazy"><div class="overlay"><p class="place micro">02 / JEE PPT · 定格动画课</p><h2>让一只梨<br>自己走</h2><a class="scene-link" href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/">打开可编辑样章 ↗</a></div>
-</section>
-<section class="scene focus-art rivt" id="exhibit-brand" role="tabpanel" aria-labelledby="show-brand" hidden>
- <h2 class="sr-only">两道针脚，一个字标</h2><a class="full-art-link" href="https://jigongxian900-dotcom.github.io/jee-brand-skill/" aria-label="打开 RIVT，查看维修挂签与取件页"><img src="assets/exhibit-rivt.webp" alt="RIVT 橙色织标与牛仔布上的双针修补" width="1200" height="501" loading="lazy"></a>
-</section>
+<section class="chapter plots" id="charts" aria-labelledby="ch-title"><div class="page">
+<header class="head"><h2 id="ch-title">Jee Charts</h2><p>改一个条件，看看答案变不变。<br>图表、看板与报告均使用模拟数据。</p></header>
+<div class="rhythm" id="rhythm">
+<div class="clockcopy"><h3 id="when">一座城市的晚高峰</h3>
+<div id="period"><div role="group" class="seg" aria-label="四小时出行时段"><button aria-pressed="false">早高峰</button><button aria-pressed="false">午间</button><button aria-pressed="true">晚高峰</button><button aria-pressed="false">夜间</button></div></div>
+<div class="read" aria-live="polite"><strong id="sum">322</strong><div>千次出行<br><span id="window">16:00–20:00</span></div></div>
+<div id="modes"></div></div>
+<noscript><img src="assets/chart.webp" alt="晚高峰出行构成"></noscript><svg id="clock" role="img" aria-label="每个扇形对应一小时的地铁、公交和骑行量" viewBox="0 0 580 565"></svg>
 </div>
-<div class="exhibit-deck" role="tablist" aria-label="切换首屏展品">
-<a id="show-charts" role="tab" aria-selected="true" aria-controls="exhibit-charts" data-gallery="charts" href="../showcase/motion/rhythm.html"><span>01</span>Jee Charts<em>交互图表</em></a>
-<a id="show-ppt" role="tab" aria-selected="false" aria-controls="exhibit-ppt" data-gallery="ppt" href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/"><span>02</span>Jee PPT<em>可编辑演示</em></a>
-<a id="show-brand" role="tab" aria-selected="false" aria-controls="exhibit-brand" data-gallery="brand" href="https://jigongxian900-dotcom.github.io/jee-brand-skill/"><span>03</span>Jee Brand<em>品牌视觉</em></a>
+<div class="masonry chartgrid">
+<article class="item" id="heat"><noscript><img src="../portfolio/images/heat.png" alt="夜间最低温热图" loading="lazy"></noscript><div class="weather"><div class="weatherbar"><strong>夜间最低温 ≥</strong><div id="degrees"><div role="group" class="seg" aria-label="气温门槛"><button aria-pressed="false">27℃</button><button aria-pressed="true">28℃</button><button aria-pressed="false">29℃</button></div></div></div>
+<svg viewBox="0 0 690 327" role="img" id="heatmap" aria-label="模拟澄港 7 月逐夜最低温"></svg>
+<div class="legend"><span>7 月 · 每列一夜</span><span>斜纹缺测</span><span>亮色达线</span></div></div>
+<button type="button" class="open" data-open="heat"><span class="cap"><strong>夜里还有多热？ <i aria-hidden="true">↗</i></strong><small>区间热图</small></span></button><p id="hotline" aria-live="polite">沿江新城有 18 夜达线，城西货场还有 4 夜缺测。</p></article>
+<article class="item" id="flow"><button type="button" class="open" data-open="flow"><span class="plate"><img src="../portfolio/images/flow.png" alt="达标的还是原来那些店吗？" width="1380" height="1030" loading="lazy" decoding="async"></span><span class="cap"><strong>达标的还是原来那些店吗？ <i aria-hidden="true">↗</i></strong><small>状态迁移</small></span></button><p>120 家书店，连续两月各 58 家达标。点一条流带，看看谁换了位置。</p></article>
+<article class="item" id="rivers"><button type="button" class="open" data-open="rivers"><span class="plate"><img src="../portfolio/images/rivers.png" alt="桥的另一岸" width="1350" height="955" loading="lazy" decoding="async"></span><span class="cap"><strong>桥的另一岸 <i aria-hidden="true">↗</i></strong><small>步行网络</small></span></button><p>河上多一座桥，多少户人家能在十分钟内走到图书馆？</p></article>
+<article class="item" id="returns"><button type="button" class="open" data-open="returns"><span class="plate"><img src="../portfolio/images/returns.png" alt="退货率降了，五类商品却都在升" width="1360" height="949" loading="lazy" decoding="async"></span><span class="cap"><strong>退货率降了，五类商品却都在升 <i aria-hidden="true">↗</i></strong><small>结构拆解</small></span></button><p>分别固定发货占比与品类退货率，再算一次整体变化。</p></article>
+<article class="item" id="edition"><button type="button" class="open" data-open="edition"><span class="plate"><img src="../portfolio/images/edition.png" alt="印厂里的八本杂志" width="1350" height="892" loading="lazy" decoding="async"></span><span class="cap"><strong>印厂里的八本杂志 <i aria-hidden="true">↗</i></strong><small>多视图比较</small></span></button><p>同一张排期表，按交付量、缺口和完成率重排。</p></article>
+<article class="item" id="kpi"><button type="button" class="open" data-open="kpi"><span class="plate"><img src="../showcase/media/kpi.jpg" alt="充电园区的一周" width="1600" height="900" loading="lazy" decoding="async"></span><span class="cap"><strong>充电园区的一周 <i aria-hidden="true">↗</i></strong><small>交互看板</small></span></button><p>切换周次，核对充电功率与容量上限。</p></article>
+<article class="item" id="ferry"><button type="button" class="open" data-open="ferry"><span class="plate"><img src="../portfolio/images/ferry.png" alt="白沙线值得再加班吗？" width="1290" height="844" loading="lazy" decoding="async"></span><span class="cap"><strong>白沙线值得再加班吗？ <i aria-hidden="true">↗</i></strong><small>连续报告</small></span></button><p>六月多卖了 9,600 元，每班却少卖 15 张票。</p></article>
+<article class="item" id="dispatch"><button type="button" class="open" data-open="dispatch"><span class="plate"><img src="../showcase/media/dispatch-1.jpg" alt="晚餐晚到了，支援先去哪？" width="1600" height="900" loading="lazy" decoding="async"></span><span class="cap"><strong>晚餐晚到了，支援先去哪？ <i aria-hidden="true">↗</i></strong><small>19 页演示</small></span></button><p>翻到第 13 页，把东岸延迟单加 6 单，看看谁先得到支援。</p></article>
 </div>
-<div class="credits"><span>模拟数据与概念项目，均可打开原作。</span><a href="../showcase/reel/">看 Charts 25 秒横版片 ↗</a></div>
-<section class="work-index" id="works"><header class="sectionhead"><h2>作品索引</h2><p>从生图底板看到可编辑成品，从品牌主视觉看到下一件物料。</p></header>
-<div class="works-grid">
-<article class="work" id="ppt"><header><span class="micro">02 / JEE PPT</span><span>生图 → PPTX</span></header><a class="image" href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/"><img src="assets/exhibit-pear.webp" width="1200" height="675" loading="lazy" alt="梨子定格动画课件，蓝底和黄毛毡原图"></a><h3>让一只梨自己走</h3><p>看原稿、无字底板、可编辑成品，再打开改字后的实渲图。</p><div class="actions"><a href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/">演示作品集 ↗</a><a href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/#proof">还原核验 ↗</a><a href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx">下载 PPTX ↓</a></div></article>
-<article class="work" id="brand"><header><span class="micro">03 / JEE BRAND</span><span>织标 → 取件页</span></header><a class="image rust" href="https://jigongxian900-dotcom.github.io/jee-brand-skill/"><img src="assets/exhibit-rivt.webp" width="1200" height="501" loading="lazy" alt="RIVT 织标和同一编号的橙色维修挂签"></a><h3>针脚如何变成品牌信号</h3><p>同一工单编号从织标走到挂签、状态标识和取件页。</p><div class="actions"><a href="https://jigongxian900-dotcom.github.io/jee-brand-skill/">品牌作品集 ↗</a><a href="../studio/#brand/after-rain">看另一种材质：雨后场 ↗</a></div></article>
+<button class="trial" data-open="trial">用自己的数据试一次 <i>↗</i></button>
+</div></section>
+<section class="chapter slideshows" id="ppt" aria-labelledby="pp-title"><div class="page">
+<header class="head"><h2 id="pp-title">Jee PPT</h2><p>从周报、提案到论文导读。<br>原地翻页，打开大图可下载 PPTX。</p></header>
+<div class="masonry decks">
+<article class="item slides" data-deck="work" id="work-report"><h3>工作汇报</h3>
+<button class="plate" data-open="work" data-page="1"><img src="folios/work2.webp" alt="已验收 8 项，权限和夜班交接仍未通过" width="1600" height="900" loading="lazy" decoding="async"></button>
+<div class="spread"><button data-open="work" data-page="0"><img src="folios/work1.webp" alt="上线前评审" width="1600" height="900" loading="lazy" decoding="async"></button><button data-open="work" data-page="2"><img src="folios/work3.webp" alt="两项通过后，周五先开 20 席" width="1600" height="900" loading="lazy" decoding="async"></button></div>
+<div class="line"><button class="caption" data-open="work" data-page="1"><strong>客服知识库上线周报 <i aria-hidden="true">↗</i></strong></button><div class="flip" aria-label="客服知识库上线周报翻页"><button aria-label="上一页" data-step="-1">←</button><output>2 / 3</output><button aria-label="下一页" data-step="1">→</button></div></div>
+<p>10 项中有 8 项通过验收，剩下两项决定周五能否开放首批席位。模拟项目。</p></article>
+<article class="item slides" data-deck="proposal" id="proposal"><h3>品牌提案</h3>
+<button class="plate" data-open="proposal" data-page="0"><img src="folios/proposal1.webp" alt="掰开的黑糖燕麦脆片露出两层" width="1600" height="900" loading="lazy" decoding="async"></button>
+
+<div class="line"><button class="caption" data-open="proposal" data-page="0"><strong>折麦：掰开，见双层 <i aria-hidden="true">↗</i></strong></button><div class="flip" aria-label="折麦：掰开，见双层翻页"><button aria-label="上一页" data-step="-1">←</button><output>1 / 3</output><button aria-label="下一页" data-step="1">→</button></div></div>
+<p>一块脆片的断面，如何从海报主图走到货架签？Jee Brand 概念设计，生成式效果图。</p><a href="#fold" class="cross">看这组品牌物料 ↓</a></article>
+<article class="item slides" data-deck="stage" id="analysis"><h3>数据分析</h3>
+<button class="plate" data-open="stage" data-page="1"><img src="folios/stage2.webp" alt="两轮票种结构" width="1600" height="900" loading="lazy" decoding="async"></button>
+
+<div class="line"><button class="caption" data-open="stage" data-page="1"><strong>多卖了票，为什么少赚？ <i aria-hidden="true">↗</i></strong></button><div class="flip" aria-label="多卖了票，为什么少赚？翻页"><button aria-label="上一页" data-step="-1">←</button><output>2 / 4</output><button aria-label="下一页" data-step="1">→</button></div></div>
+<p>多卖 200 张票却少赚了 1,600 元。把上座率、票种结构和成本放在一起看。模拟经营数据。</p></article>
+<article class="item slides" data-deck="research" id="research"><h3>科研论文</h3>
+<button class="plate" data-open="research" data-page="1"><img src="folios/research2.webp" alt="四组各 240 个点，线性相关系数均为零" width="1600" height="900" loading="lazy" decoding="async"></button>
+<div class="spread"><button data-open="research" data-page="0"><img src="folios/research1.webp" alt="相关系数为零，就没有关系吗？" width="1600" height="900" loading="lazy" decoding="async"></button><button data-open="research" data-page="2"><img src="folios/research3.webp" alt="抛物线反例：y = 2x² − 1" width="1600" height="900" loading="lazy" decoding="async"></button></div>
+<div class="line"><button class="caption" data-open="research" data-page="1"><strong>零相关，就没有关系吗？ <i aria-hidden="true">↗</i></strong></button><div class="flip" aria-label="零相关，就没有关系吗？翻页"><button aria-label="上一页" data-step="-1">←</button><output>2 / 3</output><button aria-label="下一页" data-step="1">→</button></div></div>
+<p>四组散点，四种关系。论文导读使用独立教学模拟，不是原论文数据。</p></article>
 </div>
-<div class="tools-row" aria-label="查看三个仓库">
-<article id="charts"><h3>Jee Charts</h3><p>定制信息图、交互分析、看板、连续报告与动态演示。</p><div class="actions"><a href="../portfolio/">图表作品集 ↗</a><a href="../portfolio/ferry.html">白沙线报告 ↗</a><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill">GitHub ↗</a></div></article>
-<article><h3>Jee PPT</h3><p>经营、研究、品牌提案和课件，打开原稿核验。</p><div class="actions"><a href="https://github.com/jigongxian900-dotcom/jee-ppt-skill">GitHub ↗</a><a href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/film/">看演示片 ↗</a></div></article>
-<article><h3>Jee Brand</h3><p>包装、零售、电商与传播，不同场景保留辨识度。</p><div class="actions"><a href="https://github.com/jigongxian900-dotcom/jee-brand-skill">GitHub ↗</a><a href="../studio/#brand">案例索引 ↗</a></div></article>
+<article class="proof" id="edit"><h3>把蓄水量从 3 吨改到 6 吨</h3><p>拖动分界线，比较同一页改数前后。图表跟随工作簿，标题和环心数字单独改写。</p>
+<div class="compare">
+<img src="folios/rainEdit.webp" alt="改数后，雨停时屋顶暂存 70%" width="1600" height="900" loading="lazy" decoding="async">
+<div class="before"><img src="folios/rain2.webp" alt="改数前，雨停时屋顶暂存 60%" width="1600" height="900" loading="lazy" decoding="async"></div>
+<span class="divide" aria-hidden="true"><b>↔</b></span>
+<input aria-label="显示原稿的比例" type="range" min="0" max="100" value="76" id="split"></div>
+<div class="ends"><span>改前 · 60%</span><button data-open="proof">看底板与改稿 <i>↗</i></button><span>改后 · 70%</span></div></article>
+<div class="masonry extras">
+<article class="item slides" data-deck="night" id="night"><h3>运营决策</h3>
+<button class="plate" data-open="night" data-page="0"><img src="folios/night1.webp" alt="末班车到站" width="1600" height="900" loading="lazy" decoding="async"></button>
+
+<div class="line"><button class="caption" data-open="night" data-page="0"><strong>末班车该等几分钟？ <i aria-hidden="true">↗</i></strong></button><div class="flip" aria-label="末班车该等几分钟？翻页"><button aria-label="上一页" data-step="-1">←</button><output>1 / 5</output><button aria-label="下一页" data-step="1">→</button></div></div>
+<p>延后四分钟的得与失，用车厢和座位说清楚。模拟班次。</p></article>
+<article class="item slides" data-deck="pear" id="pear"><h3>动画课件</h3>
+<button class="plate" data-open="pear" data-page="1"><img src="folios/pear2.webp" alt="三个姿势" width="1600" height="900" loading="lazy" decoding="async"></button>
+
+<div class="line"><button class="caption" data-open="pear" data-page="1"><strong>让一只梨自己走 <i aria-hidden="true">↗</i></strong></button><div class="flip" aria-label="让一只梨自己走翻页"><button aria-label="上一页" data-step="-1">←</button><output>2 / 3</output><button aria-label="下一页" data-step="1">→</button></div></div>
+<p>三张姿势，一条固定的胶带。底板留给画面，文字留给老师。</p></article>
 </div>
-</section></main><footer class="outro"><span>Jee 吉吉 / 作品示范</span><nav aria-label="底部导航"><a href="charts-preview.html">换自己的数据 ↗</a>　<a href="pro.html">Pro 预览与使用许可 ↗</a></nav></footer></div>
-<script src="exhibit.js" defer></script></body></html>
+</div></section>
+<section class="chapter brands" id="brand" aria-labelledby="br-title"><div class="page">
+<header class="head"><h2 id="br-title">Jee Brand</h2><p>从一件产品到一套识别。<br>以下为原创品牌概念，影像为生成式效果图。</p></header>
+<article id="pliio" class="light">
+<div class="lamp"><button type="button" class="open" data-open="pliio"><span class="plate"><img src="folios/pliio.webp" alt="PLIIO 折纸灯" width="1100" height="619" loading="lazy" decoding="async"></span><span class="cap"><strong>PLIIO 折纸灯 <i aria-hidden="true">↗</i></strong><small>包装与动态标识</small></span></button></div>
+<div class="fold"><noscript><img src="folios/motion-still.webp" alt="纸灯展开"></noscript><div id="motion-art"></div><div class="scrub"><button id="motion-toggle">播放一次</button><input aria-label="纸灯展开进度" type="range" id="motion-seek" min="0" max="1000" value="650"><span id="motion-clock">2.7 / 4.2 s</span><button id="motion-save">保存 SVG ↓</button></div><p>支点不动，灯罩沿折痕展开。包装上的线束也从这里出发。</p></div>
+</article>
+<div class="masonry identity">
+<article class="item" id="ebb"><button type="button" class="open" data-open="ebb"><span class="plate"><img src="folios/ebb.webp" alt="EBB 低潮艺术节" width="1100" height="619" loading="lazy" decoding="async"><img src="folios/route-compare.webp" alt="东码头 · 入场票" width="1280" height="610" loading="lazy" decoding="async"></span><span class="cap"><strong>EBB 低潮艺术节 <i aria-hidden="true">↗</i></strong><small>导视与票券</small></span></button><p>路牌、整票、撕下来的副券，都能辨认码头的方向。</p></article>
+<article class="item" id="ovra"><button type="button" class="open" data-open="ovra"><span class="plate"><img src="folios/ovra.webp" alt="OVRA 香氛" width="1100" height="619" loading="lazy" decoding="async"><img src="folios/ovra.svg" alt="三款纸套" width="1400" height="788" loading="lazy" decoding="async"></span><span class="cap"><strong>OVRA 香氛 <i aria-hidden="true">↗</i></strong><small>包装结构</small></span></button><p>从一只瓶身的轮廓取形，在纸套上开一扇辨认香型的窗。</p></article>
+</div>
+<article id="zuzu" class="juice"><div class="tools"><h3>ZUZU · 三种口味的杯垫</h3><label><input type="checkbox" id="mono"> 只用一种油墨</label></div><noscript><img src="folios/identity-range.webp" alt="三只不同切面的杯垫"></noscript><div id="fruit-art"></div><div class="tools"><p>血橙 8 瓣，青柠 10 瓣，红柚 12 瓣。拿掉颜色，切面还在。</p><button id="fruit-save">保存所选 SVG ↓</button></div></article>
+<article id="fold" class="zhe">
+<button class="open" data-open="fold"><span class="plate"><img src="folios/fold-kv.webp" alt="折麦新品主视觉" width="702" height="999" loading="lazy" decoding="async"></span></button>
+<div><button class="open" data-open="fold" data-page="1"><img src="folios/fold-cut.webp" alt="折麦切面" width="791" height="509" loading="lazy" decoding="async"></button>
+<button class="open" data-open="fold" data-page="2"><img src="folios/fold-shelf.webp" alt="货架签结构" width="789" height="466" loading="lazy" decoding="async"></button>
+<div><h3>折麦 · 从断面到货架签</h3><a class="cross" href="#proposal">看同一套主视觉在品牌提案里的用法 ↑</a></div></div>
+</article><article id="rivt" class="denim"><button class="open" data-open="rivt" data-page="1"><span class="plate"><img src="folios/rivt-0782.svg" alt="RIVT 工坊挂签、修补中与可取件的同一件夹克" width="2090" height="720" loading="lazy" decoding="async"></span><span class="cap"><strong>两道针脚，一个字标 <i aria-hidden="true">↗</i></strong><small>织标与工单</small></span></button><p>从工坊挂签到顾客取件页，工单号 0782 始终完整。</p></article>
+</div></section>
+</main>
+<footer id="install"><div class="page">
+<header class="head"><h2>安装与授权</h2><p>选一个 Skill，复制安装请求交给你的助手。<br>商用需另行取得书面授权。</p></header>
+<div class="installrow"><h3>Jee Charts</h3><p>图表、看板、连续报告与演示</p><div><button data-copy="charts">复制安装请求</button><a target="_blank" rel="noopener" href="https://github.com/jigongxian900-dotcom/jee-charts-skill">GitHub ↗</a><a target="_blank" rel="noopener" href="../portfolio/">独立作品集 ↗</a><a target="_blank" rel="noopener" href="https://github.com/jigongxian900-dotcom/jee-charts-skill/blob/main/COMMERCIAL.md">商用说明 ↗</a></div></div>
+<div class="installrow"><h3>Jee PPT</h3><p>演示设计与可编辑演示稿</p><div><button data-copy="ppt">复制安装请求</button><a target="_blank" rel="noopener" href="https://github.com/jigongxian900-dotcom/jee-ppt-skill">GitHub ↗</a><a target="_blank" rel="noopener" href="https://jigongxian900-dotcom.github.io/jee-ppt-skill/">独立作品集 ↗</a><a target="_blank" rel="noopener" href="https://github.com/jigongxian900-dotcom/jee-ppt-skill/blob/main/COMMERCIAL.md">商用说明 ↗</a></div></div>
+<div class="installrow"><h3>Jee Brand</h3><p>视觉识别、包装与应用设计</p><div><button data-copy="brand">复制安装请求</button><a target="_blank" rel="noopener" href="https://github.com/jigongxian900-dotcom/jee-brand-skill">GitHub ↗</a><a target="_blank" rel="noopener" href="https://jigongxian900-dotcom.github.io/jee-brand-skill/">独立作品集 ↗</a><a target="_blank" rel="noopener" href="https://github.com/jigongxian900-dotcom/jee-brand-skill/blob/main/COMMERCIAL.md">商用说明 ↗</a></div></div>
+<p class="policy">自有 Skill 源码按 PolyForm Noncommercial 1.0.0 许可。旧版及第三方素材按各自条款。Pro 仅供预览，尚未收款。</p>
+<div class="base"><a href="pro.html" target="_blank" rel="noopener">Pro 与授权详情 ↗</a><a href="#top">回到页首 ↑</a></div>
+</div></footer>
+<dialog id="viewer" aria-labelledby="v-title">
+<div class="viewhead"><h2 id="v-title"></h2><div class="v-actions"><button id="zoom">放大</button><a id="download" download></a><button id="close" autofocus>关闭 ×</button></div></div>
+<div class="screen"></div><div class="v-bottom"><div class="pick"></div><p id="v-info"></p></div>
+</dialog>
+<script type="application/json" id="catalog">{"zuzu":{"title":"ZUZU 鲜果汽水","info":"罐身上的半个果子，在杯垫上补成整圈。三种口味用 8、10、12 瓣区分。","imgs":[["folios/zuzu.webp","血橙与红柚罐身"],["folios/identity-range.webp","三种切面 · 血橙、青柠、红柚"],["folios/zuzu.svg","双款杯垫原稿"]],"dl":["folios/zuzu.svg","下载 SVG"]},"rivt":{"title":"RIVT 修补工坊","info":"夹克上的两道加固线成为字标末尾的横杠。工坊、修补中、可取件，三处沿用 0782 号。","imgs":[["folios/rivt.webp","织标与加固线"],["folios/rivt-0782.svg","同一编号的挂签与两种状态"],["folios/rivt.svg","工坊物料原稿"]],"dl":["folios/rivt-0782.svg","下载 SVG"]},"ebb":{"title":"EBB 低潮艺术节","info":"把潮线留在路牌和票根上。副券撕下，地点和方向还在。","imgs":[["folios/ebb.webp","潮间带入口导视"],["folios/ebb.svg","东码头 · 入场票"],["folios/route-compare.webp","西防波堤 · 导视和副券"]],"dl":["folios/ebb.svg","下载 SVG"]},"ovra":{"title":"OVRA 香氛","info":"纸套挖出一枚椭圆。卡片插入后，先从这扇小窗看见香型的颜色。","imgs":[["folios/ovra.webp","瓶身与包装开窗"],["folios/ovra.svg","三款纸套"],["folios/ovra-mousse.svg","苔藓调 · 套与卡"]],"dl":["folios/ovra.svg","下载 SVG"]},"pliio":{"title":"PLIIO 折纸灯","info":"从灯罩的折线出发，包装、三折页和动态标识都从同一点展开。","imgs":[["folios/pliio.webp","折纸灯与单色外盒"],["folios/pliio.svg","随盒三折页"],["folios/motion-still.webp","动态标识 · 暮色"]],"dl":["folios/pliio.svg","下载 SVG"]},"rain":{"title":"城市雨落之后","info":"1,000 平方米屋顶留住 18 吨模拟降雨。这是雨停时的暂存量。图表可改，文字和底图分层。","imgs":[["folios/rain1.webp","封面"],["folios/rain2.webp","雨停时的水量分配"],["folios/rain3.webp","100 平方米试验区"]],"dl":["https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx","下载 PPTX"]},"proof":{"title":"一张蓄水图的改稿","info":"模拟蓄水层由 3 吨变为 6 吨，排水由 12 吨变为 9 吨。圆环随工作簿更新；标题和百分比另改。","imgs":[["folios/rainMaster.webp","整页生图原案"],["folios/rainPlate.webp","去字底板"],["folios/rain2.webp","原生图表实渲 · 60%"],["folios/rainEdit.webp","改数后实渲 · 70%"]],"dl":["https://jigongxian900-dotcom.github.io/jee-ppt-skill/rain/after-rain.pptx","下载原稿 PPTX"]},"night":{"title":"末班车该等几分钟？","info":"模拟 N8 线路。延后四分钟能多接 19 人，至少增加 84 人·分钟的等待。车厢和座位均由原生形状组成。","imgs":[["folios/night1.webp","末班车到站"],["folios/night2.webp","换乘曲线"],["folios/night3.webp","座位分布"],["folios/night4.webp","等待成本"],["folios/night5.webp","试行方案"]],"dl":["https://jigongxian900-dotcom.github.io/jee-ppt-skill/night/night.pptx","下载 PPTX"]},"stage":{"title":"多卖了票，为什么少赚？","info":"模拟票房增加 2,400 元，变动成本增加 4,000 元，结余少了 1,600 元。原生表格和折线图都能修改。","imgs":[["folios/stage1.webp","经营复盘"],["folios/stage2.webp","两轮票种结构"],["folios/stage3.webp","结余变动拆解"],["folios/stage4.webp","补回差额的两种票种组合"]],"dl":["https://jigongxian900-dotcom.github.io/jee-ppt-skill/stage/stage.pptx","下载 PPTX"]},"pear":{"title":"让一只梨自己走","info":"保留毛毡梨与胶带的整张底板，在 PowerPoint 里修改练习题和答案。","imgs":[["folios/pear1.webp","定格动画课"],["folios/pear2.webp","三个姿势"],["folios/pear3.webp","帧率练习"]],"dl":["https://jigongxian900-dotcom.github.io/jee-ppt-skill/pear/pear.pptx","下载 PPTX"]},"work":{"title":"客服知识库上线周报","info":"模拟上线前评审，10 项中 8 项已验收。权限和夜班交接都通过后，周五先开 20 席。原生文字与形状，LibreOffice 预览。","imgs":[["folios/work1.webp","上线前评审"],["folios/work2.webp","已验收 8 项，权限和夜班交接仍未通过"],["folios/work3.webp","两项通过后，周五先开 20 席"]],"dl":["folios/work.pptx","下载 PPTX"]},"proposal":{"title":"折麦：掰开，见双层","info":"Jee Brand 原创概念，生成式效果图。18 个文本框、3 张可替换图像，图内字不可单独编辑。LibreOffice 预览。","imgs":[["folios/proposal1.webp","掰开的黑糖燕麦脆片露出两层"],["folios/proposal2.webp","两道荧光斜线指向断面"],["folios/proposal3.webp","货架签上的双斜线与品名"]],"dl":["folios/proposal.pptx","下载 PPTX"]},"research":{"title":"零相关，就没有关系吗？","info":"导读 Matejka 与 Fitzmaurice（CHI 2017）。独立教学模拟，非论文原数据。五张原生散点图含工作簿，LibreOffice 预览。","imgs":[["folios/research1.webp","相关系数为零，就没有关系吗？"],["folios/research2.webp","四组各 240 个点，线性相关系数均为零"],["folios/research3.webp","抛物线反例：y = 2x² − 1"]],"dl":["folios/research.pptx","下载 PPTX"],"source":"https://www.research.autodesk.com/publications/same-stats-different-graphs/"},"seats":{"title":"最后一排","info":"19:30 场的 48 张余票里，有 20 张能凑成双人连座。换个场次继续试。","web":"../portfolio/seats.html"},"heat":{"title":"夜里还有多热？","info":"只统计有记录的夜晚；缺测不能算作凉爽。试调夜间最低温门槛。","web":"../portfolio/heat.html"},"flow":{"title":"达标的还是原来那些店吗？","info":"两个月各有 58 家书店达标。41 家连续达标，17 家进入、17 家跌出。选择一条流带看去向。","web":"../portfolio/flow.html"},"edition":{"title":"印厂里的八本杂志","info":"切换交付量、欠印册数和完成率，三种排法对应三项工作。","web":"../portfolio/edition.html"},"rivers":{"title":"桥的另一岸","info":"从街区出发，实走路线和直线距离不同。修改通行时间，看多一座桥如何改变可达范围。","web":"../portfolio/rivers.html"},"returns":{"title":"退货率降了，五类商品却都在升","info":"把品类占比固定在同一个月，再比较退货率。比例变化不等于产品质量变化。","web":"../portfolio/returns.html"},"ferry":{"title":"白沙线值得再加班吗？","info":"四条航线，两个月。白沙线多收了 9,600 元，每班却少卖 15 张票。逐章回看证据。","web":"../portfolio/ferry.html"},"dispatch":{"title":"晚餐晚到了，支援先去哪？","info":"北城延迟 34 单，东岸 29 单。在第 13 页改动回传数量，看调度顺序什么时候改变。","web":"../showcase/dispatch-deck.html"},"kpi":{"title":"充电园区的一周","info":"逐日峰值和容量上限放在一起，切换周次核对收入和高峰时段。","web":"../showcase/kpi.html"},"trial":{"title":"换成自己的数据","info":"同口径的两期发货与退货数据在浏览器内计算，不上传。","web":"charts-preview.html"},"fold":{"title":"折麦 · 双层脆片","info":"同一款脆片，实物断面、海报、货架签分别承担细节、记忆与识别。原创品牌概念与生成式效果图。","imgs":[["folios/fold-kv.webp","新品主视觉"],["folios/fold-cut.webp","双层断面"],["folios/fold-shelf.webp","货架签上的双斜线"]]}}</script>
+<script src="gallery.js" defer></script></body></html>

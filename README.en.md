@@ -1,27 +1,57 @@
-<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/">
+<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix">
   <picture>
-    <source media="(max-width: 640px)" srcset="assets/readme/stores-en-narrow.svg">
-    <img src="assets/readme/stores-en.svg" width="100%" alt="Jee Charts: in a simulation of 120 bookshops, 58 met target in March and 58 in April. Only 41 did so twice. Select the image to explore the 17 gains and 17 losses.">
+    <source media="(max-width: 640px)" srcset="assets/readme/ledger-en-mobile.svg">
+    <img src="assets/readme/ledger-en.svg" width="100%" alt="Jee Charts: total returns fell from 8.61% to 5.00% in a simulation, even as the return rate rose in every category.">
   </picture>
 </a>
 
-<!-- jee-charts-showreel:start -->
+**Jee Charts** is a data visualization skill for AI agents. Turn your own data into graphics, dashboards, reports or HTML presentations. Each design answers a question and keeps the evidence available to check.
 
-**[Play the 25-second reel](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/)** · [Try the rush-hour chart](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)
+**[Change the shipment mix](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)** · [25-second reel](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/) · [Jee exhibition](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#charts) · [中文](README.md)
 
-<!-- jee-charts-showreel:end -->
+The two categories with the highest March return rates made up 75% of shipments that month and only 27.5% in April. A better total is not the same as better categories. [Check the simulated orders](docs/portfolio/data/returns.json) · [Recalculate with March weights](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates)
 
-**Jee Charts** is a data visualization skill for AI agents. Give it a dataset and a question to make an interactive graphic, dashboard, report or HTML presentation.
+[Bring your own data](#bring-your-own-data) · [Install](#install-and-use)
 
-**[Trace the 17 newcomers](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)** · [Check all 120 records](docs/portfolio/data/flow.json) · [Try 78 templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/) · [Install](#install-and-use)
+## Six questions. Six different charts.
+
+| Seat map · Who can still sit together? | Heatmap · Who leads when readings are missing? |
+| --- | --- |
+| [![342 seats mapped to the simulation, with lines joining 10 possible pairs](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) | [![Eight stations with hatched cells marking missing minimum temperatures](docs/portfolio/images/heat.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) |
+| Forty-eight empty seats fit only ten pairs. Choose a party of four and rerun the allocation. | Eighteen qualifying nights may not be first. Move the threshold from 28°C to 27°C to see whether the ranking changes. |
+
+- **State changes** · [Follow 120 bookshops](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#top). Each month, 58 shops met target. Find the 17 newcomers and 17 departures.
+- **Maps and networks** · [Walking times across three bridges](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10). Add one minute and rerun the routes before switching bridges.
+- **Multiple views of one table** · [Three ways to read a print schedule](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap). Delivery, shortfall and order verification require different charts.
+- **Motion** · [Explore the evening rush hour](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html). Switch between time windows to see where extra support should go.
+
+## From a chart to a complete deliverable
+
+| Deliverable | Try a real example |
+| --- | --- |
+| [Dashboard · Charging station review](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/kpi.html) | Switch weeks and find which peak crossed the power limit. |
+| [Report · The ferry line in three chapters](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) | Revenue increased by ¥9,600, but each departure sold 15 fewer tickets. Find out why. |
+| [HTML deck · Dinner dispatch](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html) | Add late reports on slide 13. Five more orders produce a tie. Six change the destination. |
+
+[Browse 78 reusable examples](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/): 66 charts, 6 reports and 6 HTML presentations. Paste figures into a chart and export SVG, HTML or JSON. Reports and decks have separate data and layout requirements.
+
+## Bring your own data
+
+1. **Try a chart without installing anything.** Open the [actual vs. target template](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet), paste your figures and check whether the gap is clear. Verify the units and denominator before exporting.
+2. **Install the skill for a new question.** Run this command in your project. Give the agent a dataset, a question and a delivery format, and ask it to use Jee Charts. [Manual installation and troubleshooting](#install-and-use).
 
 ~~~sh
 npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 ~~~
 
-[中文](README.md) · [Jee home](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/) · [Jee PPT](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [Jee Brand](https://jigongxian900-dotcom.github.io/jee-brand-skill/) · [Pro & commercial use](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html)
+3. **Recalculate before sharing.** Reproduce the cover with the [sample orders](docs/portfolio/data/returns.json). Ask for overall and category rates with denominators, then recompute April with March's mix. Check the [worked example](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates): April would be **9.87%**, not 5.00%. Generated HTML can contain the input data. Review fields and access before sharing.
+
+[Trace the 17 newcomers](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/) · [中文](README.md) · [Jee projects](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/) · [Jee PPT](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [Jee Brand](https://jigongxian900-dotcom.github.io/jee-brand-skill/) · [Pro & commercial use](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html)
 
 [Commercial licensing](COMMERCIAL.md) · [License scope](LICENSE-SCOPE.md)
+
+<details>
+<summary>Browse ten studies: originals, downloads and checks</summary>
 
 ## Choose an output
 
@@ -60,9 +90,6 @@ At most **10 couples**, six of them in the back row. For parties of four, only t
 
 Both studies use synthetic data. The weather story marks missing readings with hatching. The operating review puts the total and five categories on one scale. Download either HTML for offline use. [View all ten works](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#new)
 
-<details>
-<summary>Watch the 16-second returns example, with animation and source records</summary>
-
 The two categories with the highest return rates fell from 75% to 27.5% of shipments. That shift hides a rise in all five rates. [Inspect the simulated orders](docs/portfolio/data/returns.json).
 
 **[Watch the 16-second demo](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/)** · **[Open live example](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)**
@@ -71,8 +98,6 @@ The two categories with the highest return rates fell from 75% to 27.5% of shipm
   <source media="(max-width: 640px)" srcset="docs/portfolio/film/click-mobile.gif">
   <img src="docs/portfolio/film/click-wide.gif" width="760" alt="Switching the scenario changes the hypothetical rate from 4.15% to 9.87%.">
 </picture>
-
-</details>
 
 ## One print schedule, three different priorities
 
@@ -138,9 +163,6 @@ Paste rows in the browser to recalculate a chart and export SVG, HTML or JSON. R
 
 All ten cases use synthetic data. The bookshop and returns studies are custom designs, not one-click templates. [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [How these examples were made](examples/field-notes/README.md)
 
-<details>
-<summary>Ten decision types, with charts and ways to verify the result</summary>
-
 ## Find a task
 
 | Task | Question | Explore and verify |
@@ -158,8 +180,6 @@ All ten cases use synthetic data. The bookshop and returns studies are custom de
 
 [All tasks](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#use) · [Selection guide](docs/catalog.md) · [Machine-readable inventory](assets/chart-inventory.json) · [Try different shapes and download SVG](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-shapes.html)
 
-</details>
-
 <a id="autonomous-examples"></a>
 
 ## More work by subject
@@ -171,12 +191,11 @@ All ten cases use synthetic data. The bookshop and returns studies are custom de
 | How do I turn source materials into a report? | [Extract evidence](references/start-from-materials.md) · [Annual review](references/annual-review.md) · [Technical report](references/model-technical-report.md) · [Layouts](references/report-layouts.md) |
 | Can my records support the conclusion? | [Operating windows](references/operating-window.md) · [Spatial data](references/geospatial-maps.md) · [Specialist methods](references/specialist-entry-index.md) |
 
-<details>
-<summary>Showreel poster and player</summary>
-
 <p>
   <a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/"><img src="docs/showcase/reel/cover.webp" width="100%" alt="Jee Charts: data graphics, interactive analysis, dashboards, reports and live presentations."></a>
 </p>
+
+
 
 </details>
 

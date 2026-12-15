@@ -1,27 +1,57 @@
-<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/">
+<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix">
   <picture>
-    <source media="(max-width: 640px)" srcset="assets/readme/stores-zh-narrow.svg">
-    <img src="assets/readme/stores-zh.svg" width="100%" alt="Jee Charts：模拟书店的目标达成率。三月与四月各有 58 家达标，只有 41 家连续达标，17 家新达标，17 家跌出。点图筛选门店。">
+    <source media="(max-width: 640px)" srcset="assets/readme/ledger-zh-mobile.svg">
+    <img src="assets/readme/ledger-zh.svg" width="100%" alt="Jee Charts：模拟订单中总体退货率从 8.61% 降到 5.00%，五类商品的退货率却都上升。">
   </picture>
 </a>
 
-<!-- jee-charts-showreel:start -->
+**Jee Charts** 是给 AI 助手用的数据可视化 Skill。用自己的表做定制信息图、看板、连续报告或 HTML 演示。图形按业务问题设计，结论能回到源数据。
 
-**[播放 25 秒作品片](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/)** · [先玩晚高峰图](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)
+**[切换发货结构，看退货率如何变化](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)** · [25 秒横版作品片](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/) · [Jee 作品展](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#charts) · [English](README.en.md)
 
-<!-- jee-charts-showreel:end -->
+三月退货率最高的两类商品，占发货量的 75%；四月只占 27.5%。总体变好不等于品类变好。[核对模拟订单](docs/portfolio/data/returns.json) · [固定三月结构重算](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates)
 
-**Jee Charts** 是给 AI 助手用的数据可视化技能。给它一张表和一个问题，做成能操作的图、看板、连续报告或 HTML 演示。
+[用自己的表](#用自己的表怎么开始) · [安装](#安装与第一次使用)
 
-**[筛出 17 家新达标书店](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)** · [核对 120 家原数](docs/portfolio/data/flow.json) · [试用 78 套模板](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/) · [安装](#安装与第一次使用)
+## 六种问题，不用同一种图
+
+| 座席图 · 谁还能坐在一起 | 热力图 · 没有读数，还能判第一吗 |
+| --- | --- |
+| [![342 个席位一一对应模拟数据，连线标记可同坐的 10 对](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) | [![八个站的最低气温，斜纹标记缺测](docs/portfolio/images/heat.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/heat.html#28) |
+| 有 48 张空票，双人同行最多只能坐 10 组。改成四人，再重新排一遍。 | 18 个夜晚未必是第一。把最低温从 28°C 改成 27°C，看排名能不能定。 |
+
+- **状态迁移** · [120 家书店的流向图](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#top)。两月都是 58 家达标，分别筛出 17 家新达标和 17 家跌出。
+- **地图与网络** · [三座桥的步行覆盖](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10)。多给 1 分钟，重新选桥，而不是把圈画得更大。
+- **同表多解** · [印厂排期的三种表达](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap)。交付、欠交与复核看同一份订单，换判断就换图形。
+- **动态图** · [晚高峰按时刻切换](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)。同一天的总量不告诉你哪一班先增援，试着切换时段。
+
+## 不只是一张图
+
+| 交付 | 看成品，动手试 |
+| --- | --- |
+| [数据看板 · 园区充电](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/kpi.html) | 换一周，找出哪天峰值功率超限。 |
+| [连续报告 · 白沙线](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) | 票款多了 9,600 元，每班却少卖 15 张。逐章查增收来自哪里。 |
+| [会议演示 · 晚餐配送](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html) | 到第 13 页补传东岸订单。5 单打平，6 单就改派。 |
+
+[查看 78 个可复用样例](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)：66 个单图、6 篇连续报告、6 套 HTML 演示。单图可在网页粘贴数字并导出 SVG、HTML 或 JSON。报告和演示各有数据与编排结构。
+
+## 用自己的表，怎么开始？
+
+1. **先试图，不用安装。** 打开[实际与目标模板](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet)，粘贴有实际值和目标值的表。核一下单位和分母，确认图里能不能读出缺口，再导出。
+2. **有新问题，用 Skill 从头设计。** 在项目里运行下面的命令。把表、业务问题和交付格式交给 Agent，点名 Jee Charts。[手动安装与排错](#安装与第一次使用)。
 
 ~~~sh
 npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 ~~~
 
-[English](README.en.md) · [Jee 主页](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/) · [Jee PPT](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [Jee Brand](https://jigongxian900-dotcom.github.io/jee-brand-skill/) · [Pro 与商用](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html)
+3. **先复算，再分发。** 用[退货模拟订单](docs/portfolio/data/returns.json)做一次：让 Agent 算两个月的总体率和各品类率，把分母留在图中，再固定三月发货结构重算四月。对照[示例](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates)：固定三月结构后，四月为 **9.87%**，不是 5.00%。生成的 HTML 可能内嵌输入数据，发送前先核对字段与读者权限。
+
+[筛出 17 家新达标书店](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/) · [English](README.en.md) · [Jee 系列](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/) · [Jee PPT](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) · [Jee Brand](https://jigongxian900-dotcom.github.io/jee-brand-skill/) · [Pro 与商用](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/pro.html)
 
 [商业授权](COMMERCIAL.md) · [许可范围](LICENSE-SCOPE.md)
+
+<details>
+<summary>展开十个案例：原图、下载与验算</summary>
 
 ## 想做哪一种？
 
@@ -60,9 +90,6 @@ npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 
 两件均为模拟数据，按各自问题定制。气象报道用斜纹标缺测，经营复核用同一把尺比较总体和分组。两者都能下载 HTML 离线使用。[浏览十个现场](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#new)
 
-<details>
-<summary>用另外 16 秒看懂退货率的反差 · 含动图与原数</summary>
-
 总体从 **8.61% 降到 5.00%**。退货率最高的两类商品，发货占比从 75% 降到 27.5%。[原数](docs/portfolio/data/returns.json)
 
 **[观看 16 秒演示 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/)** · **[打开交互案例 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)**
@@ -71,8 +98,6 @@ npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
   <source media="(max-width: 640px)" srcset="docs/portfolio/film/click-mobile.gif">
   <img src="docs/portfolio/film/click-wide.gif" width="760" alt="在两个假设间切换，4.15% 变为 9.87%。">
 </picture>
-
-</details>
 
 ## 同一张排期表，先查哪本刊物？
 
@@ -138,9 +163,6 @@ npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 
 十件作品均用模拟数据。书店迁移图与退货分析按问题专门设计，不是安装后直接套用的模板。[图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [案例如何制作](examples/field-notes/README.md)
 
-<details>
-<summary>十类问题的图型选择、换数入口与验证方法</summary>
-
 ## 从你要做的判断出发
 
 | 用途 | 先问一句 | 打开作品、试操作、核对依据 |
@@ -158,8 +180,6 @@ npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 
 [全部用途](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#use) · [图形选型依据](docs/catalog.md) · [机器可读目录](assets/chart-inventory.json) · [同一组数据换图形、下载 SVG](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-shapes.html)
 
-</details>
-
 <a id="autonomous-examples"></a>
 
 ## 复杂业务与专题
@@ -171,12 +191,11 @@ npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 | 有一份材料，如何组织成报告？ | [从材料提取证据](references/start-from-materials.md) · [年度复盘](references/annual-review.md) · [技术报告](references/model-technical-report.md) · [纸面、长文和演示](references/report-layouts.md) |
 | 现有数据够不够支撑判断？ | [经营时间窗](references/operating-window.md) · [地理口径](references/geospatial-maps.md) · [专项入口索引](references/specialist-entry-index.md) |
 
-<details>
-<summary>作品片封面与原片</summary>
-
 <p>
   <a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/"><img src="docs/showcase/reel/cover.webp" width="100%" alt="Jee Charts 见数：定制信息图、交互分析、看板、连续报告和动态演示。"></a>
 </p>
+
+
 
 </details>
 

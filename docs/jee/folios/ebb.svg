@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="788" viewBox="0 0 1400 788" role="img" aria-labelledby="title" font-family="Arial,Helvetica,sans-serif">
+<title id="title">EBB · Entry ticket and detachable wayfinding stub</title><rect width="1400" height="788" fill="#d7e3e4"/><g transform="translate(90 123)">
+
+<clipPath id="board"><path d="M0 0H936a18 18 0 0 0 36 0H1220V512H0Z"/></clipPath>
+<g clip-path="url(#board)">
+<path transform="translate(0 461)" d="M0 0Q75-45 148-10T310-8T453 8T604 20T756-6T882-3T1015-1T1220-12V-470H0Z" fill="#0628aa"/>
+<g fill="none" stroke="#e9ff14" stroke-width="3"><path transform="translate(0 377)" d="M0 0Q75-45 148-10T310-8T453 8T604 20T756-6T882-3T1015-1T1220-12"/><path transform="translate(0 396)" d="M0 0Q75-45 148-10T310-8T453 8T604 20T756-6T882-3T1015-1T1220-12"/><path transform="translate(0 416)" d="M0 0Q75-45 148-10T310-8T453 8T604 20T756-6T882-3T1015-1T1220-12"/><path transform="translate(0 436)" d="M0 0Q75-45 148-10T310-8T453 8T604 20T756-6T882-3T1015-1T1220-12"/></g>
+<path d="M954 0V512" stroke="#d7e3e4" stroke-width="2" stroke-dasharray="9 9"/>
+<g color="#fafaf3" transform="translate(42 45) scale(1.18)"><path fill="currentColor" fill-rule="evenodd" d="M0 0H81V37H37V96H75V132H37V197H81V234H0Z M98 0H147Q190 0 190 47V82Q190 106 175 111Q193 118 193 145V186Q193 234 148 234H98Z M135 36H142Q153 36 153 50V81Q153 95 142 95H135Z M135 129H142Q156 129 156 145V181Q156 198 142 198H135Z M210 0H259Q302 0 302 47V82Q302 106 287 111Q305 118 305 145V186Q305 234 260 234H210Z M247 36H254Q265 36 265 50V81Q265 95 254 95H247Z M247 129H254Q268 129 268 145V181Q268 198 254 198H247Z"/></g>
+<g color="#fafaf3" transform="translate(993 44) scale(.33)"><path fill="currentColor" fill-rule="evenodd" d="M0 0H81V37H37V96H75V132H37V197H81V234H0Z M98 0H147Q190 0 190 47V82Q190 106 175 111Q193 118 193 145V186Q193 234 148 234H98Z M135 36H142Q153 36 153 50V81Q153 95 142 95H135Z M135 129H142Q156 129 156 145V181Q156 198 142 198H135Z M210 0H259Q302 0 302 47V82Q302 106 287 111Q305 118 305 145V186Q305 234 260 234H210Z M247 36H254Q265 36 265 50V81Q265 95 254 95H247Z M247 129H254Q268 129 268 145V181Q268 198 254 198H247Z"/></g>
+<g color="#e9ff14" transform="translate(756 270)"><path d="M0 0H132M76-51L132 0L76 51" fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-width="17" /></g>
+<g color="#e9ff14" transform="translate(1014 270)"><path d="M0 0H132M76-51L132 0L76 51" fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-width="17" /></g>
+<g font-weight="bold" fill="#fff" font-size="30" letter-spacing="-1">
+<text x="470" y="67">LOW TIDE</text><text x="470" y="101">ARTS FESTIVAL</text>
+<text x="470" y="307">EAST PIER</text><text x="993" y="178">EAST PIER</text>
+</g><g font-size="19" fill="#fff" letter-spacing="1.2"><text x="895" y="67" text-anchor="end">PASS / 0248</text><text x="1179" y="67" text-anchor="end">0248</text></g></g></g>
+</svg>

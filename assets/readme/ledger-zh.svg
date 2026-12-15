@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="414" viewBox="0 0 1200 414" role="img" aria-labelledby="name desc"><title id="name">Jee Charts</title><desc id="desc">模拟订单中，三月至四月总体退货率从 8.61% 降到 5.00%，五类商品各自的退货率却都上升。空心标三月，实心标四月。</desc>
+<rect width="1200" height="414" fill="#0e1d30"/>
+<path d="M43 42 L1157 42" stroke="#4b5f73" stroke-width="1.3" fill="none"/>
+<text x="42" y="132" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="76" font-weight="400" font-style="normal" letter-spacing="-4" fill="#fbf3de">Jee</text>
+<text x="148" y="132" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="76" font-weight="400" font-style="italic" letter-spacing="-4" fill="#fbf3de">Charts</text>
+<text x="1157" y="28" text-anchor="end" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="16" font-weight="500" font-style="normal" letter-spacing="2" fill="#bbccdd">JEE / FIELD NOTES · 10</text>
+<text x="43" y="171" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="1" fill="#bbccdd">03 → 04 / 模拟订单</text>
+<text x="43" y="225" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="38" font-weight="500" font-style="normal" letter-spacing="0" fill="#fbf3de">总体退货率下降，</text>
+<text x="43" y="280" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="37" font-weight="500" font-style="normal" letter-spacing="0" fill="#fbf3de">各品类退货率都上升。</text>
+<path d="M470 68 L470 368" stroke="#4b5f73" stroke-width="1.3" fill="none"/>
+<text x="501" y="93" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="1" fill="#bbccdd">退货率 / 订单</text>
+<text x="1141.0" y="93" text-anchor="end" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="19" font-weight="500" font-style="normal" letter-spacing="0" fill="#bbccdd">○ 三月　● 四月</text>
+<path d="M678.0 133 L1141.0 133" stroke="#4b5f73" stroke-width="0.9" fill="none"/>
+<text x="501" y="138.7" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="19" font-weight="500" font-style="normal" letter-spacing="0" fill="#fbf3de">总体</text>
+<path d="M943.76 133 L832.33 133" stroke="#80e3ce" stroke-width="2.7" fill="none"/>
+<circle cx="943.76" cy="133" r="4.4" stroke="#80e3ce" stroke-width="2.2" fill="#0e1d30"/>
+<circle cx="832.33" cy="133" r="4.4" stroke="#80e3ce" stroke-width="2.2" fill="#80e3ce"/>
+<text x="822.33" y="138.7" text-anchor="end" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="0" fill="#80e3ce">5.00%</text>
+<text x="953.76" y="138.7" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="0" fill="#bbccdd">8.61%</text>
+<path d="M678.0 186 L1141.0 186" stroke="#4b5f73" stroke-width="0.9" fill="none"/>
+<text x="501" y="191.7" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="19" font-weight="500" font-style="normal" letter-spacing="0" fill="#fbf3de">徒步鞋</text>
+<path d="M1048.4 186 L1094.7 186" stroke="#ff9f89" stroke-width="2.7" fill="none"/>
+<circle cx="1048.4" cy="186" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#0e1d30"/>
+<circle cx="1094.7" cy="186" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#ff9f89"/>
+<text x="1103.7" y="177" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="0" fill="#ff9f89">13.5%</text>
+<path d="M678.0 226 L1141.0 226" stroke="#4b5f73" stroke-width="0.9" fill="none"/>
+<text x="501" y="231.7" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="19" font-weight="500" font-style="normal" letter-spacing="0" fill="#fbf3de">硬壳衣</text>
+<path d="M924.93 226 L971.23 226" stroke="#ff9f89" stroke-width="2.7" fill="none"/>
+<circle cx="924.93" cy="226" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#0e1d30"/>
+<circle cx="971.23" cy="226" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#ff9f89"/>
+<path d="M678.0 266 L1141.0 266" stroke="#4b5f73" stroke-width="0.9" fill="none"/>
+<text x="501" y="271.7" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="19" font-weight="500" font-style="normal" letter-spacing="0" fill="#fbf3de">速干裤</text>
+<path d="M832.33 266 L847.77 266" stroke="#ff9f89" stroke-width="2.7" fill="none"/>
+<circle cx="832.33" cy="266" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#0e1d30"/>
+<circle cx="847.77" cy="266" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#ff9f89"/>
+<path d="M678.0 306 L1141.0 306" stroke="#4b5f73" stroke-width="0.9" fill="none"/>
+<text x="501" y="311.7" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="19" font-weight="500" font-style="normal" letter-spacing="0" fill="#fbf3de">保温杯</text>
+<path d="M739.73 306 L755.17 306" stroke="#ff9f89" stroke-width="2.7" fill="none"/>
+<circle cx="739.73" cy="306" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#0e1d30"/>
+<circle cx="755.17" cy="306" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#ff9f89"/>
+<path d="M678.0 346 L1141.0 346" stroke="#4b5f73" stroke-width="0.9" fill="none"/>
+<text x="501" y="351.7" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="19" font-weight="500" font-style="normal" letter-spacing="0" fill="#fbf3de">头巾</text>
+<path d="M708.87 346 L730.47 346" stroke="#ff9f89" stroke-width="2.7" fill="none"/>
+<circle cx="708.87" cy="346" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#0e1d30"/>
+<circle cx="730.47" cy="346" r="4.4" stroke="#ff9f89" stroke-width="2.2" fill="#ff9f89"/>
+<path d="M678.0 346 L678.0 352" stroke="#4b5f73" stroke-width="1.3" fill="none"/>
+<text x="678.0" y="371" text-anchor="middle" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="0" fill="#bbccdd">0%</text>
+<path d="M832.33 346 L832.33 352" stroke="#4b5f73" stroke-width="1.3" fill="none"/>
+<text x="832.33" y="371" text-anchor="middle" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="0" fill="#bbccdd">5%</text>
+<path d="M986.67 346 L986.67 352" stroke="#4b5f73" stroke-width="1.3" fill="none"/>
+<text x="986.67" y="371" text-anchor="middle" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="0" fill="#bbccdd">10%</text>
+<path d="M1141.0 346 L1141.0 352" stroke="#4b5f73" stroke-width="1.3" fill="none"/>
+<text x="1141.0" y="371" text-anchor="middle" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="0" fill="#bbccdd">15%</text>
+<path d="M44 311 L426 311" stroke="#4b5f73" stroke-width="1.3" fill="none"/>
+<text x="44" y="341" text-anchor="start" font-family="&quot;Helvetica Neue&quot;,Arial,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,&quot;Noto Sans CJK SC&quot;,sans-serif" font-size="18" font-weight="500" font-style="normal" letter-spacing="0" fill="#bbccdd">高退货两类商品合计发货占比</text>
+<text x="43" y="377" text-anchor="start" font-family="Georgia,Times New Roman,serif" font-size="31" font-weight="400" font-style="normal" letter-spacing="0" fill="#80e3ce">75.0% → 27.5%</text>
+</svg>

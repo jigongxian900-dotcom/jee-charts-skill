@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>修理铺的六月</title><style>.viewport{position:fixed;inset:0;display:grid;place-items:center;background:var(--stage-surround,var(--paper,transparent))}
+.frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
+.frame>.stage{width:1600px;height:900px;zoom:var(--scale)}
+.frame>.stage:focus{outline:0}
+@supports not (zoom:1){.frame>.stage{transform:scale(var(--scale));transform-origin:0 0}}
+.scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.scene[hidden]{display:none}
+.page-turns{position:absolute;inset:0;z-index:2;pointer-events:none}
+.page-turns button{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:clamp(25px,3vw,44px);height:48px;padding:0;border:0;background:transparent;color:var(--stage-ink,#2b2522);font:500 clamp(22px,2.45vw,36px)/1 system-ui;opacity:.72;cursor:pointer;pointer-events:auto}
+.page-turns [data-action=prev]{inset-inline-start:0}
+.page-turns [data-action=next]{inset-inline-end:0}
+.page-turns button:is(:hover,:focus-visible){opacity:1}
+.page-turns button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.page-turns button:disabled{opacity:.24;cursor:default}
+@media print{.page-turns{display:none}}
+.variant-marks.enter{animation:arrive .38s ease-out}
+@media(prefers-reduced-motion:reduce){.variant-marks.enter{animation:none}}
+.moving .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--duration,1s) cubic-bezier(.32,.05,.28,1) var(--delay,0s) both}
+.moving .trace{clip-path:inset(0 100% 0 0);animation:trace var(--duration,1.2s) cubic-bezier(.30,.07,.23,1) var(--delay,0s) both}
+.moving .arrive{animation:arrive var(--duration,.46s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) both}
+.moving .lineage{animation:lineage var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:center}
+.moving .from-left{animation:from-left var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:left center}
+.moving .from-right{animation:from-right var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:right center}
+.moving .from-base{animation:from-base var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:bottom}
+.moving .from-top{animation:from-top var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:top}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes trace{to{clip-path:inset(0 0 0 0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes lineage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes from-left{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes from-right{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes from-base{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes from-top{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.dockbar{position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;height:47px;pointer-events:none}
+.dockbar .dock{display:flex;gap:8px;align-items:center;background:#221b22;color:#fff2e6;padding:6px 11px;font-size:14px;transform:translateY(calc(100% + 2px));transition:transform .2s ease;pointer-events:auto}
+.dockbar.shown .dock,.dockbar:focus-within .dock,.dockbar:hover .dock{transform:none}
+.dockbar button,.tray>header button{border:0;background:transparent;padding:6px 9px;color:inherit}
+.dockbar button:disabled{opacity:.35;cursor:default}
+.step-count{min-width:53px;text-align:center;font-variant-numeric:tabular-nums}
+.peek{position:fixed;right:14px;top:14px;z-index:3;border:0;background:#221b22;color:#fff2e6;font-size:16px;padding:6px 13px;opacity:0;transition:opacity .2s ease}
+.peek:hover,.peek:focus-visible,.peek.revealed{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog.tray{border:0;background:#302631;color:#fff2e6;width:min(1160px,92vw);max-height:88dvh;padding:25px 30px 28px}
+dialog.tray::backdrop{background:#1e161ede}
+.tray>header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #6d5b68;margin-bottom:20px}
+.tray>header h2{font-size:26px}
+.tray>p,.tray .source-links a{font-size:16px}
+.tray .source-links a{display:inline-block;margin:7px 16px 7px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.gallery button{text-align:left;border:1px solid #695667;background:#3b2f3c;color:inherit;min-height:68px;padding:9px 13px;font-size:16px}
+.gallery button:hover,.gallery button[aria-current=true]{background:#573e52}
+.gallery b{display:block;font-size:12px;color:#f7bdad}
+.gallery .thumb-frame{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:6px;pointer-events:none}
+.gallery .thumb-frame .scene{position:absolute;inset:0;zoom:var(--thumb-scale,.205);display:block}
+@supports not (zoom:1){.gallery .thumb-frame .scene{transform:scale(var(--thumb-scale,.205));transform-origin:0 0}}
+.thumb-frame .scene .chooser{display:none}
+@media(min-width:1100px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.dockbar .dock{gap:2px}.dockbar button{padding-inline:4px}.peek{opacity:1}}
+@media(prefers-reduced-motion:reduce){.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar .dock,.peek{transition:none}}
+@page{size:1600px 900px;margin:0}
+@media print{.viewport{background:transparent}}
+@media print{html,body{width:1600px;height:auto;overflow:visible}.viewport,.frame,.stage{display:block;position:static;width:1600px;height:auto;transform:none;zoom:1}.scene,.scene[hidden]{display:block!important;width:1600px;height:900px;break-after:page;print-color-adjust:exact}.scene:last-child{break-after:auto}.moving *{animation:none!important;transition:none!important;clip-path:none!important}.moving .draw,.moving .kpi-trace,.moving .kpi-ring-fill{stroke-dashoffset:0!important}.dockbar,.peek,.chooser,dialog{display:none!important}}
+.kit{
+  --paper:#E9EAEC;--ink:#231f20;--muted:#625755;--rule:#c3b2a2;
+  --base:#854a45;--accent:#9b3829;--ghost:#d7c8b8;--counter:#e1d5c5;
+  --title:"Noto Serif SC","Songti SC",SimSun,serif;
+  --body:"Noto Sans SC","Microsoft YaHei",sans-serif;--digits:"Bahnschrift","Arial",sans-serif;
+  --slow:.88s;--hold:.56s;
+  margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--body)
+}
+.kit[data-style="narrative"]{
+  --paper:#13252b;--ink:#f7ead1;--muted:#b4c7c6;--rule:#5c7174;
+  --base:#a8cfcb;--accent:#ffc08c;--ghost:#344e51;--counter:#21393d;
+  --slow:1.12s;--hold:.66s
+}
+.kit[data-style="audit"]{
+  --paper:#ecf1f4;--ink:#172a3b;--muted:#465d6f;--rule:#a1b5c4;
+  --base:#47738d;--accent:#9d372b;--ghost:#c6d3dd;--counter:#dce6ec;
+  --title:"Noto Sans SC","Microsoft YaHei",sans-serif;--slow:.76s;--hold:.44s
+}
+.kit,.kit *{box-sizing:border-box}
+.kit .scene{font:400 22px/1.46 var(--body)}
+.kit .scene[data-tone="counter"]{background:var(--counter)}
+.kit .page-head{position:absolute;left:84px;right:90px;top:69px;z-index:1;pointer-events:none}
+.kit .page-head .topic{margin:0;color:var(--accent);font:660 21px/1.3 var(--body);letter-spacing:.08em}
+.kit .page-head h2{margin:21px 0 0;font:620 66px/1.14 var(--title);letter-spacing:-.057em;text-wrap:balance}
+.kit .page-head h2 span{display:block}
+.kit .page-head .note{margin:21px 0 0;color:var(--muted);font-size:24px;line-height:1.5;max-width:920px}
+.kit .dominant{position:absolute;z-index:2;font-variant-numeric:tabular-nums}
+.kit .dominant b{display:block;font:620 min(var(--hero-size,111px),calc(924px / var(--digit-count,8)))/.96 var(--digits);letter-spacing:-.069em;color:var(--accent)}
+.kit .dominant span{display:block;margin-top:14px;color:var(--muted);font-size:22px;font-weight:600}
+.kit .chart-area{position:absolute;top:293px;left:82px;right:85px;bottom:104px}
+.kit .chart-area .plot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kit .plot text{fill:var(--ink);font-family:var(--body);font-variant-numeric:tabular-nums}
+.kit .plot .sm{font-size:23px;fill:var(--muted)}
+.kit .plot .label{font-size:25px;font-weight:650}
+.kit .plot .read{font:660 34px var(--digits);letter-spacing:-.035em}
+.kit .plot .major{font:650 62px var(--digits);fill:var(--accent);letter-spacing:-.065em}
+.kit .plot .gloss{stroke:var(--rule);fill:none;stroke-width:1.15}
+.kit .plot .main{fill:var(--accent)}
+.kit .plot .data{fill:var(--base)}
+.kit .plot .context{fill:var(--ghost)}
+.kit .plot .ink{fill:var(--ink)}
+.kit .plot .evidence-line{stroke:var(--base);fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.kit .plot .bar-dot,.kit .plot .bar-tick,.kit .plot .slender-bar{display:none}
+.kit[data-style="narrative"] .plot .broad-bar,.kit[data-style="audit"] .plot .broad-bar{display:none}
+.kit[data-style="narrative"] .plot .bar-dot,.kit[data-style="narrative"] .plot .slender-bar,
+.kit[data-style="audit"] .plot .bar-tick,.kit[data-style="audit"] .plot .slender-bar{display:inline}
+.kit .plot .point{stroke:var(--paper);stroke-width:2}
+.kit .plot .paper-label{fill:var(--paper);font-weight:660}
+.kit .plot .upper{transform-box:fill-box;transform-origin:left center}
+.kit .frame-foot{position:absolute;bottom:27px;left:84px;right:85px;display:flex;justify-content:space-between;gap:30px;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:16px}
+.kit .frame-foot time{font-variant-numeric:tabular-nums}
+.kit .scene-trajectory .page-head,.kit .scene-structure .page-head,.kit .scene-ledger .page-head,
+.kit .scene-bridge .page-head,.kit .scene-parallel .page-head{right:451px}
+.kit .scene-trajectory .dominant,.kit .scene-structure .dominant,.kit .scene-ledger .dominant,
+.kit .scene-bridge .dominant,.kit .scene-parallel .dominant{right:85px;top:74px;text-align:right}
+.kit .scene-poster .page-head{width:687px;top:121px}
+.kit .scene-poster .page-head h2{font-size:104px;max-width:680px;margin-top:30px}
+.kit .scene-poster .page-head .note{max-width:490px}
+.kit .scene-poster .dominant{left:84px;top:627px}
+.kit .scene-poster .chart-area{left:752px;top:186px;right:86px;bottom:175px}
+.kit .scene-compare .page-head,.kit .scene-rank .page-head{width:530px;top:150px}
+.kit .scene-compare .page-head h2,.kit .scene-rank .page-head h2{font-size:68px}
+.kit .scene-compare .dominant,.kit .scene-rank .dominant{left:84px;top:570px}
+.kit .scene-compare .chart-area,.kit .scene-rank .chart-area{left:646px;top:160px;right:80px;bottom:174px}
+.kit .scene-decision .page-head{top:158px;right:661px}
+.kit .scene-decision .page-head h2{font-size:87px}
+.kit .scene-decision .dominant{left:880px;right:86px;top:192px;text-align:right}
+.kit .scene-decision .dominant b{--hero-size:153px}
+.kit .scene-decision .actions{position:absolute;left:86px;right:86px;top:568px;display:flex;gap:23px}
+.kit .scene-decision .actions p{flex:1;margin:0;padding:20px 7px 15px;border-top:1px solid var(--rule);font-size:25px;line-height:1.45}
+.kit[data-style="briefing"] .page-head h2{font-family:var(--body);font-size:68px;font-weight:790;letter-spacing:-.064em}
+.kit[data-style="briefing"] .scene-ledger .page-head{top:82px}
+.kit[data-style="narrative"] .scene-trajectory .page-head{top:96px}
+.kit[data-style="narrative"] .scene-trajectory .chart-area{top:310px}
+.kit[data-style="audit"] .page-head h2{font-size:61px;letter-spacing:-.056em}
+.kit[data-style="audit"] .scene-poster .dominant b{--hero-size:110px}
+.kit[data-style="audit"] .chart-area{border-block:1px solid var(--rule)}
+.kit[data-style="audit"] .scene-ledger .dominant b{--hero-size:101px}
+/* Meeting: a colored metric field, then wide evidence that reads across the room. */
+.kit[data-style="briefing"]{
+  --paper:#F2F3F5;--ink:#24201d;--muted:#665650;--rule:#beb0a5;
+  --base:#776d62;--accent:#a72932;--counter:#eee5dc;--signal:#8e2730
+}
+.kit[data-style="briefing"] .scene-poster:before{
+  content:"";position:absolute;inset:0 auto 0 0;width:565px;background:var(--signal)
+}
+.kit[data-style="briefing"] .scene-poster .page-head{left:634px;right:84px;width:auto;top:88px}
+.kit[data-style="briefing"] .scene-poster .page-head h2{font-size:80px;max-width:none}
+.kit[data-style="briefing"] .scene-poster .page-head .note{max-width:760px}
+.kit[data-style="briefing"] .scene-poster .dominant{left:80px;top:365px;width:438px}
+.kit[data-style="briefing"] .scene-poster .dominant b{--hero-size:130px;color:#fff8ec}
+.kit[data-style="briefing"] .scene-poster .dominant span,.kit[data-style="briefing"] .scene-poster .frame-foot span{color:#fff8ec}
+.kit[data-style="briefing"] .scene-poster .chart-area{left:623px;top:382px;bottom:91px}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .page-head{top:64px;width:740px}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .dominant{top:113px;left:auto;right:83px;text-align:right}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .chart-area{left:154px;right:131px;top:348px;bottom:76px}
+.kit[data-style="briefing"] .scene-decision .page-head h2{font-size:84px}
+.kit[data-style="briefing"] .scene-decision .actions p{border-top:5px solid var(--accent)}
+/* Narrative: open landscape across the page, asymmetry, and a restrained accent. */
+.kit[data-style="narrative"] .scene-poster .page-head{left:90px;top:80px;right:89px;width:auto}
+.kit[data-style="narrative"] .scene-poster .page-head h2{font-size:90px;max-width:800px}
+.kit[data-style="narrative"] .scene-poster .dominant{left:auto;right:91px;top:173px;text-align:right}
+.kit[data-style="narrative"] .scene-poster .dominant b{--hero-size:133px}
+.kit[data-style="narrative"] .scene-poster .chart-area{left:125px;right:100px;top:329px;bottom:86px}
+.kit[data-style="narrative"] .scene-poster .chart-area .plot{overflow:hidden}
+.kit[data-style="narrative"] .scene-poster .plot .evidence-line{stroke-width:7}
+.kit[data-style="narrative"] .scene-decision .actions p{padding-right:17px}
+/* Audit: reserve a margin index and align the entire evidence table to one spine. */
+.kit[data-style="audit"]{--paper:#edf2f7;--ink:#17273e;--base:#3b5d87;--accent:#253c9b;--counter:#e3ebf4}
+.kit[data-style="audit"] .scene:before{content:"";position:absolute;left:180px;top:73px;bottom:82px;border-left:1px solid var(--rule)}
+.kit[data-style="audit"] .scene .page-head{left:221px;top:75px}
+.kit[data-style="audit"] .scene .page-head .topic{position:absolute;left:-146px;top:11px;width:108px;font-size:18px}
+.kit[data-style="audit"] .scene .page-head h2{margin-top:0}
+.kit[data-style="audit"] .scene-poster .page-head{top:75px;width:790px}
+.kit[data-style="audit"] .scene-poster .page-head h2{font-size:73px}
+.kit[data-style="audit"] .scene-poster .dominant{top:234px;left:auto;right:100px;text-align:right}
+.kit[data-style="audit"] .scene .chart-area{left:221px;right:88px;top:302px;bottom:91px}
+.kit[data-style="audit"] .scene-poster .chart-area{top:380px}
+.kit[data-style="audit"] :is(.scene-rank,.scene-compare) .page-head{width:636px}
+.kit[data-style="audit"] :is(.scene-rank,.scene-compare) .dominant{top:92px;left:auto;right:86px;text-align:right}
+.kit[data-style="audit"] .scene-decision .actions{left:223px;top:394px;display:block}
+.kit[data-style="audit"] .scene-decision .actions p{padding:20px 5px;font-size:27px}
+.kit[data-style="audit"] .scene-decision .page-head h2{font-size:72px}
+.kit[data-style="audit"] .scene-decision .dominant{top:112px}
+.kit[data-style="audit"] .frame-foot{left:221px}
+.kit .bridge-slope,.kit .bridge-recon{display:none}
+.kit[data-style=narrative] .bridge-standard,.kit[data-style=audit] .bridge-standard{display:none}
+.kit[data-style=narrative] .bridge-slope,.kit[data-style=audit] .bridge-recon{display:inline}
+.kit .tray{background:var(--paper);color:var(--ink)}
+.kit .tray header,.kit .gallery button{border-color:var(--rule)}
+.kit .gallery button:hover,.kit .gallery button[aria-current=true]{background:var(--counter)}
+.kit .gallery b{color:var(--accent)}
+.kit .style-choices{padding-block:12px;display:flex;gap:14px;flex-wrap:wrap}
+.kit .style-choices button{border:1px solid var(--rule);color:var(--ink);background:transparent;text-decoration:none;padding:6px 11px}
+.kit .style-choices button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.kit button:focus-visible,.kit a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kit .moving .headline-data{animation:mark-settle .28s ease var(--number-at,var(--fact-at,.85s)) both}
+.kit[data-style=narrative] .scene-bridge:has(.bridge-slope){--number-at:calc(.18s + var(--slow))}
+.kit[data-style=audit] .scene-bridge:has(.bridge-recon){--number-at:calc(.38s + var(--slow))}
+.kit .moving .score-bar{animation:band-in var(--slow) cubic-bezier(.29,.05,.2,1) var(--at,.2s) both}
+.kit .moving .score-label{animation:mark-settle .32s ease calc(var(--at,.2s) + var(--slow) + .04s) both}
+.kit .moving .receipt{animation:receipt-in .55s cubic-bezier(.2,.6,.26,1) var(--at,.2s) both}
+.kit .moving .path-line{animation:path-in var(--slow) linear .18s both}
+.kit .moving .plot-pin{animation:mark-settle .28s ease calc(.18s + var(--slow) * var(--arrival,1)) both}
+.kit .moving .bridge-rise{animation:bridge-up .50s cubic-bezier(.2,.55,.3,1) var(--at,0s) both}
+.kit .moving .bridge-rise.down{animation-name:bridge-down}
+.kit .moving .bridge-note{animation:mark-settle .22s ease calc(var(--at,0s) + .50s) both}
+.kit .moving .paired-bar.negative{animation-name:negative-band}
+@keyframes mark-settle{from{opacity:0}to{opacity:1}}
+@keyframes receipt-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes path-in{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+@keyframes band-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes negative-band{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes bridge-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes bridge-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.kit .scene *{animation:none!important;clip-path:none!important}}
+@media print{.kit .moving *{animation:none!important;clip-path:none!important}}
+
+
+.kit .scene-decision.scene-logic .page-head{top:106px;left:86px;right:550px}
+.kit .scene-decision.scene-logic .page-head h2{font-size:68px}
+.kit .scene-decision.scene-logic .dominant{left:auto;top:112px;right:86px;width:430px}
+.kit .scene-decision.scene-logic .dominant b{--hero-size:88px}
+.kit .scene-decision.scene-logic .logic-view{position:absolute;left:86px;right:86px;top:414px;font-size:32px;color:var(--ink)}
+.kit .logic-head,.kit .logic-row{display:grid;grid-template-columns:1fr 1.15fr 1.25fr;gap:56px;align-items:center}
+.kit .logic-head{font-size:21px;opacity:.75;padding:0 18px 11px}
+.kit .logic-row{min-height:117px;border-top:1px solid var(--rule);padding:8px 18px;line-height:1.2}
+.kit .logic-row div{position:relative;min-width:0;overflow-wrap:anywhere}
+.kit .logic-row div:not(:first-child):before{content:'→';position:absolute;left:-41px;top:0;color:var(--accent);font-size:30px}
+.kit .logic-row small{display:block;font-size:21px;opacity:.8}
+.kit .logic-row:last-child{border-bottom:1px solid var(--rule)}
+.kit[data-style="audit"] .scene.scene-logic:before{content:none} .kit[data-style="audit"] .scene.scene-logic .page-head .topic{position:static;width:auto;font-size:21px} .kit .scene.scene-logic .logic-row small{font-variant-numeric:tabular-nums}
+
+.kit .pb-closing .logic-head,.kit .pb-closing .logic-row{grid-template-columns:minmax(0,.73fr) minmax(0,1.18fr) minmax(0,1.22fr);gap:42px}
+.kit .pb-closing .logic-row div:not(:first-child):before{left:-33px;font-size:24px}
+.kit .pb-closing .logic-row div:nth-child(n+2) strong{font-size:27px;font-weight:650;text-wrap:pretty}
+.kit .pb-closing .logic-row .proof-token{white-space:nowrap}
+.kit[data-projection][data-style=audit]{--paper:#f3f2e9;--ink:#1a3530;--muted:#40544d;--rule:#b7c2b6;--base:#6a8d83;--accent:#a34730;--ghost:#c6d2c9;--counter:#e7eee5;--title:SimSun,'Songti SC',serif}.kit[data-projection][data-style] .scene:before,.kit[data-projection][data-style] .scene:after{content:none}.kit[data-projection][data-style] .scene{border-top:10px solid var(--ink)}.kit[data-projection][data-style] .scene .page-head{left:80px;right:80px;top:54px;width:auto}.kit[data-projection][data-style] .scene .page-head .topic{position:static;width:auto;font-size:24px;letter-spacing:.12em;color:var(--muted);font-weight:730}.kit[data-projection][data-style] .scene .page-head h2{margin:14px 0 0;max-width:none;font:720 64px/1.13 var(--title);letter-spacing:-.05em;text-wrap:initial}.kit[data-projection][data-style] .scene .page-head .note{position:static;max-width:none;font-size:27px;line-height:1.35;margin-top:13px}.kit[data-projection][data-style] .scene .dominant{width:auto;left:auto;right:80px;top:64px;text-align:right}.kit[data-projection][data-style] .scene .dominant b{--hero-size:79px}.kit[data-projection][data-style] .scene .dominant span{font-size:21px;color:var(--muted);margin-top:8px}.kit[data-projection][data-style] .scene .chart-area{top:235px;bottom:119px;left:80px;right:80px;border-top:1px solid var(--rule);border-bottom:0}.kit[data-projection][data-style] .scene .frame-foot{left:80px;right:80px;bottom:28px;border-top:1px solid var(--rule);padding-top:12px;color:var(--muted)}.kit[data-projection][data-style] .scene .frame-foot span{color:var(--muted)}.kit[data-projection][data-style] .scene .plot .sm{font-size:28px}.kit[data-projection][data-style] .scene .plot .label{font-size:30px}.kit[data-projection][data-style] .scene .plot .read{font-size:37px}.pb-analysis{margin:0;position:absolute;color:var(--ink);z-index:1}.pb-reading{padding:20px 0 0}.pb-reading strong{display:block;font-size:23px;color:var(--accent);font-weight:760;letter-spacing:.11em}.pb-reading p{margin:7px 0 0;font:550 32px/1.44 var(--body);overflow-wrap:anywhere}.kit[data-projection][data-style] .pb-opening .page-head{width:730px;right:auto}.kit[data-projection][data-style] .pb-opening .page-head h2{font-size:76px}.kit[data-projection][data-style] .pb-opening .dominant{left:80px;right:auto;top:406px;text-align:left}.kit[data-projection][data-style] .pb-opening .dominant b{--hero-size:121px}.kit[data-projection][data-style] .pb-opening .chart-area{left:810px;top:150px;bottom:141px;border:0;border-left:1px solid var(--rule);padding-left:18px}.kit[data-projection][data-style] .pb-opening .chart-area .plot{left:18px;width:calc(100% - 18px);overflow:visible}.pb-opening .pb-analysis{left:80px;width:660px;top:596px;border-top:2px solid var(--rule)}.pb-opening .pb-reading{padding-top:12px}.pb-opening .pb-reading p{font-size:30px}.kit[data-projection][data-style] .pb-side .page-head,.kit[data-projection][data-style] .pb-under .page-head,.kit[data-projection][data-style] .pb-closing .page-head{right:405px}.kit[data-projection][data-style] .pb-side .chart-area{right:505px}.pb-side .pb-analysis{top:285px;right:80px;width:366px;border-top:3px solid var(--accent)}.pb-side .pb-reading+.pb-reading{margin-top:26px;border-top:1px solid var(--rule)}.kit[data-projection][data-style] .pb-under .chart-area{top:222px;bottom:298px}.pb-under .pb-analysis{left:80px;right:80px;top:620px;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px}.pb-under .pb-reading{padding-top:16px}.pb-under .pb-reading:only-child{grid-column:1/-1}.kit[data-projection][data-style] .pb-closing .logic-view{left:80px;right:80px;top:270px}.pb-closing .pb-analysis{left:80px;right:80px;bottom:97px;border-top:2px solid var(--accent)}.pb-closing .pb-reading{display:grid;grid-template-columns:163px 1fr;gap:20px;align-items:baseline;padding:15px 0 0}.pb-closing .pb-reading p{margin:0}.kit[data-projection][data-style] .pb-side .plot .main{fill:var(--ink)}.kit[data-projection][data-style] .scene .dominant b{color:var(--accent)}.kit[data-projection][data-style] .scene .dominant span{color:var(--muted)}
+.kit[data-projection][data-style] .pb-no-hero .page-head{left:80px;right:80px;width:auto}
+.kit[data-projection][data-style] .pb-rate-context .page-head h2{font-size:64px}
+.kit[data-projection][data-style] .pb-rate-context .chart-area{left:80px;right:80px;top:221px;bottom:220px;border-top:1px solid var(--rule);border-left:0;padding-left:0}
+.kit[data-projection][data-style] .pb-rate-context .chart-area .plot{left:0;width:100%;height:100%;overflow:visible}
+.kit[data-projection][data-style] .pb-rate-context .plot .label{font-size:27px}
+.kit[data-projection][data-style] .pb-rate-context .plot .sm{font-size:23px}
+.kit[data-projection][data-style] .pb-rate-context .plot .rc-limit{font-size:21px;fill:var(--accent);font-weight:700}
+.rc-threshold{stroke:var(--accent);stroke-width:2;stroke-dasharray:8 6}
+.kit[data-projection][data-style] .pb-rate-context .pb-analysis{left:80px;right:80px;width:auto;top:644px;border-top:2px solid var(--rule);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px}
+.pb-rate-context .pb-reading{padding-top:10px}
+.pb-rate-context .pb-reading:only-child{grid-column:1/-1}
+.pb-rate-context .pb-reading+.pb-reading{margin-top:0;border-top:0}
+.pb-rate-context .pb-reading p{font-size:27px;line-height:1.35}
+.kit[data-projection][data-style] .pb-opening.pb-no-hero:not(.pb-rate-context) .chart-area{left:80px;right:80px;top:240px;bottom:220px;border-left:0;padding-left:0}
+.kit[data-projection][data-style] .pb-opening.pb-no-hero:not(.pb-rate-context) .chart-area .plot{left:0;width:100%}
+.pb-opening.pb-no-hero:not(.pb-rate-context) .pb-analysis{left:80px;right:80px;width:auto;top:700px}
+
+.kit[data-projection][data-style] .pb-rate-context:not(.pb-no-hero) .page-head{width:auto;right:405px}
+.kit[data-projection][data-style] .pb-rate-context:not(.pb-no-hero) .dominant{top:64px;left:auto;right:80px;text-align:right}
+.kit[data-projection][data-style] .pb-rate-context:not(.pb-no-hero) .dominant b{--hero-size:79px}
+</style></head><body class="kit" data-projection="true" data-style="narrative"><main class="viewport"><div class="frame"><div class="stage" tabindex="-1"><section class="scene scene-poster pb-opening" data-layout="poster" data-motion="evidence" data-page="1" data-label="先处理哪批旧物？" data-tone="paper"><header class="page-head"><p class="topic">巷尾修理铺</p><h2>先处理哪批旧物？</h2><p class="note">每月末尚未修毕的物件，单位为件。</p></header><div class="dominant headline-data" data-primary="queue5" title="312" style="--fact-at:calc(.18s + var(--slow) * 1.0000);--digit-count:3"><b>312</b><span>件 · 六月</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 770 455" role="img" aria-label="一月 174 件；二月 192 件；三月 180 件；四月 217 件；五月 260 件；六月 312 件"><line x1="56" x2="680" y1="354" y2="354" class="gloss"/><text x="56" y="425" class="sm" text-anchor="start">0 · 件</text><path class="evidence-line path-line" pathLength="1" d="M56 217.3653846153846 L180.8 203.23076923076923 L305.6 212.65384615384616 L430.4 183.59935897435898 L555.2 149.83333333333334 L680 109"/><g class="plot-pin" style="--arrival:0.0000"><circle cx="56" cy="217.3653846153846" r="5" class="point data"/><text x="56" y="394" class="sm" text-anchor="middle">一月</text></g><g class="plot-pin" style="--arrival:0.2000"><circle cx="180.8" cy="203.23076923076923" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.4000"><circle cx="305.6" cy="212.65384615384616" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.6000"><circle cx="430.4" cy="183.59935897435898" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.8000"><circle cx="555.2" cy="149.83333333333334" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:1.0000"><circle cx="680" cy="109" r="10" class="point main"/><text x="680" y="394" class="label" text-anchor="middle">六月</text></g></svg></div><aside class="pb-analysis" aria-label="页内分析"><div class="pb-reading" data-evidence-refs="queue2 queue5"><strong>积压</strong><p>三月短暂回落。此后三个月，未完工件数从 180 增至 312。</p></div></aside><footer class="frame-foot"><span>巷尾修理铺 · 模拟月结</span><time>01 / 5</time></footer></section><section class="scene scene-bridge pb-under pb-no-hero" data-layout="bridge" data-motion="evidence" data-page="2" data-label="每修好 31 件，又收到 44 件" data-tone="paper" hidden><header class="page-head"><p class="topic">六月流水</p><h2>每修好 31 件，又收到 44 件</h2><p class="note">五月末的存量，加本月收件，减本月修毕，等于六月末余量。</p></header><div class="chart-area"><svg class="plot" viewBox="0 0 1300 460" role="img" aria-label="五月末 260 件；六月收件 176 件；六月修毕 -124 件；六月末 312 件"><line x1="60" x2="1240" y1="351" y2="351" class="gloss"/><text x="35" y="359" class="sm" text-anchor="start">0</text><text x="207.5" y="402" class="label" text-anchor="middle">五月末</text><g class="bridge-rise" style="--at:0.07s"><rect x="132.5" y="186.41284403669724" width="150" height="164.58715596330276" class="data"/></g><g class="bridge-note" style="--at:0.07s"><text x="207.5" y="165.41284403669724" class="label" text-anchor="middle">260</text></g><text x="502.5" y="402" class="label" text-anchor="middle">六月收件</text><g class="bridge-rise" style="--at:0.33s"><rect x="427.5" y="75" width="150" height="111.41284403669724" class="main"/></g><g class="bridge-note" style="--at:0.33s"><text x="502.5" y="54" class="read" text-anchor="middle">176</text><line x1="282.5" x2="427.5" y1="186.41284403669724" y2="186.41284403669724" class="gloss"/></g><text x="797.5" y="402" class="label" text-anchor="middle">六月修毕</text><g class="bridge-rise down" style="--at:0.5900000000000001s"><rect x="722.5" y="75" width="150" height="78.49541284403671" class="ink"/></g><g class="bridge-note" style="--at:0.5900000000000001s"><text x="797.5" y="54" class="label" text-anchor="middle">-124</text><line x1="577.5" x2="722.5" y1="75" y2="75" class="gloss"/></g><text x="1092.5" y="402" class="label" text-anchor="middle">六月末</text><g class="bridge-rise" style="--at:0.8500000000000001s"><rect x="1017.5" y="153.4954128440367" width="150" height="197.5045871559633" class="data"/></g><g class="bridge-note" style="--at:0.8500000000000001s"><text x="1092.5" y="132.4954128440367" class="label" text-anchor="middle">312</text><line x1="872.5" x2="1017.5" y1="153.4954128440367" y2="153.4954128440367" class="gloss"/></g><text x="1242" y="439" class="sm" text-anchor="end">件</text></svg></div><aside class="pb-analysis" aria-label="页内分析"><div class="pb-reading" data-evidence-refs="movement1 movement2"><strong>进出差</strong><p>收进 176 件，只修好 124 件，一个月多积下 52 件。</p></div></aside><footer class="frame-foot"><span>巷尾修理铺 · 模拟月结</span><time>02 / 5</time></footer></section><section class="scene scene-structure pb-under pb-no-hero" data-layout="structure" data-motion="evidence" data-page="3" data-label="近一半的物件在等零件" data-tone="counter" hidden><header class="page-head"><p class="topic">在修环节</p><h2>近一半的物件在等零件</h2><p class="note">按六月末所在环节分类，同一件不重复计算。</p></header><div class="chart-area"><svg class="plot" viewBox="0 0 1300 445" role="img" aria-label="等零件 144 件；待检测 80 件；维修中 58 件；待复验 30 件"><g class="score-bar upper" style="--at:0.17s"><rect x="74" y="163" width="531.6923076923077" height="83" class="main"/></g><g class="score-bar upper" style="--at:0.37s"><rect x="605.6923076923077" y="163" width="295.38461538461536" height="83" class="context"/></g><g class="score-bar upper" style="--at:0.5700000000000001s"><rect x="901.0769230769231" y="163" width="214.15384615384616" height="83" class="data"/></g><g class="score-bar upper" style="--at:0.7700000000000001s"><rect x="1115.2307692307693" y="163" width="110.76923076923077" height="83" class="context"/></g><g class="score-label" style="--at:0.17s"><text x="74" y="331" class="label" text-anchor="start">等零件</text><text x="74" y="381" class="read" text-anchor="start">144 件</text></g><g class="score-label" style="--at:0.37s"><text x="362" y="331" class="label" text-anchor="start">待检测</text><text x="362" y="381" class="read" text-anchor="start">80 件</text></g><g class="score-label" style="--at:0.5700000000000001s"><text x="650" y="331" class="label" text-anchor="start">维修中</text><text x="650" y="381" class="read" text-anchor="start">58 件</text></g><g class="score-label" style="--at:0.7700000000000001s"><text x="938" y="331" class="label" text-anchor="start">待复验</text><text x="938" y="381" class="read" text-anchor="start">30 件</text></g><text x="74" y="108" class="sm" text-anchor="start">全体 · 312 件</text></svg></div><aside class="pb-analysis" aria-label="页内分析"><div class="pb-reading" data-evidence-refs="mix0 mix1"><strong>分布</strong><p>等零件的有 144 件，比排在第二位的待检测多 64 件。</p></div></aside><footer class="frame-foot"><span>巷尾修理铺 · 模拟月结</span><time>03 / 5</time></footer></section><section class="scene scene-compare pb-side pb-no-hero" data-layout="compare" data-motion="evidence" data-page="4" data-label="超期 114 件，86 件在等零件" data-tone="paper" hidden><header class="page-head"><p class="topic">久候清单</p><h2>超期 114 件，86 件在等零件</h2><p class="note">截至六月末，收件已超过 30 天且仍未修毕的共有 114 件。</p></header><div class="chart-area"><svg class="plot" viewBox="0 0 850 460" role="img" aria-label="等零件 86 件；维修中 15 件；待检测 10 件；待复验 3 件"><text x="26" y="46" class="label" text-anchor="start">等零件</text><g class="score-bar upper" style="--at:0.14s"><rect x="26" y="60" width="568" height="20" class="broad-bar main"/><rect x="26" y="67" width="568" height="5" class="slender-bar main"/></g><g class="score-label" style="--at:0.14s"><circle cx="594" cy="69" r="6" class="point bar-dot main"/><rect x="593" y="58" width="2" height="22" class="bar-tick main"/><text x="826" y="76" class="read" text-anchor="end">86</text></g><text x="26" y="138.5" class="sm" text-anchor="start">维修中</text><g class="score-bar upper" style="--at:0.29000000000000004s"><rect x="26" y="152.5" width="99.06976744186046" height="20" class="broad-bar data"/><rect x="26" y="159.5" width="99.06976744186046" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.29000000000000004s"><circle cx="125.06976744186046" cy="161.5" r="6" class="point bar-dot data"/><rect x="124.06976744186046" y="150.5" width="2" height="22" class="bar-tick data"/><text x="826" y="168.5" class="label" text-anchor="end">15</text></g><text x="26" y="231" class="sm" text-anchor="start">待检测</text><g class="score-bar upper" style="--at:0.44s"><rect x="26" y="245" width="66.04651162790698" height="20" class="broad-bar data"/><rect x="26" y="252" width="66.04651162790698" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.44s"><circle cx="92.04651162790698" cy="254" r="6" class="point bar-dot data"/><rect x="91.04651162790698" y="243" width="2" height="22" class="bar-tick data"/><text x="826" y="261" class="label" text-anchor="end">10</text></g><text x="26" y="323.5" class="sm" text-anchor="start">待复验</text><g class="score-bar upper" style="--at:0.59s"><rect x="26" y="337.5" width="19.813953488372093" height="20" class="broad-bar data"/><rect x="26" y="344.5" width="19.813953488372093" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.59s"><circle cx="45.81395348837209" cy="346.5" r="6" class="point bar-dot data"/><rect x="44.81395348837209" y="335.5" width="2" height="22" class="bar-tick data"/><text x="826" y="353.5" class="label" text-anchor="end">3</text></g><text x="26" y="443" class="sm" text-anchor="start">从 0 起 · 件</text></svg></div><aside class="pb-analysis" aria-label="页内分析"><div class="pb-reading" data-evidence-refs="old0"><strong>先查哪批</strong><p>86 件卡在零件上。先查缺件清单，再看其中多少件能尽快完工。</p></div></aside><footer class="frame-foot"><span>巷尾修理铺 · 模拟月结</span><time>04 / 5</time></footer></section><section class="scene scene-decision scene-logic pb-closing pb-no-hero" data-layout="decision" data-motion="evidence" data-page="5" data-label="先核缺件，再排维修工时" data-tone="counter" hidden><header class="page-head"><p class="topic">下周安排</p><h2>先核缺件，再排维修工时</h2><p class="note">下周五回看同一批旧件的进度，同时记下新收和修毕件数。</p></header><div class="logic-view" aria-label="从已见证据到核查动作"><div class="logic-head"><span>同口径证据</span><span>经营判断</span><span>下一步核查</span></div><div class="logic-row" data-evidence-ref="old0"><div><strong>超期等零件</strong><small>86 件</small></div><div><strong>这批久候件最多</strong></div><div><strong>按零件编号合并，核对库存和交期</strong></div></div><div class="logic-row" data-evidence-ref="old1"><div><strong>超期维修中</strong><small>15 件</small></div><div><strong>已开始维修，尚未修毕</strong></div><div><strong>逐件确认剩余工时与复验时段</strong></div></div></div><aside class="pb-analysis" aria-label="页内分析"><div class="pb-reading" data-evidence-refs="old0 old1 old2 old3"><strong>复盘</strong><p>原来 114 件里修好多少，和新积压了多少，分开看。</p></div></aside><footer class="frame-foot"><span>巷尾修理铺 · 模拟月结</span><time>05 / 5</time></footer></section></div></div></main><span class="visually-hidden" id="announcement" aria-live="polite"></span><button class="peek" data-action="overview">总览</button><nav class="dockbar"><div class="dock"><button id="prev" data-action="prev" aria-label="上一页">←</button><span id="count"></span><button id="next" data-action="next" aria-label="下一页">→</button><button data-action="overview">总览</button><button data-action="replay">重播</button><button id="auto" data-action="auto">连播</button><button data-action="sources">数据与版式</button><button data-action="full">全屏</button></div></nav><dialog class="tray" id="overview"><header><h2>演示总览</h2><form method="dialog"><button>关闭</button></form></header><div class="gallery"></div></dialog><dialog class="tray" id="sources"><header><h2>数据与版式</h2><form method="dialog"><button>关闭</button></form></header><p>每件只计入月末所在的一个环节。积压天数按收件日到六月末的自然日差计算，严格大于 30 天才纳入久候件。无撤单、转出。</p><p>巷尾修理铺 · 模拟月结</p><div class="style-choices" aria-label="视觉风格"><button type="button" data-design="briefing" aria-pressed="false">朱印</button><button type="button" data-design="narrative" aria-pressed="true">夜潮</button><button type="button" data-design="audit" aria-pressed="false">经纬</button></div></dialog><script type="application/json" id="page-plan">{"style":"narrative","projection":true,"title":"修理铺的六月","source":{"kind":"fixture","label":"巷尾修理铺 · 模拟月结","note":"每件只计入月末所在的一个环节。积压天数按收件日到六月末的自然日差计算，严格大于 30 天才纳入久候件。无撤单、转出。"},"facts":{"queue0":{"value":174,"unit":"件","label":"一月","format":"int"},"queue1":{"value":192,"unit":"件","label":"二月","format":"int"},"queue2":{"value":180,"unit":"件","label":"三月","format":"int"},"queue3":{"value":217,"unit":"件","label":"四月","format":"int"},"queue4":{"value":260,"unit":"件","label":"五月","format":"int"},"queue5":{"value":312,"unit":"件","label":"六月","format":"int"},"movement0":{"value":260,"unit":"件","label":"五月末","format":"int"},"movement1":{"value":176,"unit":"件","label":"六月收件","format":"int"},"movement2":{"value":-124,"unit":"件","label":"六月修毕","format":"delta"},"movement3":{"value":312,"unit":"件","label":"六月末","format":"int"},"mix0":{"value":144,"unit":"件","label":"等零件","format":"int"},"mix1":{"value":80,"unit":"件","label":"待检测","format":"int"},"mix2":{"value":58,"unit":"件","label":"维修中","format":"int"},"mix3":{"value":30,"unit":"件","label":"待复验","format":"int"},"old0":{"value":86,"unit":"件","label":"等零件","format":"int"},"old1":{"value":15,"unit":"件","label":"维修中","format":"int"},"old2":{"value":10,"unit":"件","label":"待检测","format":"int"},"old3":{"value":3,"unit":"件","label":"待复验","format":"int"}},"charts":{"queue":{"kind":"trend","rows":[{"fact":"queue0","label":"一月"},{"fact":"queue1","label":"二月"},{"fact":"queue2","label":"三月"},{"fact":"queue3","label":"四月"},{"fact":"queue4","label":"五月"},{"fact":"queue5","label":"六月"}],"mark":"queue5"},"movement":{"kind":"bridge","rows":[{"fact":"movement0","label":"五月末"},{"fact":"movement1","label":"六月收件"},{"fact":"movement2","label":"六月修毕"},{"fact":"movement3","label":"六月末"}],"mark":"movement1"},"mix":{"kind":"share","rows":[{"fact":"mix0","label":"等零件"},{"fact":"mix1","label":"待检测"},{"fact":"mix2","label":"维修中"},{"fact":"mix3","label":"待复验"}],"mark":"mix0"},"old":{"kind":"bars","rows":[{"fact":"old0","label":"等零件"},{"fact":"old1","label":"维修中"},{"fact":"old2","label":"待检测"},{"fact":"old3","label":"待复验"}],"mark":"old0"}},"pages":[{"layout":"poster","topic":"巷尾修理铺","title":"先处理哪批旧物？","note":"每月末尚未修毕的物件，单位为件。","fact":"queue5","chart":"queue","analysis":[{"label":"积压","text":"三月短暂回落。此后三个月，未完工件数从 180 增至 312。","refs":["queue2","queue5"]}]},{"layout":"bridge","topic":"六月流水","title":"每修好 31 件，又收到 44 件","note":"五月末的存量，加本月收件，减本月修毕，等于六月末余量。","fact":"movement3","chart":"movement","suppressHero":true,"analysis":[{"label":"进出差","text":"收进 176 件，只修好 124 件，一个月多积下 52 件。","refs":["movement1","movement2"]}]},{"layout":"structure","topic":"在修环节","title":"近一半的物件在等零件","note":"按六月末所在环节分类，同一件不重复计算。","fact":"mix0","chart":"mix","suppressHero":true,"analysis":[{"label":"分布","text":"等零件的有 144 件，比排在第二位的待检测多 64 件。","refs":["mix0","mix1"]}]},{"layout":"compare","topic":"久候清单","title":"超期 114 件，86 件在等零件","note":"截至六月末，收件已超过 30 天且仍未修毕的共有 114 件。","fact":"old0","chart":"old","suppressHero":true,"analysis":[{"label":"先查哪批","text":"86 件卡在零件上。先查缺件清单，再看其中多少件能尽快完工。","refs":["old0"]}]},{"layout":"decision","topic":"下周安排","title":"先核缺件，再排维修工时","note":"下周五回看同一批旧件的进度，同时记下新收和修毕件数。","fact":"old0","suppressHero":true,"logic":[{"subject":"超期等零件","fact":"old0","reading":"这批久候件最多","action":"按零件编号合并，核对库存和交期","link":"checks"},{"subject":"超期维修中","fact":"old1","reading":"已开始维修，尚未修毕","action":"逐件确认剩余工时与复验时段","link":"checks"}],"analysis":[{"label":"复盘","text":"原来 114 件里修好多少，和新积压了多少，分开看。","refs":["old0","old1","old2","old3"]}]}]}</script><script>(() => {
+  'use strict';
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const scenes = $$('.stage .scene');
+  const stage = $('.stage');
+  const pageTurns = $$('.page-turns button');
+  const dock = $('.dockbar');
+  const nav = $('.peek');
+  const autoplayControl = $('#auto');
+  const gallery = $('#overview');
+  const sources = $('#sources');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const variants = JSON.parse($('#variants')?.textContent ?? '{}');
+  let current = -1;
+  let dockTimer;
+  let playTimer;
+  let playing = false;
+  let gesture;
+
+  function fit() {
+    const scale = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    document.documentElement.style.setProperty('--scale', scale);
+    if(gallery.open) sizeThumbnails();
+  }
+
+  function playMotion(scene) {
+    const replay = scene.classList.contains('moving');
+    scene.classList.remove('moving');
+    if (motionPreference.matches || scene.dataset.motion === 'idle') return;
+    // Resolve the old CSS animations before the class creates a fresh set on this scene.
+    if (replay) scene.getAnimations({subtree:true});
+    scene.classList.add('moving');
+    if (scene.hasAttribute('data-figure-sequence')) {
+      const figures = [...scene.querySelectorAll('.slide-pictures > figure')];
+      const marks = figure => figure.getAnimations({subtree:true}).filter(animation =>
+        !animation.effect.target?.closest?.('figcaption') && Number.isFinite(animation.effect.getComputedTiming().endTime));
+      const first = marks(figures[0]);
+      const second = marks(figures[1]);
+      const settled = Math.max(320, ...first.map(animation => animation.effect.getComputedTiming().endTime));
+      const start = Math.min(...second.map(animation => animation.effect.getTiming().delay));
+      const readingHold = scene.querySelector('.lead-support') ? 380 : 200;
+      const shift = Math.max(0, settled + readingHold - start);
+      for (const animation of second) {
+        const {delay} = animation.effect.getTiming();
+        animation.effect.updateTiming({delay:delay+shift,fill:'both'});
+      }
+    }
+  }
+
+  function schedule() {
+    clearTimeout(playTimer);
+    if (!playing) return;
+    playTimer = setTimeout(() => {
+      if (current === scenes.length-1) {
+        auto(false);
+      } else {
+        show(current+1);
+      }
+    }, scenes[current].dataset.motion === 'idle' ? 7600 : 9400);
+  }
+
+  function auto(run) {
+    playing = Boolean(autoplayControl && run);
+    if (autoplayControl) {
+      autoplayControl.textContent = playing ? '停连播' : '连播';
+      autoplayControl.setAttribute('aria-pressed', String(playing));
+    }
+    if (playing) schedule();
+    else clearTimeout(playTimer);
+  }
+
+  function show(index) {
+    if (!Number.isFinite(index)) return;
+    const i = Math.max(0,Math.min(scenes.length-1,Math.trunc(index)));
+    if (i === current) return;
+    const old = scenes[current];
+    const scene = scenes[i];
+    const change = old ? {from:old, to:scene, adjacent:Math.abs(i-current)===1} : null;
+    if (change) stage.dispatchEvent(new CustomEvent('jee:before-page', {detail:change}));
+    if (old) {
+      if (old.contains(document.activeElement)) stage.focus({preventScroll:true});
+      old.hidden = true;
+      old.classList.remove('moving');
+    } else {
+      scenes.forEach((scene,j)=>{scene.hidden = j!==i;});
+    }
+    current = i;
+    if(scene.dataset.chain && old?.dataset.chain===scene.dataset.chain && old.dataset.chainStep!==scene.dataset.chainStep)
+      scene.dataset.chainFrom=old.dataset.chainStep;
+    else delete scene.dataset.chainFrom;
+    scene.hidden = false;
+    syncSurround(scene);
+    $('#count').textContent = String(i+1).padStart(2,'0')+' / '+scenes.length;
+    $('#announcement').textContent = `第 ${i+1} 页，${scene.dataset.label}`;
+    $('#prev').disabled = i===0;
+    $('#next').disabled = i===scenes.length-1;
+    for(const button of pageTurns) button.disabled = button.dataset.action==='prev' ? i===0 : i===scenes.length-1;
+    if(window.top===window)history.replaceState(null,'','#'+(i+1));
+    if (change) stage.dispatchEvent(new CustomEvent('jee:after-page', {detail:change}));
+    playMotion(scene);
+    schedule();
+  }
+
+  function syncSurround(scene) {
+    const canvas = stage.closest('.viewport');
+    if (!canvas) return;
+    const styles = getComputedStyle(scene);
+    canvas.style.setProperty('--stage-surround',styles.backgroundColor);
+    canvas.style.setProperty('--stage-ink',styles.color);
+  }
+
+  function copyThumb(scene) {
+    const clone=scene.cloneNode(true);
+    clone.hidden=false;
+    clone.classList.remove('moving');
+    clone.inert=true;
+    $$('button,a',clone).forEach(el=>{
+      const inert=document.createElement('span');
+      inert.className=el.className;
+      inert.append(...el.childNodes);
+      el.replaceWith(inert);
+    });
+    $$('[id]',clone).forEach(el=>el.removeAttribute('id'));
+    const wrapper=document.createElement('span');
+    wrapper.className='thumb-frame';
+    wrapper.setAttribute('aria-hidden','true');
+    wrapper.append(clone);
+    return wrapper;
+  }
+
+  function sizeThumbnails() {
+    $$('.thumb-frame',gallery).forEach(el=>el.style.setProperty('--thumb-scale',el.clientWidth/1600));
+  }
+
+  function openGallery() {
+    if(gallery.open){gallery.close();return;}
+    closePlayback();
+    const list = $('.gallery',gallery);
+    list.replaceChildren();
+    scenes.forEach((scene, index) => {
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-current',String(index===current));
+      button.setAttribute('aria-label',`第 ${index+1} 页 ${scene.dataset.label}`);
+      button.append(copyThumb(scene));
+      const number=document.createElement('b');
+      number.textContent=String(index+1).padStart(2,'0');
+      button.append(number,scene.dataset.label);
+      button.addEventListener('click',()=>{gallery.close();show(index);stage.focus({preventScroll:true})});
+      list.append(button);
+    });
+    gallery.showModal();
+    sizeThumbnails();
+    $('[aria-current="true"]',gallery)?.focus({preventScroll:true});
+  }
+
+  function closePlayback() {
+    auto(false);
+  }
+
+  function setVariant(button) {
+    const [name, value] = button.dataset.variant.split(':');
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const config = variants[name]?.[value];
+    if (!config) return;
+    closePlayback();
+    const scene = scenes[current];
+    scene.classList.remove('moving');
+    scene.dataset.state=value;
+    $$('.chooser button',scene).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    for (const [selector,text] of Object.entries(config.text ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.textContent=text;
+    }
+    for (const [selector,markup] of Object.entries(config.html ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.innerHTML=markup;
+    }
+    syncSurround(scene);
+    if (config.replay) playMotion(scene);
+  }
+
+  async function fullScreen() {
+    try{
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      $('#announcement').textContent = '当前窗口未启用全屏。';
+      wakeDock();
+    }
+  }
+
+  function wakeDock() {
+    dock.classList.add('shown');
+    nav.classList.add('revealed');
+    clearTimeout(dockTimer);
+    dockTimer=setTimeout(()=>{dock.classList.remove('shown');nav.classList.remove('revealed')},2500);
+  }
+
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    if(button.hasAttribute('data-go')){closePlayback();show(Number(button.dataset.go));return;}
+    if(button.hasAttribute('data-variant')){setVariant(button);return;}
+    const action=button.dataset.action;
+    if(action==='prev'||action==='next'){closePlayback();show(current+(action==='next'?1:-1));}
+    if(action==='still'){closePlayback();scenes[current].classList.remove('moving');}
+    if(action==='replay'){closePlayback();playMotion(scenes[current]);}
+    if(action==='overview')openGallery();
+    if(action==='sources'&&sources){closePlayback();sources.showModal();}
+    if(action==='auto')auto(!playing);
+    if(action==='full')fullScreen();
+  });
+
+  window.addEventListener('keydown',event=>{
+    if (gallery.open||sources?.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    if(event.target.closest('select'))return;
+    const key=event.key.toLowerCase();
+    if (key==='o'||key==='c'){event.preventDefault();openGallery();}
+    else if (key==='r'){closePlayback();playMotion(scenes[current]);}
+    else if (key==='f'){fullScreen();}
+    else if (key==='p'){auto(!playing);wakeDock();}
+    else if (key==='?'||key==='escape'){wakeDock();}
+    else if (['arrowright','arrowleft','pagedown','pageup','home','end',' '].includes(key)) {
+      if (event.target.closest('input,select,textarea,button,a') && key===' ') return;
+      event.preventDefault();
+      closePlayback();
+      show(key==='home'?0:key==='end'?scenes.length-1:current+(['arrowright','pagedown',' '].includes(key)?1:-1));
+    }
+  });
+
+  window.addEventListener('pointermove',event=>{if(event.clientY>window.innerHeight-55||event.clientY<48&&event.clientX>window.innerWidth-100)wakeDock()});
+  stage.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch'&&!event.target.closest('button,a'))gesture={x:event.clientX,y:event.clientY,id:event.pointerId};
+  });
+  stage.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){closePlayback();show(current+(dx<0?1:-1))}
+    else wakeDock();
+  });
+  stage.addEventListener('pointercancel',()=>{gesture=null});
+  window.addEventListener('resize',fit);
+  function openFromAddress(){
+    show(Math.min(scenes.length,Math.max(1,Number.parseInt(location.hash.slice(1),10)||1))-1);
+  }
+  window.addEventListener('hashchange',()=>{closePlayback();openFromAddress()});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches)scenes[current].classList.remove('moving')});
+  window.addEventListener('beforeprint',closePlayback);
+  fit();
+  openFromAddress();
+})();
+
+document.addEventListener("click",event=>{const button=event.target.closest("[data-design]");if(!button)return;document.body.dataset.style=button.dataset.design;document.querySelectorAll("[data-design]").forEach(el=>el.setAttribute("aria-pressed",String(el===button)));const scene=document.querySelector(".stage > .scene:not([hidden])");document.querySelector(".viewport").style.setProperty("--stage-surround",getComputedStyle(scene).backgroundColor);});</script></body></html>

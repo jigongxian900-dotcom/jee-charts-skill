@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jee Charts 见数：六个原创数据现场。剧场连座、海岛风速、门店迁移、出芽率、客轮与修理铺。在线操作，或下载独立 HTML 和模拟数据。"><title>见数 · 六个数据现场 | Jee Charts</title>
+<style>
+{{BASE}}
+main{padding-top:clamp(15px,2vw,30px);padding-bottom:25px}.mast,.links,.directions,.summaryRow,.ledger,.pager,.ends,.id{display:flex;align-items:center;justify-content:space-between;gap:10px 22px;flex-wrap:wrap}
+a{color:inherit;text-decoration:none}a:hover,.links a:hover,.directions a:hover{color:var(--hot)}a:focus-visible{outline:3px solid #ed5126;outline-offset:4px}.mast{border-bottom:2px solid var(--ink);padding-bottom:17px;gap:15px}.wordmark{font:500 clamp(38px,4.4vw,68px)/1 Georgia,serif;letter-spacing:-.08em}.wordmark b{font:italic normal 1em/1 Georgia;letter-spacing:-.075em}.wordmark i{color:var(--hot)}.id{justify-content:flex-start;gap:20px}.id span{font-size:12px;line-height:1.6;border-left:1px solid #829488;padding-left:20px;letter-spacing:.08em}.mast nav{display:flex;gap:22px;align-items:center;font-size:14px;font-weight:500}.mast nav a,.directions a,.links a,.ends a{display:inline-block;padding:8px 0}.mast nav a:last-child{color:var(--hot)}.directions{font-size:14px;letter-spacing:.04em;color:#445a50;gap:5px 20px;border-bottom:1px solid #bec6ba;padding:7px 0}.directions a span{font-size:11px;vertical-align:top;padding-right:5px;letter-spacing:0;color:#62776c}.directions a:first-child,.directions a:first-child span{color:var(--hot);font-weight:600}.intro{padding-top:0}section{margin-top:clamp(21px,3vw,40px)}.ticketline{margin-top:3px;font-size:13px;letter-spacing:.08em;color:#44665b;margin-bottom:15px}h1{font-size:clamp(52px,5.8vw,96px)}.counter{margin-top:0}.lead{margin-bottom:22px}.space{margin-top:18px}.ledger{border-top:1px solid #bec6ba;padding-top:11px;margin-top:20px;font-size:13px;color:#476158}.links{justify-content:flex-start;font-size:14px;gap:4px 18px}.links a{text-underline-offset:4px;text-decoration:underline;text-decoration-color:#8f9d96}.links .go{color:var(--hot);text-decoration:none;font-weight:600}.block,.ends{max-width:1550px;margin:0 auto;padding:0 4.6vw}.folio{border-top:1px solid #9fada6;padding:clamp(30px,4vw,69px) 0;scroll-margin-top:16px}.sheet{background:#fafaf7;border-top:1px solid #aeb7ab}.wide,.twins{display:grid;grid-template-columns:1fr 2.02fr;align-items:center;gap:4vw}.twins{grid-template-columns:1.2fr 1fr;align-items:start;gap:3vw}.twins .folio{height:100%}.first{border:none}.plate{display:block;overflow:hidden}.plate img{display:block;height:auto;width:100%;object-fit:contain}.thumb{margin-bottom:26px}h2{margin:15px 0 20px;font:600 clamp(29px,3.4vw,56px)/1.25 "Songti SC",SimSun,serif;letter-spacing:-.04em}article p{max-width:40em;line-height:1.75;color:#40564e;margin-bottom:17px;font-size:clamp(15px,1.18vw,18px)}.num{font-size:13px;letter-spacing:.15em;color:#3c5a50}.num b{font:italic 500 22px Georgia;color:var(--hot);padding-right:10px}.twins h2{font-size:clamp(28px,2.8vw,44px)}.twins p{max-width:36em}.caption{font-size:14px;line-height:1.55;color:#334e44;min-height:2em;margin:12px 0 8px}.pager{justify-content:flex-start;gap:6px}.pager button{border-radius:0;font-size:14px;min-height:39px;min-width:39px;padding:6px 9px}.back{text-underline-offset:4px;text-decoration:underline}.ends{padding-top:22px;padding-bottom:30px;font-size:13px;color:#425a50}.ends .links a:first-child{font-weight:600}
+@media(min-width:1550px){main,.block,.ends{padding-inline:70px}}
+@media(max-width:1050px){.mast nav{gap:15px}.directions{font-size:13px;gap:6px}.wide{grid-template-columns:1fr 1.6fr;gap:3vw}.links{font-size:13px;gap:6px 13px}.lead{font-size:19px}.folio{padding:35px 0}.id{gap:13px}.id span{padding-left:13px}.ticketline{font-size:12px}}
+@media(max-width:800px){.wide,.twins{display:flex;flex-direction:column;align-items:stretch;gap:0}.wide>.plate,.wide>.flip{margin-top:20px}.thumb{margin-bottom:20px}.mast nav{gap:12px;font-size:13px}.id span{display:none}.mast{padding-bottom:12px}h2,.twins h2{font-size:31px;margin:8px 0 9px}article p{font-size:15px;margin:8px 0 12px}.num{font-size:12px}.num b{font-size:20px}.links{gap:7px 16px;font-size:14px}.folio{padding:33px 0}.directions{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px;font-size:13px;padding:5px 0}.directions a{padding:7px 0}.ledger{display:block;margin-top:16px;padding-top:13px;line-height:1.65}.ledger .links{margin-top:6px}.ends{display:block;line-height:1.75}.ends .links{margin:8px 0 0}.plate{max-width:100%}.caption{min-height:3.3em}}
+@media(max-width:680px){.wordmark{font-size:35px}.mast{gap:8px}.mast nav a:not(:last-child){display:none}.mast nav{font-size:14px}.directions a span{font-size:10px}.directions a{letter-spacing:0}h1{font-size:clamp(34px,10.2vw,58px)}.lead{font-size:clamp(13px,3.75vw,18px);margin-bottom:9px}.ticketline{grid-column:1/-1;margin:0 0 14px;letter-spacing:.03em}.counter{grid-row:2/4}.space{margin-top:10px}section{margin-top:20px}.intro{padding-top:0}.twins .folio{height:auto}main,.block,.ends{padding-inline:4vw}main{padding-bottom:12px}.folio{padding:30px 0}.num{letter-spacing:.08em}}
+@media(max-width:360px){.directions{font-size:12px}.links{gap:4px 12px;font-size:13px}}
+</style>
+<main id="top">
+<div class="mast"><div class="id"><a class="wordmark" href="#top">Jee <b>Charts</b><i>.</i></a><span>见数　/　现场笔记<br>FIELD NOTES　01–06</span></div><nav><a href="#works">其余作品 ↓</a><a href="../chart-library/catalog.html#inventory">图型目录</a><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill">GitHub ↗</a></nav></div>
+<nav class="directions" aria-label="作品直达"><a href="#hall"><span>01</span>最后一排</a><a href="#wind"><span>02</span>等风小一些</a><a href="#flow"><span>03</span>不变的 58 家</a><a href="#seeds"><span>04</span>苗圃复查</a><a href="#ferry"><span>05</span>白沙线</a><a href="#repair"><span>06</span>巷尾修理铺</a></nav>
+{{SEATS}}
+<div class="ledger"><span>每席对应一格。同排、同区相邻才可成组，连线标出一种不重复的最优安排。</span>{{LINKS:seats:单独打开}}</div>
+</main>
+<div class="sheet" id="works"><div class="block">
+<article class="folio wide first" id="wind">
+<div><div class="num"><b>02</b> 逐小时热图　/　录音计划</div><h2><a href="wind.html">等风小一些</a></h2><p>凌晨一点开机，28 天里有 21 天能连录三小时。等到早上六点，就只剩 7 天。把风速上限从每秒 4 米调到 5 米，最佳时段也会变。</p>{{LINKS:wind:调整录音时段}}</div>
+<a class="plate" href="wind.html"><img width="1360" height="909" src="images/wind.png" alt="海岛逐小时热图，金色三小时窗口内符合要求的有 21 天"></a></article>
+<div class="twins">
+<article class="folio" id="flow">
+<a class="plate thumb" href="flow.html"><img loading="lazy" width="1380" height="1030" src="images/flow.png" alt="120 家书店三月到四月的九条流向、达标和退出的数量"></a>
+<div class="num"><b>03</b> 状态迁移　/　同店跟踪</div><h2><a href="flow.html">不变的 58 家</a></h2><p>120 家门店，两个月都是 58 家达标。17 家刚追上，另有 17 家掉了下去。选中矩阵中的一个数，就能看见对应的那批店。</p>{{LINKS:flow:追踪这批店}}</article>
+<article class="folio" id="seeds">
+<a class="plate thumb" href="seeds.html"><img loading="lazy" width="1024" height="945" src="images/seeds.png" alt="五种香草出芽率的增减及下降四个百分点的复查线"></a>
+<div class="num"><b>04</b> 阈值单图　/　出芽率</div><h2><a href="seeds.html">苗圃复查</a></h2><p>总体出芽率上升，薄荷和鼠尾草却要复查。鼠尾草从 70% 降到 66%，刚好落在复查线上。</p>{{LINKS:seeds:查看两期读数}}</article>
+</div>
+<article class="folio wide" id="ferry">
+<div><div class="num"><b>05</b> 连续报告　/　三章</div><h2><a href="ferry.html">白沙线要<br>再加班吗？</a></h2><p>六月多收 9,600 元，平均每班反而少卖 15 张票。下一步该再开八班，还是先试两班？按航线核对票款、班次和售票率。</p>{{LINKS:ferry:阅读报告}}</div>
+<a class="plate" href="ferry.html"><img loading="lazy" width="1290" height="844" src="images/ferry.png" alt="沿湾客运月报，四条航线票款及变化并列显示"></a>
+</article>
+<article class="folio wide" id="repair">
+<div><div class="num"><b>06</b> 16:9 演示　/　五页</div><h2><a href="repair.html">巷尾修理铺</a></h2><p>312 件没修完，先看哪一批？从月末存量开始，拆开收件和修毕，再看 114 件超期旧物都等在哪里。</p>{{LINKS:repair:放映演示}}</div>
+<div class="flip"><a href="repair.html" class="plate"><img loading="lazy" id="frame" width="1440" height="810" src="images/repair-1.png" alt="第一页：六月末 312 件物品仍未修毕"></a>
+<p id="decknote" class="caption" aria-live="polite">01 / 05　从三月到六月，未完成的物件从 180 件增加到 312 件。</p>
+<div class="pager" role="group" aria-label="切换演示预览页"><button data-page="1" aria-pressed="true">01</button><button data-page="2">02</button><button data-page="3">03</button><button data-page="4">04</button><button data-page="5">05</button></div></div></article>
+</div></div>
+<div class="ends"><span>六个案例均为原创模拟数据。下载 HTML 后可离线操作。</span><div class="links"><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill/tree/main/examples/field-notes">复现作品</a><a href="../chart-library/catalog.html#inventory">图型目录</a><a href="../showcase/">往期作品</a><a href="#top">回到顶部 ↑</a></div></div>
+{{SEAT_SCRIPT}}
+<script>
+const captions=['从三月到六月，未完成的物件从 180 件增加到 312 件。','六月收件 176 件，修好 124 件，净增加 52 件。','等零件的 144 件，占全部待完成物件的 46%。','超期 114 件中，86 件等零件、15 件在修、10 件待检测、3 件待复验。','先合并缺件清单确认交期，再看同一批久候件修好多少。'];
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{
+ const n=+b.dataset.page,desc='0'+n+' / 05　'+captions[n-1];
+ document.getElementById('frame').src='images/repair-'+n+'.png';document.getElementById('frame').alt=desc;document.getElementById('decknote').textContent=desc;
+ document.querySelectorAll('[data-page]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+});
+</script></html>

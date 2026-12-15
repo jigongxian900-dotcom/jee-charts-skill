@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>最后一排 · Jee Charts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#213532;background:#f6f3e9;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-feature-settings:"tnum";--ink:#213532;--hot:#c63818;--ticket:#f0592d}main{max-width:1550px;margin:auto;padding:clamp(20px,3.5vw,64px) 4.6vw 22px}header,footer,.section,.key,.switch,.switch div,.subnote,.menu{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-size:13px;border-bottom:2px solid;padding-bottom:15px;letter-spacing:.08em}header b{font-weight:650}header .en{font:600 13px/1.4 "Helvetica Neue",Arial;letter-spacing:.16em}i{font-style:normal}h1{font:700 clamp(50px,6.7vw,103px)/1.16 "Songti SC",SimSun,serif;margin:0;letter-spacing:-.075em}h1 em{color:var(--hot);font-size:.4em;vertical-align:top;letter-spacing:0;font-family:Georgia}section{display:grid;grid-template-columns:1.03fr 2.1fr;align-items:start;gap:2vw;margin-top:clamp(25px,4vw,55px)}.intro{padding-top:10px}.lead{font-size:clamp(19px,1.85vw,30px);font-weight:560;letter-spacing:-.025em;margin:17px 0 34px}.counter{margin-top:20px;color:var(--hot);display:flex;gap:14px;align-items:baseline}.counter span{font:400 clamp(104px,10vw,160px)/.99 Georgia;letter-spacing:-.085em}.counter b{font-size:21px;font-weight:500}.counter+div{font-size:16px;line-height:1.65;margin-top:10px}.space{border-block:1px solid #aeb7ab;padding:18px 0 16px;margin:27px 0 17px}.switch,.subnote{font-size:14px}.switch div{gap:4px}button{cursor:pointer;border:1px solid #a7b3ab;border-radius:100px;min-height:36px;min-width:42px;padding:7px 13px;font:inherit;background:none;color:var(--ink);font-size:15px}button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}button:focus-visible{outline:3px solid var(--ticket);outline-offset:4px}.subnote{font-size:13px;color:#516158;line-height:1.6;margin-top:15px}.figure{min-width:0}.menu{justify-content:center;gap:6px}.menu button{min-width:86px}.menu .label{font-size:14px;padding-right:10px}svg{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}svg text {font:500 14px "Helvetica Neue",Arial;fill:var(--ink)}svg text.orange{fill:var(--hot);font-weight:bold}.key{justify-content:center;font-size:13px;margin-top:4px;gap:12px 24px}.key span{display:flex;align-items:center;gap:6px}.legend{display:inline-block;width:12px;height:13px;background:var(--ink);border-radius:2px 2px 4px 4px}.single{border:2px solid #52766e;background:none}.pair{background:var(--ticket);border-bottom:2px solid #af3014}footer{border-top:1px solid #aeb7ab;padding-top:16px;margin-top:28px;font-size:12px;color:#4a5f58;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:23px 0 0}.stats div{display:grid;gap:5px}.stats b{font:500 26px/1.1 Georgia}.stats small{font-size:13px;color:#415d57}.extra{margin-top:20px;line-height:1.7;font-size:14px}.mark{color:var(--hot)}.sm{font-size:13px;color:#476158}.rule{margin-top:14px;font-size:13px;color:#455c54}.row-total{display:grid;grid-template-columns:repeat(12,1fr);gap:0;border-top:1px solid #aeb7ab;margin-top:20px;padding-top:13px;text-align:center;font-size:13px}.row-total b{font:500 16px Georgia;display:block;margin-top:3px}.row-total span{color:#546860}.row-total .on b{color:var(--hot);font-weight:600}.charttext{display:flex;justify-content:space-between;margin-top:18px;color:#385249;font-size:13px}
+@media(max-width:900px){main{padding:24px 4vw}section{grid-template-columns:1fr 1.8fr;gap:2.8vw}.counter span{font-size:86px}.lead{margin-bottom:22px}.intro{padding-top:0}.subnote{font-size:12px}.switch{display:block}.switch div{justify-content:start;margin-top:8px}svg text{font-size:16px}.key{font-size:12px;gap:8px 13px}.stats b{font-size:22px}.stats small{font-size:12px}}
+@media(max-width:680px){header{font-size:11px;gap:7px}header .en{font-size:10px}.titletag{display:none}section{display:flex;flex-direction:column;gap:20px;margin-top:24px}.intro{width:100%;display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:0 4px}.lead{font-size:clamp(13px,3.76vw,18px);line-height:1.45;margin:10px 0;grid-column:1/2}.counter{grid-column:2;grid-row:1/3;justify-self:end;gap:5px;margin:0}.counter span{font-size:72px}.counter b{font-size:15px}.counter+div{grid-column:1/3;font-size:14px;margin:4px 0}.space{grid-column:1/3;margin:12px 0 0;padding:12px 0}.switch{display:flex;gap:4px;flex-wrap:wrap}.switch div{margin-top:0}.subnote{margin-top:9px}.figure{width:100%}.key{gap:7px 12px;margin-top:4px;font-size:12px}button{font-size:14px;padding:6px 10px}.menu{gap:5px}.menu button{min-width:64px}.menu .label{font-size:13px;padding-right:3px}.stats{grid-column:1/3;display:flex;justify-content:space-between;margin-top:13px}.stats div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.stats b{font-size:19px}.extra{display:none}h1{font-size:clamp(39px,11vw,62px)}.figure svg{margin-top:10px}.figure svg text{font-size:19px}.row-total{font-size:11px}.row-total b{font-size:15px}.charttext{font-size:12px}footer{margin-top:20px;padding-top:13px}.sm{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.seat{transition:fill .24s ease,stroke .24s ease}}
+</style><main>
+<header><b>见数　/　现场笔记　01</b><span class="titletag">海棠剧场　·　小剧场售票现场</span><span class="en">THE LAST ROW</span></header>
+<section><div class="intro"><h1>最后一排<em>°</em></h1><div class="lead" id="lead"></div>
+<div class="counter" aria-live="polite"><span id="pairs"></span><b>组</b></div><div id="verdict"></div>
+<div class="space"><div class="switch"><b>同行人数</b><div role="group" aria-label="同行人数"><button data-size="2" aria-pressed="true">2 人</button><button data-size="3" aria-pressed="false">3 人</button><button data-size="4" aria-pressed="false">4 人</button></div></div><div class="subnote" id="spare"></div></div>
+<div class="stats"><div><small>座位总数</small><b id="capacity"></b></div><div><small>已售</small><b id="sold"></b></div><div><small>售票率</small><b id="ratio"></b></div></div>
+<p class="extra" id="action"></p></div>
+<div class="figure"><div class="menu" role="group" aria-label="场次"><span class="label">场次</span><button data-show="0">14:00</button><button data-show="1" aria-pressed="true">19:30</button><button data-show="2">21:30</button></div>
+<svg viewBox="0 0 820 475" id="theatre" role="img" aria-label="按排和过道分组的可用连座"></svg>
+<div class="key"><span><i class="legend pair"></i><span id="paired"></span></span><span><i class="legend single"></i><span id="spares"></span></span><span><i class="legend"></i><span id="taken"></span></span></div>
+<div class="charttext"><b id="rowhead">各排可接待组数</b><span>前排 → 后排</span></div><div class="row-total" id="rows"></div></div></section>
+<footer><span>资料：海棠剧场合成售票记录。每个座位对应一个图形，三场均为模拟快照。</span><span>同排、同区相邻才可成组；从左至右选取一组最大不重叠方案。</span></footer>
+</main>
+<script id="source" type="application/json">{{DATA}}</script>
+<script>
+const source=JSON.parse(document.querySelector('#source').textContent), $=id=>document.getElementById(id);
+let show=1,size=2;
+function redraw(){
+ const rows=source.shows[show].rows.map((banks,i)=>banks.map((line,zone)=>{
+   const used=new Set(),heads=[];let count=0;
+   for(const run of line.matchAll(/0+/g)){const available=Math.floor(run[0].length/size);count+=available;
+    for(let j=0;j<available*size;j++){used.add(run.index+j);if(j%size===0)heads.push(run.index+j)}}
+   return {line,used,count,heads}
+ }));
+ const counts=rows.map(r=>r.reduce((a,z)=>a+z.count,0)),groups=counts.reduce((a,b)=>a+b,0),capacity=rows.flat().reduce((a,z)=>a+z.line.length,0),vacant=rows.flat().reduce((a,z)=>a+(z.line.match(/0/g)||[]).length,0),sold=capacity-vacant;
+ const parts=['<path d="M276 66Q410 97 544 66" stroke="#5b746c" stroke-width="1.45" fill="none"/><text x="410" y="58" text-anchor="middle" style="letter-spacing:.18em">舞　台</text>'];
+ rows.forEach((row,i)=>{
+   const r=181+i*23+(i>=6?18:0), y0=-37, span=1.77;
+   const n=row[0].line.length;
+   row.forEach(({line,used,heads},zone)=>{
+     [...line].forEach((ch,j)=>{
+       const theta=(zone-1)*.616+((j+.5)/n-.5)*.529;
+       const x=410+r*Math.sin(theta),y=y0+r*Math.cos(theta),w=Math.min(16.4,.435*r/n),a=-theta*180/Math.PI;
+       const hot=used.has(j),empty=ch==='0';const fill=hot?'#ed5126':empty?'#f6f3e9':'#233b35',stroke=hot?'#ce3915':empty?'#567b72':'#233b35';
+       parts.push('<g transform="translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+a.toFixed(2)+')"><rect class="seat" data-kind="'+(hot?'group':empty?'single':'sold')+'" x="'+(-w/2).toFixed(2)+'" y="-7.4" width="'+w.toFixed(2)+'" height="13.5" rx="2.5" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.45"/><path d="M'+(-w/2+.6).toFixed(2)+' 9h'+(w-1.2).toFixed(2)+'" stroke="'+stroke+'" stroke-width="1.4"/><title>第 '+(i+1)+' 排 · '+['左','中','右'][zone]+'区 '+(j+1)+' 号 / '+(hot?'可成组':empty?'未编组':'已售')+'</title></g>')
+     });
+     for(const start of heads){
+       const a=j=>(zone-1)*.616+((j+.5)/n-.5)*.529;
+       const point=j=>[(410+r*Math.sin(a(j))).toFixed(2),(y0+r*Math.cos(a(j))).toFixed(2)].join(" ");
+       const join=Array.from({length:size},(_,t)=>point(start+t)).join(" L");
+       parts.push('<path class="link" d="M'+join+'" stroke="#862b12" stroke-width="4.8" stroke-linecap="round" fill="none"/><path d="M'+join+'" stroke="#ffedb6" stroke-width="2.65" stroke-linecap="round" fill="none"/>');
+     }
+   });
+   for(const sign of [-1,1]){
+    const x=410+sign*(r*Math.sin(span/2)+17), y=y0+r*Math.cos(span/2)-3;
+    parts.push('<text x="'+x.toFixed(2)+'" y="'+y.toFixed(2)+'" text-anchor="middle" class="'+(counts[i]>0?'orange':'')+'">'+String(i+1).padStart(2,'0')+'</text>')
+   }
+ });
+ $('theatre').innerHTML=parts.join('');$('theatre').setAttribute('aria-label',source.shows[show].time+' 有 '+vacant+' 张余票，可接待 '+groups+' 组 '+size+' 人同行。');
+ $('lead').textContent=vacant+' 张余票，够几组'+['双','三','四'][size-2]+'人座？';
+ $('paired').textContent='成组 '+groups*size+' 席';$('spares').textContent='剩余 '+(vacant-groups*size)+' 席';$('taken').textContent='已售 '+sold+' 席';
+ $('pairs').textContent=groups;$('verdict').textContent=groups?'最多可让 '+(groups*size)+' 人与同伴坐在一起。':'已没有足够的连座。';
+ $('spare').textContent='只按余票数分组，会多算 '+(Math.floor(vacant/size)-groups)+' 组。有 '+(vacant-groups*size)+' 张余票无法再拼出一组。';
+ $('capacity').textContent=capacity;$('sold').textContent=sold;$('ratio').textContent=(sold/capacity*100).toFixed(1)+'%';
+ const back=counts[11]; $('action').textContent='最后一排'+(back?'还可坐 '+back+' 组；':'没有合适的连座；')+'前六排共可坐 '+counts.slice(0,6).reduce((a,b)=>a+b,0)+' 组。';
+ $('rows').innerHTML=counts.map((v,i)=>'<span class="'+(v?'on':'')+'">'+(i+1)+'<b>'+v+'</b></span>').join('');
+ document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.size===size)));
+ document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.show===show)))
+}
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=+b.dataset.size;redraw()});
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{show=+b.dataset.show;redraw()});
+redraw()
+</script></html>

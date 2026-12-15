@@ -1,76 +1,41 @@
-# jee-charts
+# Jee Charts
 
-[**Jee 作品选集 ↗**](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/#charts)　品牌视觉 · 演示文稿 · 交互图表
+**[见数 · 六个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)
 
-**从第一张图到完整报告，把数据讲到可以做决定。**
+**剧场还剩 48 张票，能卖给 24 对观众吗？**
 
-[![城市节律：沿出行时钟查看早高峰、午间、晚高峰和夜间](docs/showcase/motion/rhythm.gif)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)
+[![最后一排：342 个座位逐一排开，橙线连起可同坐的 10 对，另 28 张票无法再配对](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)
 
-**旗舰动效｜一座城市的晚高峰。** 24 小时、三种出行方式。切换时间，亮起的扇区和累计读数一起变。[进入可操作作品 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)
+最多 **10 对**，其中 6 对得坐最后一排。把同行人数换成 4，整场只够坐 3 组。[换个场次试试 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [核对原始座位](docs/portfolio/data/seats.json)
 
-[打开完整作品集 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/) · [看动效案例](#会动的证据) · [图表图谱](https://jigongxian900-dotcom.github.io/jee-charts-skill/diagram-atlas.html) · [安装](#安装与第一次使用) · [English](README.en.md)
+Jee Charts 是给 AI 助手用的数据可视化技能。它可以把数据做成交互单图、连续报告或 16:9 演示。六个现场都用原创模拟数据，点图直接操作，也可以下载单文件 HTML 离线打开。
 
-## 会动的证据
+## 选一个问题，动手改条件
 
-点开画面，试试改变周次、固定权重或追踪分支。
-
-| 01 · 订单怎么回落 | 02 · 为什么合计反而上涨 | 03 · 旧衣最后去了哪 |
-| --- | --- | --- |
-| [![五周订单，重点跟着周次走](docs/showcase/motion/retail.gif)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/?scene=retail) | [![固定权重，拆开结构反转](docs/showcase/motion/shares.gif)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/?scene=shares) | [![切换分支，追查100件旧衣](docs/showcase/motion/flow.gif)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/?scene=flow) |
-| 移动周次，焦点与读数一起走；11 月 21 日是 616 单。 | 固定 1 月渠道权重，核对 2 月 32.8% 与实际 44.4%。 | 切换四条去向，分母固定为同一批 100 件。 |
-
-GIF 是实物界面录制。点任一画面进入可操作页面；下面三案可在同一入口连续切换。订单为公开 UCI Online Retail 数据集的示例汇总；结构和路由为示例数据。
-
-## 打开成品
-
-[![《晚餐晚到了，支援先去哪？》19 页经营演示](docs/showcase/media/dispatch-1.jpg)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html)
-
-**晚餐晚到了，支援先去哪？** 19 页 16:9 动态演示。从晚高峰延迟读数一路推到有条件的改派规则。第 13 页可以改动补传单数，观察该留在北城还是换到东岸。[看完整演示](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html) · [核对源数据](docs/showcase/dispatch-data.json)
-
-
-### 交互作品选集
-
-| 旧衣去哪儿了 · 流向 | 售后工单 · 分布与层级 |
+| 02　几点能连录三小时海浪？ | 03　两个月达标的都是那 58 家吗？ |
 | --- | --- |
-| [![旧衣流向案例](docs/showcase/media/routes.jpg)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/routes.html) | [![售后工单分布案例](docs/showcase/media/density.jpg)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/density.html) |
-| 沿路径查看去处与在途差额。 | 下钻六边形密集区，再看支出层级。 |
+| [![海岛录音：逐小时风速与连续达标日数](docs/portfolio/images/wind.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/wind.html) | [![同店迁移：九条流向与对应门店数](docs/portfolio/images/flow.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html) |
+| 凌晨一点开机有 21 天达标，早上六点只有 7 天。[改变风速上限](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/wind.html) · [672 个读数](docs/portfolio/data/wind.json) | 连续达标的只有 41 家。17 家进，17 家出。[追踪九条流向](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html) · [120 家店](docs/portfolio/data/flow.json) |
 
-[![动态演示选段](docs/showcase/media/launch-motion.gif)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/#film)
+## 05　白沙线 · 三章连续报告
 
+[![白沙线月报：四条航线的两期票款、规模与增减](docs/portfolio/images/ferry.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html)
 
-| 场景 | 成品 | 可以做什么 |
-| --- | --- | --- |
-| 一页简报 | [两处水尺](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/brief.html) | 找到上下游回线的时间差 |
-| 连续报告 | [八天晨读](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/report.html) | 展开逐日读数和观测过程 |
-| 经营看板 | [园区充电周报](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/kpi.html) | 在首屏对照峰值、周趋势和服务指标 |
-| 归因 | [两条渠道都降，总激活率却升了](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/bridge.html) | 固定渠道占比，拆开渠道内变化和结构贡献 |
-| 关系和流程 | [旧衣去哪儿了](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/routes.html) | 沿流向查询去处与在途差额 |
-| 分布和层级 | [售后工单与支出](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/density.html) | 从六边形分箱定位密集区域，再在冰柱图查看层级 |
-| 缺报下决策 | [校园设施报修复盘](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/repairs.html) | 用待回传范围判断何时改派 |
+白沙线多开六班，票款多收 9,600 元，平均每班却少卖 15 张票。先看四条航线各自增减，再把客流变化拆到班次和售票率，最后决定下一轮怎么试。[读完三章 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [查看数据和计算口径](docs/portfolio/data/ferry.json)
 
-案例使用模拟数据。
+## 单图与演示
 
-## 同一组数据，两种读法
-
-**开会先看变化，复盘再看原因。** 固定五周订单、比较基准、颜色与来源；只换主图的空间和辅助证据的出场顺序。
-
-| A · 研究版：主图与辅助证据同屏 | B · 决策版：放大关键变化 |
+| 04　苗圃复查 · 单图 | 06　巷尾修理铺 · 演示 |
 | --- | --- |
-| [![研究版，主图和两项辅助指标](docs/showcase/retail-style/retail-study.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/retail-style/study.html) | [![决策版，通栏订单趋势](docs/showcase/retail-style/retail-decision.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/retail-style/decision.html) |
-| 订单量、每单件数、商品件数放在一次扫读中。 | 主图比研究版宽 27%，看最后两周的变化更直接。 |
+| [![五个品种的出芽率和复查阈值](docs/portfolio/images/seeds.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) | [![六月收件、完工与积压的数量核对](docs/portfolio/images/repair-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) [![超期 114 件中有 86 件在等零件](docs/portfolio/images/repair-4.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) |
+| 总体出芽率上升，薄荷和鼠尾草为什么要复查？[查看边界值](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [输入](docs/portfolio/data/seeds.json) | 六月末 312 件没修完，先处理哪批？[横屏放映](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [手机逐页读](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) · [输入](docs/portfolio/data/repair.json) |
 
-[下载练习题和输入](docs/showcase/retail-style/brief.md) · [查看 A/B 方法与数据出处](docs/showcase/retail-style/method.md) · [下载图表计划 JSON](docs/showcase/retail-style/retail-plan.json)
+### 作品怎样生成
 
-## Jee Charts 6.0.0-rc.13.2+public.1
+当前公开版 **6.0.0-rc.13.2+public.1**。[六件作品的构建与复核](examples/field-notes/README.md) · [版本说明](PUBLIC-RELEASE.md) · [往期案例](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/)
 
-同样显示 4%，40/1000 刚好达线，40/999 却超了 1 件。新入口把分母、阈值和处置范围放回图内。[从单图、报告、演示三个合成样例开始](PUBLIC-RELEASE.md)。
-
-[打开最新作品 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/#latest) · [浏览九类 121 个图表条目 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)
-
-连续技术报告可在同等条件下对照模型能力、部署速度和推理费用，五个有序推理档位用独立柱呈现，关键读数可点选。既有作品包括 MiniMax M4、DeepSeek V4.1 Flash、微软 FY2026 经营复盘与动态演示，以及洛杉矶港经营看板与年度复盘。
-
-[模型技术报告](references/model-technical-report.md) · [本地图表目录](catalog.html) · [报告版式](report-catalog.md) · [演示版式](presentation-catalog.md)
-
+- **01–03 定制图形**：制作入口判断需要单独设计。剧场座席、风速窗口、同店迁移分别用独立代码绘制，保留输入和交互计算。
+- **04–06 原生输出**：把新数据与内容计划交给同一个入口，直接生成阈值单图、连续报告、HTML 演示。浏览器实拍用于预览，完整作品和数据均可打开。
 
 ## 安装与第一次使用
 

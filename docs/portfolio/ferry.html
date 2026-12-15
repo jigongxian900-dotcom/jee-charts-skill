@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多开六班船，白沙线值得再加班吗？</title><style>*{box-sizing:border-box}
+:root{--ink:#231c1a;--violet:#ae301d;--berry:#215765;--sand:#fffaf1;--muted:#665953;--line:#ddcfc3;--lime:#ffbc72;--dark:#380d13}
+body{font:17px/1.55 Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--sand);margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1,h2,h3,p,figure,ol{margin:0}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration:underline}em,i{font-style:normal}
+.bound{width:min(1160px,89vw);margin:auto}.opening{background:var(--dark);color:white}
+.mast,.doc-nav,.doc-chapter-head,figcaption,.reconcile,.util-numbers,.doc-credits{display:flex;align-items:center;gap:20px}
+.mast{padding:20px 0;border-bottom:1px solid #915759;font-size:15px;color:#f5dcca;flex-wrap:wrap}
+.mast>b{font-size:21px;color:white;letter-spacing:.05em}.mast>b:before{content:"";display:inline-block;width:16px;height:17px;background:var(--lime);border-radius:50% 50% 0 0;margin-right:11px}
+.doc-nav{margin-left:auto;gap:25px}.doc-nav a{text-decoration:none}.doc-nav a:hover{color:var(--lime)}
+.lead{display:grid;grid-template-columns:1fr 25%;gap:7%;align-items:center;padding:39px 0 44px}
+h1{font:bold clamp(35px,3.85vw,58px)/1.23 Arial,"STZhongsong","SimSun",serif;text-wrap:balance}
+.lead p{font-size:18px;line-height:1.75;max-width:40em;color:#f5dcca;margin-top:15px;text-wrap:balance}
+.read{border-left:1px solid #915759;padding-left:12%;font-size:16px;display:grid}.read b{font:normal clamp(52px,6.5vw,102px)/1.15 Georgia,serif;color:var(--lime);letter-spacing:-.055em}.read em{color:var(--lime);font-weight:bold}
+.doc-chapter{padding:37px 0 35px;display:grid;gap:22px 32px;border-bottom:1px solid var(--ink);align-items:start;grid-template-columns:repeat(6,minmax(0,1fr))}
+.doc-chapter-head,.doc-evidence,.doc-prose{grid-column:1/-1}
+.doc-chapter-head{font-size:clamp(22px,2.3vw,36px);line-height:1.28;gap:18px}
+h2{font-size:1em;text-wrap:balance}.doc-index{flex-shrink:0;white-space:nowrap;color:var(--violet);font:italic 1.05em/1 Georgia,serif}
+figcaption,.reconcile,.util-numbers{justify-content:space-between}
+figcaption{padding:0 0 10px;border-bottom:1px solid var(--ink);color:var(--muted);font-size:15px;flex-wrap:wrap;gap:6px}
+figcaption b{color:var(--ink);font-size:17px}
+.income-head,.income-row{display:grid;grid-template-columns:11% 17% 26% 1fr 11%;align-items:center;column-gap:2%}
+.income-head{font-size:14px;color:var(--muted);padding:9px 0 6px}.income-head>:last-child,.income-row>strong{text-align:right}
+.income-head>:nth-child(4){position:relative;height:1.55em}.zero-label{position:absolute;top:0;transform:translateX(-50%)}
+.income-row{padding:11px 0;border-bottom:1px solid var(--line);font-size:19px}.money{color:var(--muted)}.money strong{color:var(--ink)}
+.amount,.shift{position:relative;height:16px}.amount i,.shift i{display:block;background:var(--ink);height:100%}
+.shift i{position:absolute;background:currentColor}.shift:before{content:"";position:absolute;top:-8px;bottom:-8px;left:var(--start);width:1px;background:#888393}
+.income-row>strong{font-size:22px}.neg{color:var(--berry)}.pos{color:var(--violet)}
+.reconcile{font-size:18px;padding:11px 0;border-bottom:2px solid var(--ink);gap:10px}.reconcile span:nth-child(3){margin-left:auto;color:var(--muted);font-size:16px}.reconcile>b:first-child{width:calc(13% - 10px)}.reconcile b:last-child{text-align:right;width:11%;font-size:23px}
+.doc-prose h3{font-size:18px;line-height:1.4;margin-bottom:5px}.doc-prose p{line-height:1.72;color:#3c3330;text-wrap:pretty}
+.doc-chapter:first-child .doc-prose{display:flex;align-items:baseline;gap:18px}.doc-chapter:first-child h3{flex-shrink:0}
+.doc-chapter:nth-child(2) .doc-prose{grid-column:span 3}.doc-chapter:nth-child(3) .doc-prose{grid-column:span 2}
+.util{display:grid;grid-template-columns:17% 1fr 11%;gap:2%;margin-top:18px;align-items:center}.util>b{font-size:17px}.util small{display:block;color:var(--muted);font-weight:400}
+.util strong{font-size:27px;text-align:right}
+.track>div:first-child{background:#ddd3c1;height:24px}.used{background:var(--violet);height:100%}
+.util-numbers{width:var(--proportion);color:var(--muted);font-size:15px;margin-top:3px}.util-numbers span:first-child{color:#932710}
+.key{margin-top:20px;font-size:14px;color:var(--muted)}
+.ledger{margin-top:6px;border-block:1px solid var(--ink);font-size:16px}
+.ledger>div{display:grid;grid-template-columns:10fr 12fr 21fr 21fr 18fr 18fr;text-align:right;padding:8px 8px;align-items:center;border-bottom:1px solid var(--line)}
+.ledger>div:last-child{border:none;font-weight:bold}.ledger>div>b{text-align:left}.top,.notes,.doc-credits{font-size:15px;color:var(--muted)}
+.ledger small{display:none}.ledger i,.money i{color:#786c5e}.featured{background:#fae6d1}
+.split{display:grid;grid-template-columns:1.65fr 1fr;background:#f2dfca}
+.split>div{padding:23px 30px}.allocation{background:var(--dark);color:white}
+.effects,.slots{display:flex;gap:15px;margin-top:9px}.effects>div{flex:1;display:flex;flex-direction:column}
+.effects b{font-size:36px;line-height:1.35;color:var(--violet)}.effects small{font-size:16px}.effects span{font-size:15px}
+.allocation .effects b{color:var(--lime)}.slots{gap:8px;margin-top:18px}.slots i{flex:1;height:32px;background:#7a402c;border-radius:16px 16px 0 0}.slots i.first{background:var(--lime)}
+.split-bar{margin-top:10px;height:10px;background:#cf8963}.split-bar i{display:block;height:100%;background:var(--violet)}
+.split p{margin-top:10px;font-size:15px;line-height:1.6}
+.notes{margin-top:15px}.notes p:first-child{font-weight:bold;color:var(--ink);font-size:16px;margin-bottom:6px}.doc-credits{gap:10px;padding:8px 0 22px}.doc-credits h2{flex-shrink:0}.doc-credits ol{list-style:none;padding:0}
+@media(max-width:1030px){
+body{font-size:16px}.bound{width:92vw}.ledger{font-size:14px}.lead{gap:4%}.doc-nav{gap:14px}.income-row{font-size:17px}.doc-chapter{column-gap:18px}.read{padding-left:7%}.util{grid-template-columns:20% 1fr 13%}
+}
+@media(max-width:850px){
+.mast{gap:8px 20px;padding:14px 0}.mast>b{font-size:17px}.doc-nav{margin-left:0;flex-basis:100%;font-size:14px}
+.lead{display:block;padding:24px 0}.lead p{font-size:16px}.read{border:0;padding:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:14px;font-size:14px}.read b{font-size:32px}
+.doc-chapter{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:26px 0}
+.doc-chapter:first-child .doc-prose{display:block}
+.doc-chapter-head{align-items:baseline;gap:10px}.doc-index{font-size:1em}
+.ledger>div{display:flex;text-align:right;flex-direction:column;align-items:stretch;font-size:15px;padding:12px 10px}.ledger .top{display:none}
+.ledger [role=cell]{display:flex;align-items:baseline;gap:3px;justify-content:space-between}.ledger small{display:block;color:var(--muted);font-size:14px}
+.ledger>div>b{margin-bottom:4px;font-size:17px}
+.util strong{font-size:21px}.util>b,.util-numbers{font-size:14px}.split{grid-template-columns:1fr}.split>div{padding:16px}.effects b{font-size:30px}
+}
+@media(max-width:630px){
+.bound{width:90vw}.mast{font-size:13px}.mast>b{font-size:16px}.mast>b:before{width:12px;height:13px;margin-right:5px}
+h1{font-size:clamp(23px,6.5vw,35px);line-height:1.35}.lead p{margin-top:12px}.read{gap:6px;font-size:13px}.read b{font-size:26px}
+figcaption{font-size:14px}.income-head,.income-row{grid-template-columns:23% 1fr 22%}
+.income-head>span:nth-child(3),.income-head>span:nth-child(4){display:none}.income-head{font-size:13px}
+.income-row{gap:5px 2%;font-size:16px}.amount,.shift{grid-column:2/-1;height:8px}.amount{grid-row:2}.shift{grid-row:3;margin-top:5px}.income-row>strong{font-size:18px;grid-area:1/3}.shift:before{top:-3px;bottom:-3px}
+.income-row:before,.income-row:after{font-size:12px;color:var(--muted);line-height:1}.income-row:before{content:"本期";grid-area:2/1}.income-row:after{content:"增减";grid-area:3/1;margin-top:5px}
+.reconcile{font-size:15px;flex-wrap:wrap}.reconcile>b:first-child{width:auto;white-space:nowrap}.reconcile b:last-child{width:auto;font-size:18px}.reconcile span:nth-child(3){order:4;flex-basis:100%;font-size:14px}
+.util{grid-template-columns:1fr auto;gap:6px}.util>b small{display:inline;margin-left:8px;font-size:13px}.track{grid-column:span 2;grid-row:2}.track>div:first-child{height:15px}.util-numbers{width:100%;font-size:13px;gap:4px}
+.effects b{font-size:25px}.effects small,.effects span{font-size:14px}.doc-credits{align-items:baseline}.slots i{height:24px}
+}
+@media print{*{print-color-adjust:exact}.doc-chapter,.split,.ledger>div,.doc-prose{break-inside:avoid}}
+h1 span{display:block;text-wrap:balance}
+/* Scenario columns share one grouping and one reading order. */
+.scenario{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-bottom:26px}
+.scenario h3{font-size:20px;line-height:1.4;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.scenario h3 span{color:var(--violet);font-weight:500}
+.scenario-row,.bridge-step{display:grid;gap:4px;align-items:center;min-height:38px;border-bottom:1px solid var(--line);text-align:right;line-height:1.35;font-size:17px}
+.scenario-row{grid-template-columns:30% repeat(3,1fr)}
+.scenario-row>:first-child,.bridge-step>:first-child{text-align:left}
+.scenario-row b{font-size:16px}.scenario-row>span,.bridge-step>:last-child{padding-right:7px}
+.scenario-row>span:nth-child(3){background:#f5e3d0;color:#7a3623;align-self:stretch;display:flex;justify-content:flex-end;align-items:center;font-weight:bold}
+.scenario-row.accent{font-weight:bold;font-size:20px;color:var(--violet)}
+.scenario-row:first-child,.bridge-step:first-child{color:var(--muted);font-size:15px}
+.effects-line{display:flex;gap:8%;font-size:16px;margin:12px 0 0}.effects-line strong{font-size:20px;margin-left:8px;color:var(--violet)}
+.bridge-step{grid-template-columns:18% 18% 1fr 18%;min-height:50px}.bridge-step:first-child{min-height:38px}
+.bridge-step>:nth-child(3){margin-inline:10px;text-align:center}
+.water-step{position:relative;height:20px;align-self:center}
+.water-step i,.water-step:before,.water-step:after{position:absolute;content:""}
+.water-step:before{left:var(--base);border-left:1px solid #645372;top:-16px;bottom:-15px}
+.water-step:after{left:var(--to);top:100%;height:31px;border-left:1px dashed #8e819b}
+.water-step i{left:var(--from);width:var(--extent);top:0;bottom:0;background:currentColor}
+.bridge-step:nth-last-child(2) .water-step:after{display:none}
+.bridge-step.total{border-bottom:2px solid var(--ink);font-size:18px;min-height:42px}
+.scenario p{font-size:16px;color:#493830;line-height:1.65;margin-top:14px;text-wrap:pretty}
+.read b{font-family:Arial,"Microsoft YaHei",sans-serif;font-weight:600;font-size:clamp(52px,5.68vw,88px);letter-spacing:-.05em}
+.doc-index{letter-spacing:-.04em}
+.doc-chapter-head h2{letter-spacing:-.02em}
+.income-row .money{font-size:19px}.key{font-size:15px;color:#41364f}.slots i{border-radius:24px 24px 3px 3px;height:38px}
+@media(max-width:1100px){
+.scenario{gap:3%}.scenario-row,.bridge-step{font-size:15px}.bridge-step:first-child{font-size:13px}.scenario-row.accent{font-size:17px}.scenario h3{font-size:17px}.effects-line{gap:4%;font-size:14px}.effects-line strong{font-size:17px}
+}
+@media(max-width:880px){
+.scenario{display:block}.scenario>div+div{margin-top:22px}.scenario-row,.bridge-step{font-size:16px}.read b{font-size:34px}
+}
+@media(max-width:630px){
+.scenario-row,.bridge-step{font-size:14px;gap:2px}.scenario-row b,.scenario-row:first-child,.bridge-step:first-child{font-size:13px}
+.scenario h3{font-size:17px}.scenario h3 span{font-size:15px}.scenario-row>span,.bridge-step>:last-child{padding-right:3px}
+.scenario-row{grid-template-columns:31% 21% 25% 1fr}.scenario-row.accent,.bridge-step.total{font-size:15px}
+.bridge-step{grid-template-columns:19% 20% 1fr 23%}.bridge-step>:nth-child(3){margin-inline:5px}.bridge-step>span:first-child{font-size:13px}
+.effects-line{gap:8px;justify-content:space-between;font-size:13px}.effects-line strong{font-size:15px;margin-left:3px}
+.scenario p{font-size:14px}.read b{font-size:26px}.income-row .money{font-size:16px}.key{font-size:14px}
+}
+@media(max-width:370px){.scenario h3{font-size:16px}.scenario h3 span{font-size:14px}.scenario-row,.bridge-step{font-size:13px}.scenario-row b,.scenario-row:first-child,.bridge-step:first-child{font-size:12px}.effects-line{font-size:12px}.effects-line strong{font-size:14px}.bridge-step>span:first-child{font-size:12px}}
+
+
+.domain i{float:right}
+.stage .lead{grid-template-columns:1.31fr 1fr;gap:4%;padding:33px 0 36px}
+.gross{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:15px;color:#efd4bd;font-size:17px}
+.gross strong{color:#ffbd79;font-size:20px}
+.stage h1{font-family:"STZhongsong","SimSun",serif;font-size:clamp(33px,4.1vw,59px);letter-spacing:-.035em;font-weight:bold;line-height:1.27}
+.stage h1 span:nth-child(2){color:#ffbe79}
+.stage .lead p{max-width:30em;text-wrap:balance;font-size:19px}
+.stage .mast>b:before{display:none}
+.stage .mast>b{font:700 24px/1.25 'STZhongsong','SimSun',serif;letter-spacing:.09em}
+.auditorium svg{display:block;width:100%}
+.auditorium figcaption{display:flex;align-items:center;justify-content:center;gap:20px;padding:15px 0 0;border:0;color:#ffefe2}
+.auditorium strong{display:block;font:500 clamp(42px,4vw,60px)/1 Georgia,serif;color:#ffbd79;letter-spacing:-.04em}
+.auditorium b{font-size:17px;color:white}
+.auditorium small{display:block;color:#e9cbb6;line-height:1.55;font-size:14px}
+.doc-index{font:italic 1.35em/1 Georgia,serif;padding-right:20px;border-right:1px solid var(--violet)}
+h2{letter-spacing:-.025em}
+.income-row>strong,.reconcile b:last-child{font-weight:800}
+.amount i{background:var(--ink)}
+.shift i.neg,.water-step .neg{background:repeating-linear-gradient(120deg,var(--berry) 0 3px,transparent 3px 4px);box-shadow:inset 0 0 0 1px var(--berry)}
+.amount,.shift{height:19px}
+.doc-chapter:first-child .doc-prose{margin-top:-5px}
+@media(min-width:1101px){.ledger{font-size:17px}.top,.util-numbers,.key,.split p,.effects span,.doc-credits,.auditorium small{font-size:16px}.income-head{font-size:15px}.scenario-row{min-height:39px}.scenario-row:first-child{min-height:38px}.scenario-row,.bridge-step{border-color:#e5dad0}.doc-prose p{font-size:18px}.doc-prose h3{font-size:19px}}
+.doc-prose h3{color:var(--violet)}
+.doc-chapter{padding-block:38px;gap:24px 30px}
+.doc-chapter-head{align-items:center}
+.doc-chapter h2{font-weight:800}
+.scenario-row.accent>span:nth-child(3){color:var(--violet)}
+.scenario h3 span{font-size:16px}
+.split{position:relative}
+.allocation{border-left:3px dashed var(--sand)}
+.effects b,.allocation .effects b{font:700 43px/1.08 Georgia,serif;letter-spacing:-.04em}
+.effects span{margin-top:5px}
+.slots{margin-top:20px}
+.slots i{height:42px;border-radius:8px;background:#77433e;position:relative}
+.slots i:after{display:block;content:"";position:absolute;left:-1px;right:-1px;bottom:8px;border-top:4px solid var(--dark)}
+@media(max-width:1030px){.auditorium figcaption{gap:10px}.auditorium small{font-size:13px}.doc-chapter{column-gap:16px}.income-head{font-size:13px}.scenario h3 span{font-size:14px}}
+@media(max-width:850px){
+.stage .lead{display:block;padding:25px 0 24px}
+.stage .lead p{max-width:100%;font-size:16px}
+.stage .mast>b{font-size:21px}
+.auditorium{width:min(420px,100%);margin:16px auto 4px}
+.doc-index{font-size:1.12em;padding-right:10px}
+.doc-chapter{padding-block:26px;gap:17px}
+.doc-chapter:first-child .doc-prose{margin-top:0}
+.effects b,.allocation .effects b{font-size:32px}.allocation{border-left:0;border-top:3px dashed var(--sand)}.slots i{height:32px}
+}
+@media(max-width:630px){
+.stage h1{font-size:clamp(26px,8vw,38px)}.doc-chapter-head{font-size:clamp(19px,5.75vw,23px)}.doc-credits{display:block}.doc-credits ol{margin-top:3px}.scenario-row b span{display:inline-block}.stage .mast>b{font-size:17px}
+.gross{font-size:13px;gap:4px 7px}.gross strong{font-size:16px}
+.auditorium figcaption{justify-content:center;gap:8px 18px;font-size:13px}
+.auditorium b,.scenario h3 span{font-size:14px}.auditorium small{font-size:13px}
+.auditorium strong{font-size:39px}
+.amount,.shift{height:9px}
+}
+@media(min-width:851px){.read b{white-space:nowrap;font-size:min(4.285714285714286vw,55.42857142857143px)}}.doc-chapter .doc-prose:nth-child(3):last-child{grid-column:1/-1}</style></head><body>
+ <header class="opening"><div class="bound">
+ <div class="mast"><b>沿湾客运　/　航线月报</b><span>五月　→　六月</span><nav class="doc-nav" aria-label="报告章节"><a href="#chapter-change">票款</a><a href="#chapter-capacity">班次</a><a href="#chapter-trial">试航</a><a href="#doc-sources">来源</a></nav></div>
+ <div class="lead"><div><h1><span>多开六班船，</span><span>白沙线值得再加班吗？</span></h1><p>六月多收的 9,600 元，全来自白沙线。白沙线平均每班却少卖 15 张票。七月先试两班，把新增乘客和原有客流分开数。</p></div>
+ <div class="read"><span>实收票款 / 元</span><b>128,800</b><span>上期 119,200　<em>+8.05%</em></span></div></div></div></header>
+ <main class="bound"><article class="doc-article"><section class="doc-chapter" id="chapter-change" aria-labelledby="chapter-change-title"><header class="doc-chapter-head"><span class="doc-index">01</span><h2 id="chapter-change-title">另外三条线的增减正好相抵</h2></header><div class="doc-evidence"><div><figure class="income"><figcaption><b>实收票款　/　元</b><span>五月 → 六月</span></figcaption>
+ <div class="income-head"><span>航线</span><span>两期原值</span><span class="domain">本期规模 <i>0 – 41,600</i></span><span><span style="position:absolute;left:48%">增减至 +9,600</span><span class="zero-label" style="left:20%">0</span></span><span>净变化</span></div>
+ <div class="income-row" style="--start:20%">
+ <b>白沙</b><div class="money">32,000 <i>→</i> <strong>41,600</strong></div>
+ <div class="amount"><i style="width:100%"></i></div>
+ <div class="shift"><i class="pos" style="left:20%;width:80%"></i></div>
+ <strong class="pos">+9,600</strong></div><div class="income-row" style="--start:20%">
+ <b>青灯</b><div class="money">36,000 <i>→</i> <strong>36,960</strong></div>
+ <div class="amount"><i style="width:88.84615384615384%"></i></div>
+ <div class="shift"><i class="pos" style="left:20%;width:8%"></i></div>
+ <strong class="pos">+960</strong></div><div class="income-row" style="--start:20%">
+ <b>松屿</b><div class="money">27,200 <i>→</i> <strong>28,640</strong></div>
+ <div class="amount"><i style="width:68.84615384615384%"></i></div>
+ <div class="shift"><i class="pos" style="left:20%;width:12%"></i></div>
+ <strong class="pos">+1,440</strong></div><div class="income-row" style="--start:20%">
+ <b>南埠</b><div class="money">24,000 <i>→</i> <strong>21,600</strong></div>
+ <div class="amount"><i style="width:51.92307692307693%"></i></div>
+ <div class="shift"><i class="neg" style="left:0%;width:20%"></i></div>
+ <strong class="neg">−2,400</strong></div>
+ <div class="reconcile"><b>合计</b><span>119,200 → 128,800</span><span>增收 12,000　−　减收 2,400</span><b>+9,600</b></div></figure></div></div><div class="doc-prose"><p>南埠少卖了 60 张，青灯和松屿分别多卖 24 张、36 张。每张票都收 40 元，后三条合在一起，票款没变。</p><p>白沙的 240 张增量解释了全网的净增长。要决定下月班次，还得问这些票平均摊在多少班船上。</p></div></section><section class="doc-chapter" id="chapter-capacity" aria-labelledby="chapter-capacity-title"><header class="doc-chapter-head"><span class="doc-index">02</span><h2 id="chapter-capacity-title">每多开一班，对应多卖 40 张</h2></header><div class="doc-evidence"><div><figure class="capacity"><div class="scenario">
+ <div><h3>每班售票数　<span>金额单位为元</span></h3>
+ <div class="scenario-table"><div class="scenario-row"><b></b><span>上期实际</span><span>仅换排期</span><span>本期实际</span></div><div class="scenario-row"><b>班次</b><span>40</span><span>46</span><span>46</span></div><div class="scenario-row"><b>售票数</b><span>2,980</span><span>3,460</span><span>3,220</span></div><div class="scenario-row accent"><b>每班（张）</b><span>74.50</span><span>75.22</span><span>70.00</span></div><div class="scenario-row"><b>实收票款</b><span>119,200</span><span>138,400</span><span>128,800</span></div><div class="scenario-row"><b>每班（元）</b><span>2,980.000</span><span>3,008.696</span><span>2,800.000</span></div></div>
+ <div class="effects-line"><div><span>航线组合</span><strong>+0.72</strong> 张</div><div><span>各航线内变化</span><strong>−5.22</strong> 张</div></div>
+ <p>中列用本期班次乘各航线上期每班的售票数和收入。<br>中列减左列看组合，右列减中列看各航线内变化。</p></div>
+ <div><h3>实收票款变动　<span>119,200 → 128,800 元</span></h3>
+ <div class="waterfall" style="--base:0%"><div class="bridge-step"><span>依次替换</span><span>增减</span><span>相对上期</span><span>替换后合计</span></div>
+ <div class="bridge-step"><span>班次总量</span><b class="pos">+17,880.00</b>
+ <div class="water-step" style="--from:0%;--to:93.125%;--extent:93.125%">
+ <i class="pos"></i></div><strong>137,080</strong></div><div class="bridge-step"><span>航线组合</span><b class="pos">+1,320.00</b>
+ <div class="water-step" style="--from:93.125%;--to:100%;--extent:6.875%">
+ <i class="pos"></i></div><strong>138,400</strong></div><div class="bridge-step"><span>售票率</span><b class="neg">−9,600.00</b>
+ <div class="water-step" style="--from:50%;--to:50%;--extent:50%">
+ <i class="neg"></i></div><strong>128,800</strong></div><div class="bridge-step"><span>实收票价</span><b class="pos">0.00</b>
+ <div class="water-step" style="--from:50%;--to:50%;--extent:0%">
+ <i class="pos"></i></div><strong>128,800</strong></div><div class="bridge-step total"><b>合计</b><b>+9,600.00</b><span></span><b>128,800</b></div></div>
+ <p>从上期起逐行换成本期值，右列为每一步的合计。<br>替换顺序会影响分项金额。各航线的每班容量不变。</p></div>
+ </div><figcaption><b>可售座位　/　售票数与余座</b><span>售票率变化　<strong>−4.5 个百分点</strong></span></figcaption>
+ <div class="util"><b>五月<small>4,000 合计</small></b>
+ <div class="track"><div style="width:86.95652173913044%"><div class="used" style="width:74.5%"></div></div>
+ <div class="util-numbers" style="--proportion:86.95652173913044%"><span>售票数 2,980</span><span>余座 1,020</span></div></div>
+ <strong>74.5%</strong></div><div class="util"><b>六月<small>4,600 合计</small></b>
+ <div class="track"><div style="width:100%"><div class="used" style="width:70%"></div></div>
+ <div class="util-numbers" style="--proportion:100%"><span>售票数 3,220</span><span>余座 1,380</span></div></div>
+ <strong>70.0%</strong></div>
+ <p class="key">五月 → 六月　·　四条航线，五月与六月完整自然月。每班可售 100 座，单程每张实收 40 元。售票率按全月售票数除以可售座位计算。</p>
+ <div class="ledger" role="table" aria-label="两期原始业务量与计算结果">
+ <div role="row" class="top"><b role="columnheader">航线</b><span role="columnheader">班次</span><span role="columnheader">可售座位</span><span role="columnheader">售票数</span><span role="columnheader">售票率</span><span role="columnheader">实收票价（元）</span></div>
+ <div role="row" class="featured"><b role="rowheader">白沙</b><span role="cell"><small>班次</small><span>10 <i>→</i> 16</span></span><span role="cell"><small>可售座位</small><span>1,000 <i>→</i> 1,600</span></span><span role="cell"><small>售票数</small><span>800 <i>→</i> 1,040</span></span><span role="cell"><small>售票率</small><span>80.0% <i>→</i> 65.0%</span></span><span role="cell"><small>实收票价（元）</small><span>40 <i>→</i> 40</span></span></div><div role="row" class=""><b role="rowheader">青灯</b><span role="cell"><small>班次</small><span>12 <i>→</i> 12</span></span><span role="cell"><small>可售座位</small><span>1,200 <i>→</i> 1,200</span></span><span role="cell"><small>售票数</small><span>900 <i>→</i> 924</span></span><span role="cell"><small>售票率</small><span>75.0% <i>→</i> 77.0%</span></span><span role="cell"><small>实收票价（元）</small><span>40 <i>→</i> 40</span></span></div><div role="row" class=""><b role="rowheader">松屿</b><span role="cell"><small>班次</small><span>10 <i>→</i> 10</span></span><span role="cell"><small>可售座位</small><span>1,000 <i>→</i> 1,000</span></span><span role="cell"><small>售票数</small><span>680 <i>→</i> 716</span></span><span role="cell"><small>售票率</small><span>68.0% <i>→</i> 71.6%</span></span><span role="cell"><small>实收票价（元）</small><span>40 <i>→</i> 40</span></span></div><div role="row" class=""><b role="rowheader">南埠</b><span role="cell"><small>班次</small><span>8 <i>→</i> 8</span></span><span role="cell"><small>可售座位</small><span>800 <i>→</i> 800</span></span><span role="cell"><small>售票数</small><span>600 <i>→</i> 540</span></span><span role="cell"><small>售票率</small><span>75.0% <i>→</i> 67.5%</span></span><span role="cell"><small>实收票价（元）</small><span>40 <i>→</i> 40</span></span></div><div role="row" class=""><b role="rowheader">合计</b><span role="cell"><small>班次</small><span>40 <i>→</i> 46</span></span><span role="cell"><small>可售座位</small><span>4,000 <i>→</i> 4,600</span></span><span role="cell"><small>售票数</small><span>2,980 <i>→</i> 3,220</span></span><span role="cell"><small>售票率</small><span>74.5% <i>→</i> 70.0%</span></span><span role="cell"><small>实收票价（元）</small><span>40 <i>→</i> 40</span></span></div></div></figure></div></div><div class="doc-prose"><p>白沙线按五月每班 80 张的水平开满 16 班，本可卖出 1,280 张。六月实际售出 1,040 张，差了 240 张，平均每班只卖出 65 张。</p><p>售票增加 240 张，班次增加 6 班。两者相除得到的 40 张只是月度变化之比，不能当作新开班次的实际载客量。</p></div></section><section class="doc-chapter" id="chapter-trial" aria-labelledby="chapter-trial-title"><header class="doc-chapter-head"><span class="doc-index">03</span><h2 id="chapter-trial-title">先试两班，另外六班看净增</h2></header><div class="doc-evidence"><div><figure class="trial">
+ <div class="split"><div><b>白沙　/　实收票款 +9,600 元</b>
+ <div class="effects"><div><b>+19,200 <small>元</small></b><span>班次变化</span></div><div><b>−9,600 <small>元</small></b><span>单班收入变化</span></div></div>
+
+ <p>先按上期单班收入计算班次增减，再计单班收入的变化。<br>（16 − 10）× 3,200 ＋ 16 ×（2,600 − 3,200）≈ 9,600 元</p></div>
+ <div class="allocation"><b>试验建议　/　可用 8 班</b><div class="effects"><div><b>2 <small>班</small></b><span>首轮</span></div><div><b>6 <small>班</small></b><span>暂留</span></div></div>
+ <div class="slots" aria-hidden="true"><i class="first"></i><i class="first"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+ </div></div></figure></div></div><div class="doc-prose"><p>选两个相近的周末。试航日记下新增班和前后两班的售票数，对照日也记录同一时间段的全部班次。遇停航或节庆，单独标记，不和常规周末合并。</p><p>把整段时间净增的票数乘以 40 元，再扣除实际增加的人工、燃料和码头费。两次都能覆盖增量成本，再逐班复核余下名额；否则暂不增加。</p></div></section><div class="notes"><p>未提供燃料、人工和码头成本，不能从票款推断利润。月度差异不能解释单班需求，也不能识别加班的因果效果。</p></div><section class="doc-credits" id="doc-sources"><h2>资料与来源</h2><ol><li id="doc-source-book"><a href="#chapter-change">模拟数据 · 沿湾客运售票与班次记录</a></li></ol></section></article></main><script type="application/json" id="data">{"metric":"实收票款","unit":"元","periods":["五月","六月"],"source":"模拟数据 · 沿湾客运售票与班次记录","reported":{"before":119200,"after":128800},"comparable":true,"additive":true,"partition":"exclusive-and-complete","labels":{"group":"航线","capacity":"可售座位","sold":"售票数","events":"班次","use":"售票率","price":"实收票价","currency":"元","unit":"张","unused":"余座"},"currencyFactor":1,"focus":"白沙","trial":{"budget":8,"first":2,"unit":"班"},"rows":[{"label":"白沙","before":32000,"after":41600,"events":[10,16],"capacity":[1000,1600],"sold":[800,1040]},{"label":"青灯","before":36000,"after":36960,"events":[12,12],"capacity":[1200,1200],"sold":[900,924]},{"label":"南埠","before":24000,"after":21600,"events":[8,8],"capacity":[800,800],"sold":[600,540]},{"label":"松屿","before":27200,"after":28640,"events":[10,10],"capacity":[1000,1000],"sold":[680,716]}]}</script></body></html>

@@ -1,0 +1,333 @@
+{
+  "delivery": "deck",
+  "plan": {
+    "style": "narrative",
+    "projection": true,
+    "title": "修理铺的六月",
+    "source": {
+      "kind": "fixture",
+      "label": "巷尾修理铺 · 模拟月结",
+      "note": "每件只计入月末所在的一个环节。积压天数按收件日到六月末的自然日差计算，严格大于 30 天才纳入久候件。无撤单、转出。"
+    },
+    "facts": {
+      "queue0": {
+        "value": 174,
+        "unit": "件",
+        "label": "一月",
+        "format": "int"
+      },
+      "queue1": {
+        "value": 192,
+        "unit": "件",
+        "label": "二月",
+        "format": "int"
+      },
+      "queue2": {
+        "value": 180,
+        "unit": "件",
+        "label": "三月",
+        "format": "int"
+      },
+      "queue3": {
+        "value": 217,
+        "unit": "件",
+        "label": "四月",
+        "format": "int"
+      },
+      "queue4": {
+        "value": 260,
+        "unit": "件",
+        "label": "五月",
+        "format": "int"
+      },
+      "queue5": {
+        "value": 312,
+        "unit": "件",
+        "label": "六月",
+        "format": "int"
+      },
+      "movement0": {
+        "value": 260,
+        "unit": "件",
+        "label": "五月末",
+        "format": "int"
+      },
+      "movement1": {
+        "value": 176,
+        "unit": "件",
+        "label": "六月收件",
+        "format": "int"
+      },
+      "movement2": {
+        "value": -124,
+        "unit": "件",
+        "label": "六月修毕",
+        "format": "delta"
+      },
+      "movement3": {
+        "value": 312,
+        "unit": "件",
+        "label": "六月末",
+        "format": "int"
+      },
+      "mix0": {
+        "value": 144,
+        "unit": "件",
+        "label": "等零件",
+        "format": "int"
+      },
+      "mix1": {
+        "value": 80,
+        "unit": "件",
+        "label": "待检测",
+        "format": "int"
+      },
+      "mix2": {
+        "value": 58,
+        "unit": "件",
+        "label": "维修中",
+        "format": "int"
+      },
+      "mix3": {
+        "value": 30,
+        "unit": "件",
+        "label": "待复验",
+        "format": "int"
+      },
+      "old0": {
+        "value": 86,
+        "unit": "件",
+        "label": "等零件",
+        "format": "int"
+      },
+      "old1": {
+        "value": 15,
+        "unit": "件",
+        "label": "维修中",
+        "format": "int"
+      },
+      "old2": {
+        "value": 10,
+        "unit": "件",
+        "label": "待检测",
+        "format": "int"
+      },
+      "old3": {
+        "value": 3,
+        "unit": "件",
+        "label": "待复验",
+        "format": "int"
+      }
+    },
+    "charts": {
+      "queue": {
+        "kind": "trend",
+        "rows": [
+          {
+            "fact": "queue0",
+            "label": "一月"
+          },
+          {
+            "fact": "queue1",
+            "label": "二月"
+          },
+          {
+            "fact": "queue2",
+            "label": "三月"
+          },
+          {
+            "fact": "queue3",
+            "label": "四月"
+          },
+          {
+            "fact": "queue4",
+            "label": "五月"
+          },
+          {
+            "fact": "queue5",
+            "label": "六月"
+          }
+        ],
+        "mark": "queue5"
+      },
+      "movement": {
+        "kind": "bridge",
+        "rows": [
+          {
+            "fact": "movement0",
+            "label": "五月末"
+          },
+          {
+            "fact": "movement1",
+            "label": "六月收件"
+          },
+          {
+            "fact": "movement2",
+            "label": "六月修毕"
+          },
+          {
+            "fact": "movement3",
+            "label": "六月末"
+          }
+        ],
+        "mark": "movement1"
+      },
+      "mix": {
+        "kind": "share",
+        "rows": [
+          {
+            "fact": "mix0",
+            "label": "等零件"
+          },
+          {
+            "fact": "mix1",
+            "label": "待检测"
+          },
+          {
+            "fact": "mix2",
+            "label": "维修中"
+          },
+          {
+            "fact": "mix3",
+            "label": "待复验"
+          }
+        ],
+        "mark": "mix0"
+      },
+      "old": {
+        "kind": "bars",
+        "rows": [
+          {
+            "fact": "old0",
+            "label": "等零件"
+          },
+          {
+            "fact": "old1",
+            "label": "维修中"
+          },
+          {
+            "fact": "old2",
+            "label": "待检测"
+          },
+          {
+            "fact": "old3",
+            "label": "待复验"
+          }
+        ],
+        "mark": "old0"
+      }
+    },
+    "pages": [
+      {
+        "layout": "poster",
+        "topic": "巷尾修理铺",
+        "title": "先处理哪批旧物？",
+        "note": "每月末尚未修毕的物件，单位为件。",
+        "fact": "queue5",
+        "chart": "queue",
+        "analysis": [
+          {
+            "label": "积压",
+            "text": "三月短暂回落。此后三个月，未完工件数从 180 增至 312。",
+            "refs": [
+              "queue2",
+              "queue5"
+            ]
+          }
+        ]
+      },
+      {
+        "layout": "bridge",
+        "topic": "六月流水",
+        "title": "每修好 31 件，又收到 44 件",
+        "note": "五月末的存量，加本月收件，减本月修毕，等于六月末余量。",
+        "fact": "movement3",
+        "chart": "movement",
+        "suppressHero": true,
+        "analysis": [
+          {
+            "label": "进出差",
+            "text": "收进 176 件，只修好 124 件，一个月多积下 52 件。",
+            "refs": [
+              "movement1",
+              "movement2"
+            ]
+          }
+        ]
+      },
+      {
+        "layout": "structure",
+        "topic": "在修环节",
+        "title": "近一半的物件在等零件",
+        "note": "按六月末所在环节分类，同一件不重复计算。",
+        "fact": "mix0",
+        "chart": "mix",
+        "suppressHero": true,
+        "analysis": [
+          {
+            "label": "分布",
+            "text": "等零件的有 144 件，比排在第二位的待检测多 64 件。",
+            "refs": [
+              "mix0",
+              "mix1"
+            ]
+          }
+        ]
+      },
+      {
+        "layout": "compare",
+        "topic": "久候清单",
+        "title": "超期 114 件，86 件在等零件",
+        "note": "截至六月末，收件已超过 30 天且仍未修毕的共有 114 件。",
+        "fact": "old0",
+        "chart": "old",
+        "suppressHero": true,
+        "analysis": [
+          {
+            "label": "先查哪批",
+            "text": "86 件卡在零件上。先查缺件清单，再看其中多少件能尽快完工。",
+            "refs": [
+              "old0"
+            ]
+          }
+        ]
+      },
+      {
+        "layout": "decision",
+        "topic": "下周安排",
+        "title": "先核缺件，再排维修工时",
+        "note": "下周五回看同一批旧件的进度，同时记下新收和修毕件数。",
+        "fact": "old0",
+        "suppressHero": true,
+        "logic": [
+          {
+            "subject": "超期等零件",
+            "fact": "old0",
+            "reading": "这批久候件最多",
+            "action": "按零件编号合并，核对库存和交期",
+            "link": "checks"
+          },
+          {
+            "subject": "超期维修中",
+            "fact": "old1",
+            "reading": "已开始维修，尚未修毕",
+            "action": "逐件确认剩余工时与复验时段",
+            "link": "checks"
+          }
+        ],
+        "analysis": [
+          {
+            "label": "复盘",
+            "text": "原来 114 件里修好多少，和新积压了多少，分开看。",
+            "refs": [
+              "old0",
+              "old1",
+              "old2",
+              "old3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

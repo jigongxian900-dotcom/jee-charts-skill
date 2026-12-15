@@ -1,0 +1,83 @@
+{
+  "delivery": "figure",
+  "chart": {
+    "kind": "rateBreadth",
+    "metric": "出芽率",
+    "periods": [
+      "春播",
+      "秋播"
+    ],
+    "groupLabel": "品种",
+    "countLabel": "出芽粒数 / 播种粒数",
+    "source": "仿真记录 · 苔溪苗圃",
+    "basis": "各批播后第 21 天清点。按品种单独筛查，不解释季节因果。",
+    "comparable": true,
+    "completePartition": true,
+    "groups": [
+      {
+        "name": "薄荷",
+        "before": {
+          "count": 85,
+          "total": 100
+        },
+        "after": {
+          "count": 320,
+          "total": 400
+        }
+      },
+      {
+        "name": "罗勒",
+        "before": {
+          "count": 144,
+          "total": 200
+        },
+        "after": {
+          "count": 73,
+          "total": 100
+        }
+      },
+      {
+        "name": "鼠尾草",
+        "before": {
+          "count": 350,
+          "total": 500
+        },
+        "after": {
+          "count": 66,
+          "total": 100
+        }
+      },
+      {
+        "name": "紫苏",
+        "before": {
+          "count": 66,
+          "total": 100
+        },
+        "after": {
+          "count": 105,
+          "total": 150
+        }
+      },
+      {
+        "name": "马郁兰",
+        "before": {
+          "count": 120,
+          "total": 200
+        },
+        "after": {
+          "count": 60,
+          "total": 100
+        }
+      }
+    ],
+    "rule": {
+      "independent": true,
+      "direction": "decrease",
+      "operator": "atLeast",
+      "thresholdPp": "4",
+      "triggerLabel": "复查",
+      "localAction": "复查{groups}",
+      "noAction": "常规巡检"
+    }
+  }
+}

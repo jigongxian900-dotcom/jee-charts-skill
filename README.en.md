@@ -1,117 +1,44 @@
-# jee-charts
+# Jee Charts
 
-[**Jee · Selected works ↗**](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/#charts)　Brand / Presentations / Interactive charts
+**[Field Notes · Six original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md)
 
-Build charts, interactive reports, and animated presentations around a business decision.
+**48 theatre seats are still available. Can 24 couples sit together?**
 
-[Open the showcase](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/) · [Watch the 28-second film](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/#film) · [Open the 19-slide delivery dispatch case](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/dispatch-deck.html) · [中文](README.md)
+[![The Last Row: orange connectors identify ten pairs of seats within the same row and section](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)
 
-## 5.4 motion preview
+At most **10 couples**, six of them in the back row. For parties of four, only three groups fit. [Change the showtime or party size](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [Seat data](docs/portfolio/data/seats.json)
 
-## Diagram motion and HTML report layouts
+Jee Charts is a data visualization skill for AI agents. Explore interactive figures, a continuous report and a five-slide HTML presentation. All six works feature original synthetic data. The gallery is in Chinese. Open any image to try the work, or download its single-file HTML from the gallery for offline use.
 
-- [80 animated diagram examples](https://jigongxian900-dotcom.github.io/jee-charts-skill/diagram-atlas.html) cover workflows, systems, timing, relationships, explanatory forms, and quantitative charts. Search examples and inspect their source fixtures.
-- [Workflow and observed paths](https://jigongxian900-dotcom.github.io/jee-charts-skill/workflow-diagrams.html) combines decision, swimlane, and observed-path views with three styles and SVG export.
-- [A4 brief](https://jigongxian900-dotcom.github.io/jee-charts-skill/report-layouts/brief.html) · [Chapter report](https://jigongxian900-dotcom.github.io/jee-charts-skill/report-layouts/report.html) · [16:9 presentation](https://jigongxian900-dotcom.github.io/jee-charts-skill/report-layouts/slides.html) turn the same operating case into a priority brief, a joined market review, and a decision meeting.
-- [Twelve chart motions](https://jigongxian900-dotcom.github.io/jee-charts-skill/motion-gallery.html) · [Motion combinations](https://jigongxian900-dotcom.github.io/jee-charts-skill/motion-composition.html)
+## Change the question
 
-- [Three mark choices per chart](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-shapes.html) · 21 same-data options, with individual SVG exports.
+| 02 · When can we record three hours of waves? | 03 · Did the same 58 stores meet their targets? |
+| --- | --- |
+| [![Hourly wind speeds, with a three-hour window highlighted](docs/portfolio/images/wind.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/wind.html) | [![Matched store movements with nine distinct paths](docs/portfolio/images/flow.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html) |
+| Under a 4 m/s ceiling, 21 days qualify at 01:00 and only seven at 06:00. [Adjust the limit](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/wind.html) · [672 hourly readings](docs/portfolio/data/wind.json) | Just 41 made it both times. Seventeen crossed the line in each direction. [Follow a path](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html) · [120 stores](docs/portfolio/data/flow.json) |
 
-[Diagram selection and source crosswalk](references/diagram-atlas.md) · [Report layout guide](references/report-layouts.md)
+## 05 · A ferry line in three chapters
 
+[![Four routes, two periods and a reconciliation of ticket receipts](docs/portfolio/images/ferry.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html)
 
-[Open the interactive motion showcase](https://jigongxian900-dotcom.github.io/jee-charts-skill/motion-showcase.html) · [Source and offline rebuild](examples/motion-showcase/README.md)
+Six extra sailings. ¥9,600 more in ticket receipts. Fifteen **fewer** tickets sold per sailing on average. [Read the full report](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [Check the operating figures](docs/portfolio/data/ferry.json)
 
-This release adds a bounded numeric SVG scene builder, stable-identity row transitions, metric cards and an artifact preflight. It does not automatically aggregate business data or certify arbitrary designs. All showcase data is synthetic. Existing examples and license boundaries are preserved.
+## A decision on one page, and a story in five
 
-**Turn business questions into custom, interactive HTML and SVG charts.** A chart-design skill for Codex, Claude Code and agents that read `SKILL.md`. Choose the visual structure from the comparison, then design composition, linked exploration and meaningful data motion.
+| 04 · The nursery | 06 · The repair shop |
+| --- | --- |
+| [![Germination rates, denominators and the inspection threshold](docs/portfolio/images/seeds.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) | [![Intake, completions and the outstanding balance](docs/portfolio/images/repair-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) [![Of 114 overdue items, 86 are waiting on parts](docs/portfolio/images/repair-4.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) |
+| Overall germination improved, but two varieties need a second look. [Inspect the boundary](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [Input](docs/portfolio/data/seeds.json) | Where should repairs begin? [Present in landscape](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [Mobile reader](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) · [Input](docs/portfolio/data/repair.json) |
 
-[Live gallery ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/) · [Motion demos ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/#motion) · [中文](README.md) · [Usage and commercial permission](COMMERCIAL.md)
+### How these works were made
 
-[![Actual interaction: switch matching objectives and trace objects and tradeoffs](docs/desktop/assets/tenant-unit-motion.gif)](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/tenant-unit-allocation.html)
+Release **6.0.0-rc.13.2+public.1**. [Reproduction guide](examples/field-notes/README.md) · [Release notes](PUBLIC-RELEASE.md) · [Earlier work](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/)
 
-**54** curated chart/combination examples · **7** original semantic palettes · **3** complete interactive narrative labs. Each case includes its question, units, period, scope, source values and limitations.
-
-## Custom charts for unfamiliar business questions
-
-Three cases start from original questions and synthetic data. The agent chooses the visual form, implements the analysis, then completes an independent internal review and fixes before its first delivery. These are worked cases, not one universal JSON template.
-
-- [Receivables reconciliation](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/receivables-reconciliation.html): signed many-to-many relationships, two-sided tracing and measurement bases. [Source and builder](examples/autonomous-desktop/receivables-reconciliation/README.md).
-- [Tenant–unit allocation](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/tenant-unit-allocation.html): constrained global matching, preference, fairness and economic tradeoffs. [Source and builder](examples/autonomous-desktop/tenant-unit-allocation/README.md).
-- [Civic request overlap](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/civic-request-overlap.html): exact set partitions and linked workload exploration. [Source and builder](examples/autonomous-desktop/civic-request-overlap/README.md).
-
-[Autonomous production and review](references/autonomous-quality-loop.md) · [Installation and first task](docs/usage.md)
-
-Six additional [regression records](examples/regression/README.md) cover delivery scheduling, outreach experiments, perishable inventory, recruitment, service reliability and booking capacity. Some include same-task repairs. They are recorded separately from unfamiliar first submissions. See [scoped validation](docs/validation.md).
-
-## Preview
-
-### Quick judgment / KPIs, trends and comparisons
-
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/kpi-mobile.png">
-  <img src="docs/assets/kpi-desktop.png" alt="KPI cards with sparklines and year/month comparisons" width="100%">
-</picture>
-
-[Try KPIs](https://jigongxian900-dotcom.github.io/jee-charts-skill/#kpi-compare) · [Target bullets](https://jigongxian900-dotcom.github.io/jee-charts-skill/#multi-bullet) · [Attainment states](https://jigongxian900-dotcom.github.io/jee-charts-skill/#attainment-ring)
-
-### Precise comparison / Shared baselines and direct annotation
-
-![Selected comparison charts](docs/assets/comparison-selection.png)
-
-[Ranked bars](https://jigongxian900-dotcom.github.io/jee-charts-skill/#rankedbar) · [Dumbbell](https://jigongxian900-dotcom.github.io/jee-charts-skill/#dumbbell) · [Butterfly](https://jigongxian900-dotcom.github.io/jee-charts-skill/#butterfly) · [Waterfall](https://jigongxian900-dotcom.github.io/jee-charts-skill/#waterfall)
-
-### Deeper analysis / Relationships, distribution and time
-
-![Selected analytical charts](docs/assets/analysis-selection.png)
-
-[Cohort retention](https://jigongxian900-dotcom.github.io/jee-charts-skill/#cohort-triangle) · [Connected scatter](https://jigongxian900-dotcom.github.io/jee-charts-skill/#connected-scatter) · [Parallel coordinates](https://jigongxian900-dotcom.github.io/jee-charts-skill/#parallel-coordinates) · [All 54 cases](docs/catalog.md)
-
-## Motion explains a change
-
-These GIFs record actual interaction with the included HTML examples. Open a demo to use its controls.
-
-**Scale → contribution → same-store change.** Persistent objects retain identity while the analytical perspective changes.
-
-[![Three-stage geometric transition](docs/assets/narrative-motion.gif)](https://jigongxian900-dotcom.github.io/jee-charts-skill/labs/dir-3.html)
-
-[Open narrative demo ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/labs/dir-3.html)
-
-**Growth contribution → target gap.** A flow view changes to a shared-zero comparison. Focus stays linked to the table.
-
-[![Flow and target-gap interaction](docs/assets/flow-motion.gif)](https://jigongxian900-dotcom.github.io/jee-charts-skill/labs/dir-1.html)
-
-[Open flow demo ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/labs/dir-1.html) · [Bubble exploration ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/labs/dir-2.html)
-
-## Seven palettes, consistent semantics
-
-![Seven original palette systems](docs/assets/palette-strips.png)
-
-`ruby` · `tidal` · `cobalt` · `grove` · `iris` · `nocturne` · `graphite`. Focus, categories, sequence, divergence and performance states have separate roles.
-
-## Mobile reading
-
-The 54-case gallery recomposes KPI cards, mini-trends and complete readings for narrow layouts. The complex worked examples prioritize desktop and retain basic narrow-screen access. Core information does not require hover.
-
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/mobile-demo.gif">
-  <img src="docs/assets/mobile-showcase.png" alt="Mobile KPI, target and butterfly layouts" width="100%">
-</picture>
-
-## Jee Charts 6.0.0-rc.13.2+public.1
-
-Both readings display 4%, yet 40/1000 is exactly on the limit and 40/999 exceeds it by one case. [Try the figure, report and presentation examples](PUBLIC-RELEASE.md).
-
-[Latest interactive work](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/#latest) · [121 chart entries in nine categories](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)
-
-Continuous technical reports compare model capability, deployment performance and API cost under stated conditions. Read the MiniMax M4 and DeepSeek V4.1 Flash reports, the Microsoft FY2026 review and presentation, and the Port of Los Angeles dashboard and annual review.
-
-[Technical report workflow](references/model-technical-report.md) · [Chart catalog](catalog.html)
-
+The same production entry routed all six works. Cases 01–03 use custom, authored encodings for seats, wind and matched cohorts. Cases 04–06 are direct outputs from the native figure, report and presentation builders using new inputs and editorial plans. The screenshots are previews of the running HTML.
 
 ## Install and use
 
-**Only browsing?** Open the [gallery](https://jigongxian900-dotcom.github.io/jee-charts-skill/), or download the [current main branch (ZIP)](https://github.com/jigongxian900-dotcom/jee-charts-skill/archive/refs/heads/main.zip) and open `docs/index.html`. Viewing needs no Node.js, Python or API key.
+**Only browsing?** Open the [portfolio](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/), or download the [current main branch (ZIP)](https://github.com/jigongxian900-dotcom/jee-charts-skill/archive/refs/heads/main.zip) and open `docs/portfolio/index.html`. Viewing needs no Node.js, Python or API key.
 
 **For an agent:** run this command from your project root and choose your agent.
 
@@ -154,49 +81,6 @@ python scripts/chart_html.py build examples/representative.json --out sample.htm
 On Windows, use `py` if that is your Python launcher. Open `sample.html`. The command also writes `sample.data.json` beside it.
 
 To rebuild all 54 curated examples and the hosted gallery, run `node scripts/build_gallery.js` with Node.js 20+. See [usage, updates and troubleshooting](docs/usage.md).
-
-## One source, report and presentation
-
-[Read one coherent operating case](https://jigongxian900-dotcom.github.io/jee-charts-skill/operating-story.html): one original eight-market synthetic source connects growth contribution, target shortfall and same-store checks. Titles and monetary summaries are derived from input; an arithmetic bridge does not establish causes.
-
-[![Growth-contribution chapter from the coherent operating case](docs/assets/operating-story.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/operating-story.html)
-
-[Open the report](https://jigongxian900-dotcom.github.io/jee-charts-skill/report.html) · [Open the presentation](https://jigongxian900-dotcom.github.io/jee-charts-skill/slides.html)
-
-The report uses full-width trends, side notes and direct comparisons. The presentation varies layout by question and offers a focused projection mode on wide screens. Phones use dedicated compact geometry. Both preserve source data and static SVGs in one reference section. The six-kind teaching specimen contains different business domains; use the operating case above for a connected story.
-
-```sh
-python scripts/compose_html.py examples/composed/source.json --mode report --theme ruby --out report.html
-python scripts/compose_html.py examples/composed/source.json --mode slides --theme ruby --out slides.html
-```
-
-These modes accept the six built-in contracts, with an optional author-side registry for new encodings. Narrative comes from the supplied input. Review titles and business explanations after changing values. The HTML presentation is not a native editable PowerPoint file. See [the composition guide](references/composed-outputs.md).
-
-## Design beyond the atlas
-
-The 54 examples are craft references. Start with relationships that must be seen together, then choose marks, shared scales, layers, facets and coordinate or hierarchy transformations. An absent chart name is not a capability limit. Reject an elaborate design when its data conditions do not hold.
-
-The optional author-side renderer accepts original SVG compositions while retaining source-row coverage, exact data, mobile variants and complete static exports. Geometry utilities supply scales, area-correct sectors and hierarchy partitions; they do not choose the business analysis.
-
-[Composition reasoning](references/composition-reasoning.md) · [Nine-work mechanism library](references/inspiration-library.json) · [Using inspiration](references/inspiration-use.md) · [Custom renderers](references/custom-renderers.md)
-
-Eight original static previews were inspected; one work has curator-only evidence. Original interactions were not exercised. The library distributes links and original mechanism analysis, not third-party artwork or templates.
-
-### Three unfamiliar worked tasks
-
-Independent fresh contexts produced two meaningful compound or transformed encodings and one valid refusal of unsupported flow. Initial review found expanded-layout and print defects. Those failures were retained, then repaired and retested on the same tasks; repairs did not increase the unfamiliar-task count.
-
-[Cycle and hierarchy](https://jigongxian900-dotcom.github.io/jee-charts-skill/autonomy/energy-cycle.html) · [Quality and observation coverage](https://jigongxian900-dotcom.github.io/jee-charts-skill/autonomy/quality-support.html) · [Refusing invalid flow](https://jigongxian900-dotcom.github.io/jee-charts-skill/autonomy/renewal-evidence.html)
-
-Sources and portable producers live in `examples/autonomy/`. Their rebuilt HTML and calculations match the reviewed artifacts byte for byte. These are fixed synthetic worked examples, not new arbitrary-input templates. Independent AI review is not external certification.
-
-## Try the work, then install
-
-[Explore the gallery](https://jigongxian900-dotcom.github.io/jee-charts-skill/) · [Track objects through a real view change](https://jigongxian900-dotcom.github.io/jee-charts-skill/labs/dir-3.html) · [Commercial permission](COMMERCIAL.md)
-
-The new optional motion mechanism preserves IDs, reverses from the visible frame, responds to runtime reduced-motion preferences and provides stable exports. Authors still define meaningful interaction, scales, units and path compatibility. Online examples need no installation; production through the Skill needs an existing compatible agent environment.
-
-From v5.3, new original additions and changes use PolyForm Noncommercial, with separate commercial permission. Historical MIT grants remain valid. Self-service payment is not enabled and no sales volume is claimed.
 
 ## Scope and license
 

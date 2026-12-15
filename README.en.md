@@ -1,6 +1,6 @@
 # Jee Charts
 
-**[Field Notes · Ten original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[Template library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md)
+**[Field Notes · Ten original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[Template library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md) · [Commercial licensing](COMMERCIAL.md)
 
 Jee Charts is a data visualization skill for AI agents. Start with a decision and the underlying records. Build an interactive figure, a continuous report or a 16:9 HTML presentation.
 
@@ -191,6 +191,6 @@ This selected public release **6.0.0-rc.13.2+public.1** contains a subset of the
 
 ## Scope and license
 
-New original additions and changes from v5.3 use [PolyForm Noncommercial 1.0.0](LICENSE); commercial use requires separate permission. [License scope](LICENSE-SCOPE.md) preserves historical MIT grants and distinguishes unchanged, modified and new material. This is source-available, not unrestricted commercial open source. [Commercial use](COMMERCIAL.md) · [Validation](docs/validation.md) · [Contributing](CONTRIBUTING.md)
+New original additions and changes from v5.3 use [PolyForm Noncommercial 1.0.0](LICENSE); commercial use requires separate permission. [License scope](LICENSE-SCOPE.md) preserves historical MIT grants, component-specific licenses and third-party rights. This is source-available, not unrestricted commercial open source. [Commercial use](COMMERCIAL.md) · [Validation](docs/validation.md) · [Contributing](CONTRIBUTING.md)
 
 Inspired by [Lieflat Charts](https://github.com/larashero3-dotcom/lieflat-charts), [Diagram Design](https://github.com/cathrynlavery/diagram-design), [Vivid Figures](https://github.com/yjz211/vivid-illustration-skill) and [Tableau](https://www.tableau.com/data-insights/dashboard-showcase). Linked third-party works retain their own rights. See [notices](THIRD_PARTY_NOTICES.md).

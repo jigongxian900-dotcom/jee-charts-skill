@@ -13,7 +13,7 @@
 ### Codex
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .agents/skills/jee-charts
+git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .agents/skills/jee-charts
 ```
 
 目录结果为 `.agents/skills/jee-charts/SKILL.md`。在同一项目打开会话，输入 `$jee-charts` 后描述任务。
@@ -21,7 +21,7 @@ git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .agents
 ### Claude Code
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude/skills/jee-charts
+git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .claude/skills/jee-charts
 ```
 
 目录结果为 `.claude/skills/jee-charts/SKILL.md`。在同一项目打开会话，输入 `/jee-charts` 后描述任务。

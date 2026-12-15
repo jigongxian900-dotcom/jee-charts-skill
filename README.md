@@ -1,6 +1,6 @@
 # Jee Charts
 
-**[见数 · 十个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[换数模板库](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)
+**[见数 · 十个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[换数模板库](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)　 [商业授权](COMMERCIAL.md)
 
 Jee Charts 是给 AI 助手用的数据可视化技能。告诉它你要做什么决定，再给数据。交付物可以是一张能追到原数的交互图、一篇连续报告，或一套 16:9 HTML 演示。
 
@@ -180,4 +180,4 @@ node scripts/build_evidence_deck.cjs examples/briefing/rate-ledger-native.json o
 
 ## 范围与许可
 
-现行原创新增与修改使用 [PolyForm Noncommercial 1.0.0](LICENSE)，商用另行授权。已有 MIT 授权范围见 [历史授权边界](LICENSE-SCOPE.md)。[商用说明](COMMERCIAL.md) · [第三方来源](THIRD_PARTY_NOTICES.md) · [贡献指南](CONTRIBUTING.md)
+自 v5.3.0 起，新增原创内容与修改采用 [PolyForm Noncommercial 1.0.0](LICENSE)，商用另行书面授权。旧版 MIT 授权、单独标注许可的组件和第三方权利不变。[查看适用范围](LICENSE-SCOPE.md) · [商用说明](COMMERCIAL.md) · [第三方来源](THIRD_PARTY_NOTICES.md) · [贡献指南](CONTRIBUTING.md)

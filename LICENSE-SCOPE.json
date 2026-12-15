@@ -36,7 +36,7 @@
     {
       "path": "COMMERCIAL.md",
       "status": "new-first-party",
-      "release_sha256": "223d81adbd373b8437e9cd45eca8518f7243fa6c9cb62b9de3fe1b142b2bc416",
+      "release_sha256": "845ab56f11da341bea503351d353db26a597b9bb92adcb489a16b19a95990b5c",
       "legacy_sha256": null
     },
     {
@@ -54,7 +54,7 @@
     {
       "path": "LICENSE-SCOPE.md",
       "status": "new-first-party",
-      "release_sha256": "8507cd66576d59271429b760341a8ebdf6ee325df4fd23cd743ca84a0960a7b3",
+      "release_sha256": "9d48fccc974bd6074cb4c63ea95ef49df0e87df6273deec15581223bff2a7121",
       "legacy_sha256": null
     },
     {
@@ -78,13 +78,13 @@
     {
       "path": "README.en.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "86054c01c5a686fd2b084635c82931c2b2b376c4598b57cb6f028766464438b4",
+      "release_sha256": "569783095849074ceed50a0e7454d1d8f8fdf143c093edf9a3f7714862af305c",
       "legacy_sha256": "ba7eb2a5d822ba39fd244b12b2a2b8b99f8846a9dcdc312941d8b2a792e24eab"
     },
     {
       "path": "README.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "b4b98d9654d12321cf1fbfc099629b95f05c30d419d314d317bbb2eaceb64d3c",
+      "release_sha256": "610dfb1138b061a67ccc4135b7c26b9d5f5b9ef7aebc83ba96637bba38c9a42d",
       "legacy_sha256": "b4dd66a519a04fe8d987f49e4a8f150aac58ef616a51bf732f573a4796467a37"
     },
     {
@@ -2316,7 +2316,7 @@
     {
       "path": "docs/portfolio/index.html",
       "status": "new-first-party",
-      "release_sha256": "0dc0e01d2e0e0dc1ddf0774677c9ea835cd27a29592b774dfb6a5442aed38e91",
+      "release_sha256": "e62b9c9b6a5d43d9994c73191c6e863b0385e8d277bb480db690ef274ff13cb2",
       "legacy_sha256": null
     },
     {
@@ -2976,7 +2976,7 @@
     {
       "path": "docs/templates/index.html",
       "status": "new-first-party",
-      "release_sha256": "1a7c3e1d6572fb8f72b10ab5ebb3fb738df8acf8e9c60ba58d7042d7a0e6d3cf",
+      "release_sha256": "c1a2135d4eb87266eca9ec19a6f674b14f46fd381f75360229118ff2def5987a",
       "legacy_sha256": null
     },
     {
@@ -2988,7 +2988,7 @@
     {
       "path": "docs/usage.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "805e639e3175e5f679228f6fa80c6be5edcfb88493de9e0bce53eb6424d95859",
+      "release_sha256": "3518f2e1ef5be48e09b6522b6e7814d9cf06ee3439829af3e39b6f7009cc8708",
       "legacy_sha256": "99dc90715bcb019c02679ab765f93a0712c94b1f42bd509621f864205598b34f"
     },
     {
@@ -4986,7 +4986,7 @@
     {
       "path": "examples/field-notes/gallery.html",
       "status": "new-first-party",
-      "release_sha256": "f9fe82c31623af52a7930b298730ec3f9680ce0e8afc4e786c37695585475dc2",
+      "release_sha256": "d3a21bb3e8f568a2bc424be6afe4c539b38a2cd54fdf48ee49d973f21e0ab77a",
       "legacy_sha256": null
     },
     {
@@ -6684,7 +6684,7 @@
     {
       "path": "examples/template-library/shell.html",
       "status": "new-first-party",
-      "release_sha256": "3f0e33491d441bbf8ac2adcbfb65df531f7d3ee00a86f7e8e71c8c6036f43acc",
+      "release_sha256": "24f6eacd22adc47e55f1f8bb7d3a6f3d5ef7c9184db37edb068cf6dd0c79e5d4",
       "legacy_sha256": null
     },
     {
@@ -8960,5 +8960,6 @@
   "portfolio_refresh": "2026-12-15",
   "templates_refresh": "2026-12-15",
   "exhibition_refresh": "2026-12-15",
-  "scenarios_refresh": "2026-12-15"
+  "scenarios_refresh": "2026-12-15",
+  "component_notice_policy": "Preserve separately licensed components and embedded copies as marked; file status records provenance. See LICENSE-SCOPE.md."
 }

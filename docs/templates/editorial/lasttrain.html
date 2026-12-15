@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>末班加座 · 周五晚 · 单程预约 | Jee Charts</title><style>*{box-sizing:border-box}
+body{--paper:#faf8ef;--ink:#142e46;--a:#006b83;--b:#c4482e;--c:#8eb7c1;--line:color-mix(in srgb,var(--ink) 18%,transparent);--dim:color-mix(in srgb,var(--ink) 76%,var(--paper));--type:Georgia,'Songti SC','Source Han Serif SC','Noto Serif CJK SC','STSong','SimSun',serif;--sans:Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body[data-id=grove]{--paper:#fbf3df;--ink:#283725;--a:#227151;--b:#b93c1b;--c:#ceab77}
+body[data-id=tide]{--paper:#0b2736;--ink:#f3f7f2;--a:#73dbde;--b:#ff9769;--c:#44758d}
+body[data-id=midnight]{--paper:#191832;--ink:#faf4eb;--a:#ffcc8e;--b:#f998ad;--c:#8587c4}
+body[data-id=loom]{--paper:#f6f3f4;--ink:#2c254c;--a:#5341af;--b:#b2265f;--c:#bcb2dd}
+body[data-id=airtime]{--paper:#f2f0e6;--ink:#31251f;--a:#00695e;--b:#b24424;--c:#dba76a}
+body[data-id=lasttrain]{--paper:#12221e;--ink:#fffede;--a:#d0ed78;--b:#ffa976;--c:#669989}
+body[data-id=press]{--paper:#fffaef;--ink:#211f1d;--a:#bb3515;--b:#344aa2;--c:#b3a494}
+body[data-id=kiln]{--paper:#f5efdf;--ink:#382c27;--a:#016459;--b:#b94926;--c:#c28e6e}
+body[data-id=observatory]{--paper:#0f1832;--ink:#f4f5ff;--a:#8adce2;--b:#ffd79e;--c:#6975ac}
+body[data-id=reserve]{--paper:#edf4f3;--ink:#102a40;--a:#165fa1;--b:#b42b30;--c:#89b7c8}
+body[data-id=bookshop]{--paper:#2b1826;--ink:#fff6e6;--a:#ffbb81;--b:#e9a9c6;--c:#ab7597}
+article{width:min(90vw,1230px);margin:auto}
+header,footer,nav,.meta,.double{display:flex;align-items:center;justify-content:space-between;gap:.8em}
+header,footer,nav,.eyebrow,.meta{font-size:.84em}
+header{padding:1.8em 0 1.2em;border-bottom:2px solid var(--ink)}
+header b,.folio{font:700 1.38em/1.1 var(--type);letter-spacing:-.05em}
+header b i{font:italic 400 1em Georgia,serif}
+header span:last-child,footer span:last-child{text-align:right}
+footer{border-top:1px solid var(--line);padding:1.4em 0;color:var(--dim)}
+section{border-bottom:1px solid var(--line);padding:4.2em 0}
+section:last-child{border:0}
+.story{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.65fr);gap:6%;align-items:center}
+.story>*{min-width:0}
+.eyebrow{display:flex;align-items:center;gap:1em;letter-spacing:.1em;font-weight:700;color:var(--a)}
+.eyebrow em{font:italic 1.55em Georgia,serif;letter-spacing:-.05em}
+h1,h2{font:700 clamp(33px,3vw,46px)/1.23 var(--type);letter-spacing:-.045em;text-wrap:balance;margin:.4em 0}
+h1{font-size:clamp(38px,4vw,60px)}
+p{line-height:1.76;text-wrap:pretty;margin:.82em 0 0}
+.measure{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap;margin:1.65em 0 .6em;color:var(--a)}
+.measure strong{font:normal clamp(54px,6.5vw,96px)/.93 Georgia,var(--type);letter-spacing:-.065em}
+.measure span{font-weight:600;letter-spacing:.02em}
+.measure .word{font:700 clamp(44px,4.8vw,78px)/1.16 var(--type)}
+figure{margin:0}
+figcaption{padding:.72em 0;border-top:1px solid var(--ink);margin-bottom:.8em;font-weight:bold}
+figcaption small,.sub{color:var(--dim);font-size:.84em;font-weight:400}
+figcaption small{display:block;margin-top:.28em}
+.note{font-size:.88em;color:var(--dim);margin-top:.9em}
+.story:nth-child(even){grid-template-columns:minmax(0,1.65fr) minmax(0,1.02fr)}
+.story:nth-child(even) figure{grid-column:1;grid-row:1}
+.wide .intro{display:grid;grid-template-columns:1.7fr 1fr;gap:8%;align-items:center;margin-bottom:2em}
+.wide .measure{margin:0}.wide h2{margin-bottom:0}
+.wide figure{margin:0 2%}
+strong,th{font-weight:700}
+b.hot{color:var(--a)}b.warn{color:var(--b)}
+.row{display:grid;grid-template-columns:minmax(4.3em,max-content) 1fr auto;align-items:center;column-gap:1em}
+.rows{display:grid;grid-template-columns:auto minmax(2.8em,1fr) auto;gap:.78em 1.1em;align-items:center}
+.rows .row{grid-template-columns:subgrid;grid-column:1/-1}
+.val{text-align:right}
+.track{position:relative;height:1.2em;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.track>i,.range>i:not(.dot),.block{position:absolute;display:block;height:100%;top:0}
+.track.signed:before{position:absolute;height:148%;top:-24%;width:1px;background:var(--dim);left:50%;content:""}
+.track>i.pin,.range>i.pin{height:156%;top:-28%;width:2px;transform:translateX(-50%)}
+.stack{display:flex;height:2.8em;gap:0}
+.stack>*{display:block}
+.ramp{flex:1;position:relative}
+.stitch{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.11em;font-size:.88em;align-items:center}
+.stitch span,.stitch b{text-align:center;padding:.64em 0}
+.stitch .gap{color:var(--dim);border:1px dotted var(--line);padding:calc(.64em - 1px) 0}
+.matrix-row{display:grid;grid-template-columns:3.6em 1fr;align-items:center;margin:.12em 0;font-size:1em}
+.photo{display:block;width:100%;height:auto;overflow:visible}
+.unit{font-size:.8em;color:var(--dim)}
+.action{border-left:3px solid var(--a);padding:0 0 0 1.1em;margin-top:2em;max-width:42em}
+.action b{color:var(--a)}
+.band{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1em;margin-top:.7em}
+.band>div{border-top:1px solid var(--line);padding-top:.5em}
+.band b{display:block;color:var(--a);font-size:1.2em}
+.range{height:1.4em;position:relative;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:.54em;height:.54em;display:block}
+.chart>div:not(:last-child){margin-bottom:.55em}
+.deck{margin:auto;display:flex;min-height:100svh;align-items:center;justify-content:center}
+.deck article{width:min(100vw,177.77778svh);aspect-ratio:16/9;display:grid;grid-template-rows:auto 1fr auto;padding:0 5%;font-size:min(1.52vw,2.70svh);margin:auto}
+.deck header{padding:1.36em 0 .8em}
+.deck main{align-self:center}
+.deck section{padding:.84em 0;border:0}
+.deck section h1{font-size:2.36em}
+.deck h2{font-size:2.04em}
+.deck .measure strong{font-size:3.55em}.deck .measure strong.word{font-size:2.9em}
+.deck .story{grid-template-columns:minmax(0,1fr) minmax(0,1.52fr);gap:5.8%}
+.deck .story:nth-child(even){grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}
+.deck p{line-height:1.62}
+.deck nav{border-top:1px solid var(--line);padding:.75em 0 .97em}
+.deck .wide .intro{margin-bottom:1.4em;gap:5%}
+.deck .wide .measure strong{font-size:2.65em}
+.deck .wide .intro p{margin-top:.45em}
+.deck .wide .rows{gap:.5em 1.2em}
+.deck .wide figcaption{margin-bottom:.3em}
+.deck .wide figcaption small{display:inline;margin-left:1.35em}
+.deck .wide .note{margin-top:.64em}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:.4em .92em;cursor:pointer;min-height:2.25em}
+button:hover,button:focus-visible{background:var(--ink);color:var(--paper)}
+button[aria-current=true]{color:var(--paper);background:var(--a);border-color:var(--a)}
+.pager{display:flex;align-items:center;gap:.32em}
+button:disabled{opacity:.42;cursor:default}
+section[hidden]{display:none!important}
+@keyframes settle{from{opacity:.32;transform:translateY(.36em)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){.deck section:not([hidden]) figure{animation:settle .36s both ease-out}}
+@media screen and (max-width:850px) and (orientation:portrait),screen and (max-width:630px),screen and (max-width:890px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){
+ body,.deck,.deck article{font-size:clamp(15px,2.7vw,18px);display:block}
+ .deck article,article{padding:0;margin:auto;width:90vw;aspect-ratio:auto}
+ .deck header,header{padding:1.15em 0 .85em;font-size:.78em}
+ header span:last-child{max-width:53%}
+ .story,.story:nth-child(even),.deck .story,.deck .story:nth-child(even),.wide .intro{display:block}
+ section,.deck section{padding:2.25em 0}
+ .deck section{padding:1.2em 0}
+ .deck .wide .intro,.wide .intro{margin:0}
+ .wide figure,.story figure{margin:1.5em 0 0}
+ .measure,.wide .measure{display:inline-flex;gap:.42em;margin:.7em 0 .1em}
+ .deck .measure strong,.measure strong,.deck .wide .measure strong{font-size:3em}
+ .deck .measure strong.word,.measure .word{font-size:2.45em}
+ .deck section h1,.deck h2,h1,h2{font-size:2.1em;letter-spacing:-.035em;margin:.26em 0}
+ .deck p,p{line-height:1.56;margin-top:.68em}
+ .deck .wide figcaption small{display:block;margin:.28em 0 0}
+ .rows,.deck .wide .rows{gap:.68em .62em}
+ .stitch{font-size:.81em}
+ .matrix-row{grid-template-columns:3.25em 1fr}
+ .band{gap:.5em;font-size:.85em}
+ .deck nav{position:sticky;bottom:0;background:var(--paper);padding:.66em 0;flex-wrap:wrap;font-size:.8em}
+ .deck nav .pager{order:-1;width:100%;justify-content:space-between}
+ .deck nav button{min-height:2.8em;padding:.34em .85em}
+ .deck nav .discreet{display:none}
+ .row .val{max-width:12em;overflow-wrap:anywhere}
+ .double{gap:.38em}
+ .track>i.pin{width:1.5px}
+ .compact{font-size:.88em}
+}
+@media screen and (min-width:890px){
+ .break{display:block}.report .story:first-of-type,.report .wide:first-of-type{min-height:min(49vw,710px)}
+ .report .wide:first-of-type .intro{margin-bottom:1em}
+ .report .wide:first-of-type .rows{font-size:1.12em}
+ .report .wide:first-of-type .track{height:1.56em}
+ .report .wide:first-of-type figure{margin:0}
+ .report[data-id=midnight] .story:first-child{grid-template-columns:minmax(0,1.65fr) minmax(0,1.02fr)}
+ .report[data-id=midnight] .story:first-child figure{grid-row:1;grid-column:1}
+ .report[data-id=midnight] .stitch{font-size:1em}
+ .report[data-id=midnight] .stitch span,.report[data-id=midnight] .stitch b{padding:.84em 0}
+ .report[data-id=tide] .stitch{font-size:.98em}
+ .report[data-id=tide] .stitch b{padding:1.08em 0}
+ .report[data-id=tide] .stitch .gap{padding:calc(1.08em - 1px) 0}
+ .report[data-id=post] .rows{font-size:1.1em;gap:1em 1em}.report[data-id=grove] h1{font-size:clamp(40px,4.4vw,61px)}
+ .report .wide:first-child .measure strong{font-size:clamp(50px,6.5vw,87px)}
+ .report .wide:first-child .measure strong.word{font-size:clamp(42px,4.5vw,72px)}
+ .deck[data-id=press] .story:first-child,.deck[data-id=reserve] .story:first-child{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .deck[data-id=press] .story:first-child figure,.deck[data-id=reserve] .story:first-child figure{grid-column:1;grid-row:1}
+ .deck[data-id=press] .story:first-child .track{height:1.9em}.deck[data-id=lasttrain] .story:first-child .track{height:1.65em}
+ .deck[data-id=press] h1,.deck[data-id=lasttrain] h1{font-family:var(--sans);font-weight:800}
+}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html,body,.deck,.deck article{display:block;min-height:auto}article,.deck article{width:100%;padding:0;margin:auto;font-size:12pt;aspect-ratio:auto}.deck section[hidden]{display:grid!important}.deck section.wide[hidden]{display:block!important}.deck nav{display:none}.deck section{break-after:page;break-inside:avoid;padding:4% 0}.deck section:last-child{break-after:auto}figure,.rows,.action{break-inside:avoid}}
+@media print{@page{size:landscape}}</style></head>
+<body class="deck" data-id="lasttrain"><article>
+<header><b><i>Jee Charts</i>　末班加座</b><span>周五晚 · 单程预约</span></header>
+<main aria-live="polite"><section class="story" aria-labelledby="topic0" >
+ <div class="intro"><div><div class="eyebrow"><em>01</em> 乘车需求</div><h1 id="topic0">还有空座，<wbr><span class=break></span>为何仍要候补？</h1></div><div class="measure"><strong class="">145</strong><span>人候补</span></div><p>780 个座位，834 人申请。逐班核对后，有 91 个座位空在了别的时间。</p></div>
+ <figure><figcaption>每班申请人数 / 原座位数<small>每格 10 席 · 竖线为容量 · 橙色候补，灰绿空座</small></figcaption><div class="rows"><div class="row"><div>18:20</div><div class="track"><i aria-hidden="true" style="left:0%;width:46.52173913043478%;background:var(--a);"></i><i aria-hidden="true" style="left:46.52173913043478%;width:5.6521739130434785%;background:var(--c);"></i><i aria-hidden="true" style="left:4.3478260869565215%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:8.695652173913043%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:13.043478260869565%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:17.391304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:21.73913043478261%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:26.08695652173913%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:30.434782608695656%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:34.78260869565217%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:39.130434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:43.47826086956522%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:47.82608695652174%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:52.17391304347826%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:56.52173913043478%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:60.86956521739131%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:65.21739130434783%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:69.56521739130434%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:73.91304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:78.26086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:82.6086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:86.95652173913044%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:91.30434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:95.65217391304348%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i class="pin" aria-hidden="true" style="left:52.17391304347826%;background:var(--ink)"></i></div><div class="val"><b class="">107 / 120</b></div></div><div class="row"><div>19:05</div><div class="track"><i aria-hidden="true" style="left:0%;width:60.86956521739131%;background:var(--a);"></i><i aria-hidden="true" style="left:60.86956521739131%;width:10.434782608695652%;background:var(--b);"></i><i aria-hidden="true" style="left:4.3478260869565215%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:8.695652173913043%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:13.043478260869565%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:17.391304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:21.73913043478261%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:26.08695652173913%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:30.434782608695656%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:34.78260869565217%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:39.130434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:43.47826086956522%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:47.82608695652174%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:52.17391304347826%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:56.52173913043478%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:60.86956521739131%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:65.21739130434783%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:69.56521739130434%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:73.91304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:78.26086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:82.6086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:86.95652173913044%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:91.30434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:95.65217391304348%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i class="pin" aria-hidden="true" style="left:60.86956521739131%;background:var(--ink)"></i></div><div class="val"><b class="warn">164 / 140</b></div></div><div class="row"><div>19:50</div><div class="track"><i aria-hidden="true" style="left:0%;width:65.21739130434783%;background:var(--a);"></i><i aria-hidden="true" style="left:65.21739130434783%;width:33.04347826086956%;background:var(--b);"></i><i aria-hidden="true" style="left:4.3478260869565215%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:8.695652173913043%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:13.043478260869565%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:17.391304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:21.73913043478261%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:26.08695652173913%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:30.434782608695656%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:34.78260869565217%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:39.130434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:43.47826086956522%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:47.82608695652174%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:52.17391304347826%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:56.52173913043478%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:60.86956521739131%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:65.21739130434783%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:69.56521739130434%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:73.91304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:78.26086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:82.6086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:86.95652173913044%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:91.30434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:95.65217391304348%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i class="pin" aria-hidden="true" style="left:65.21739130434783%;background:var(--ink)"></i></div><div class="val"><b class="warn">226 / 150</b></div></div><div class="row"><div>20:35</div><div class="track"><i aria-hidden="true" style="left:0%;width:65.21739130434783%;background:var(--a);"></i><i aria-hidden="true" style="left:65.21739130434783%;width:19.565217391304348%;background:var(--b);"></i><i aria-hidden="true" style="left:4.3478260869565215%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:8.695652173913043%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:13.043478260869565%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:17.391304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:21.73913043478261%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:26.08695652173913%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:30.434782608695656%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:34.78260869565217%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:39.130434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:43.47826086956522%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:47.82608695652174%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:52.17391304347826%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:56.52173913043478%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:60.86956521739131%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:65.21739130434783%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:69.56521739130434%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:73.91304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:78.26086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:82.6086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:86.95652173913044%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:91.30434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:95.65217391304348%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i class="pin" aria-hidden="true" style="left:65.21739130434783%;background:var(--ink)"></i></div><div class="val"><b class="warn">195 / 150</b></div></div><div class="row"><div>21:20</div><div class="track"><i aria-hidden="true" style="left:0%;width:33.91304347826087%;background:var(--a);"></i><i aria-hidden="true" style="left:33.91304347826087%;width:18.26086956521739%;background:var(--c);"></i><i aria-hidden="true" style="left:4.3478260869565215%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:8.695652173913043%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:13.043478260869565%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:17.391304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:21.73913043478261%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:26.08695652173913%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:30.434782608695656%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:34.78260869565217%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:39.130434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:43.47826086956522%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:47.82608695652174%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:52.17391304347826%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:56.52173913043478%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:60.86956521739131%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:65.21739130434783%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:69.56521739130434%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:73.91304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:78.26086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:82.6086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:86.95652173913044%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:91.30434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:95.65217391304348%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i class="pin" aria-hidden="true" style="left:52.17391304347826%;background:var(--ink)"></i></div><div class="val"><b class="">78 / 120</b></div></div><div class="row"><div>22:05</div><div class="track"><i aria-hidden="true" style="left:0%;width:27.82608695652174%;background:var(--a);"></i><i aria-hidden="true" style="left:27.82608695652174%;width:15.65217391304348%;background:var(--c);"></i><i aria-hidden="true" style="left:4.3478260869565215%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:8.695652173913043%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:13.043478260869565%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:17.391304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:21.73913043478261%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:26.08695652173913%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:30.434782608695656%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:34.78260869565217%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:39.130434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:43.47826086956522%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:47.82608695652174%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:52.17391304347826%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:56.52173913043478%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:60.86956521739131%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:65.21739130434783%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:69.56521739130434%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:73.91304347826086%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:78.26086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:82.6086956521739%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:86.95652173913044%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:91.30434782608695%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i aria-hidden="true" style="left:95.65217391304348%;width:0%;background:var(--paper);width:2px;transform:translateX(-50%);"></i><i class="pin" aria-hidden="true" style="left:43.47826086956522%;background:var(--ink)"></i></div><div class="val"><b class="">64 / 100</b></div></div></div><div class="note">每人只申请一班，不把前一班空位算给后一班。</div></figure>
+ </section>
+<section class="wide" aria-labelledby="topic1" hidden>
+ <div class="intro"><div><div><div class="eyebrow"><em>02</em> 时间错配</div><h2 id="topic1">看到车次，才能调车厢</h2></div><p>开得早或开得晚的空位，不能自动接走另一班的人。先逐班减去容量，再把正缺口加起来。</p></div><div class="measure"><strong class="">76</strong><span>人 · 单班候补峰值</span></div></div>
+ <figure><figcaption>各班申请数减去座位数<small>左为空座，右为候补 · 人</small></figcaption><div class="rows"><div class="row"><div>18:20</div><div class="track signed"><i aria-hidden="true" style="left:41.44736842105263%;width:8.552631578947368%;background:var(--c);"></i></div><div class="val"><b class="warn">−13</b></div></div><div class="row"><div>19:05</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:15.789473684210526%;background:var(--b);"></i></div><div class="val"><b class="">+24</b></div></div><div class="row"><div>19:50</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:50%;background:var(--b);"></i></div><div class="val"><b class="">+76</b></div></div><div class="row"><div>20:35</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:29.605263157894733%;background:var(--b);"></i></div><div class="val"><b class="">+45</b></div></div><div class="row"><div>21:20</div><div class="track signed"><i aria-hidden="true" style="left:22.368421052631575%;width:27.631578947368425%;background:var(--c);"></i></div><div class="val"><b class="warn">−42</b></div></div><div class="row"><div>22:05</div><div class="track signed"><i aria-hidden="true" style="left:26.315789473684216%;width:23.684210526315788%;background:var(--c);"></i></div><div class="val"><b class="warn">−36</b></div></div></div><div class="note">不假设乘客愿意跨班改签。</div></figure>
+ </section>
+<section class="story" aria-labelledby="topic2" hidden>
+ <div class="intro"><div><div class="eyebrow"><em>03</em> 单次加挂</div><h2 id="topic2">把车厢挂在受益最多的班次</h2></div><div class="measure"><strong class="">56</strong><span>人最多能补上座位</span></div><p>只加挂一节 56 座车厢。单班能多接的人数，不能超过候补人数，也不能超过加挂席位。</p></div>
+ <figure><figcaption>逐班试算 · 各方案互斥<small>刻线为新增席位 · 柱长为可接走的人数</small></figcaption><div class="rows"><div class="row"><div>18:20</div><div class="track"><i aria-hidden="true" style="left:0%;width:0%;background:var(--c);"></i><i class="pin" aria-hidden="true" style="left:100%;background:var(--ink)"></i></div><div class="val"><b class="">0</b></div></div><div class="row"><div>19:05</div><div class="track"><i aria-hidden="true" style="left:0%;width:42.857142857142854%;background:var(--c);"></i><i class="pin" aria-hidden="true" style="left:100%;background:var(--ink)"></i></div><div class="val"><b class="">24</b></div></div><div class="row"><div>19:50</div><div class="track"><i aria-hidden="true" style="left:0%;width:100%;background:var(--a);"></i><i class="pin" aria-hidden="true" style="left:100%;background:var(--ink)"></i></div><div class="val"><b class="">56</b></div></div><div class="row"><div>20:35</div><div class="track"><i aria-hidden="true" style="left:0%;width:80.35714285714286%;background:var(--c);"></i><i class="pin" aria-hidden="true" style="left:100%;background:var(--ink)"></i></div><div class="val"><b class="">45</b></div></div><div class="row"><div>21:20</div><div class="track"><i aria-hidden="true" style="left:0%;width:0%;background:var(--c);"></i><i class="pin" aria-hidden="true" style="left:100%;background:var(--ink)"></i></div><div class="val"><b class="">0</b></div></div><div class="row"><div>22:05</div><div class="track"><i aria-hidden="true" style="left:0%;width:0%;background:var(--c);"></i><i class="pin" aria-hidden="true" style="left:100%;background:var(--ink)"></i></div><div class="val"><b class="">0</b></div></div></div><div class="note">每一行都是独立方案，不能把受益人数相加。</div></figure>
+ </section>
+<section class="story" aria-labelledby="topic3" hidden>
+ <div class="intro"><div><div class="eyebrow"><em>04</em> 调度建议</div><h2 id="topic3">优先安排 19:50</h2></div><div class="measure"><strong class="">89</strong><span>人仍需候补</span></div><p>若可加挂，选取能接走最多人的班次。同效方案按输入顺序取第一班。核准站台长度与车厢条件后再放票。</p></div>
+ <figure><figcaption>本次加挂前后 · 候补人数<small>上方为原状，下方为本次方案</small></figcaption><div class="rows"><div class="row"><div>18:20</div><div class="track"><i aria-hidden="true" style="left:0%;width:0%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:0%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">0 → 0</b></div></div><div class="row"><div>19:05</div><div class="track"><i aria-hidden="true" style="left:0%;width:31.57894736842105%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:31.57894736842105%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">24 → 24</b></div></div><div class="row"><div>19:50</div><div class="track"><i aria-hidden="true" style="left:0%;width:100%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:26.31578947368421%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">76 → 20</b></div></div><div class="row"><div>20:35</div><div class="track"><i aria-hidden="true" style="left:0%;width:59.210526315789465%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:59.210526315789465%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">45 → 45</b></div></div><div class="row"><div>21:20</div><div class="track"><i aria-hidden="true" style="left:0%;width:0%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:0%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">0 → 0</b></div></div><div class="row"><div>22:05</div><div class="track"><i aria-hidden="true" style="left:0%;width:0%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:0%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">0 → 0</b></div></div></div><div class="note">若乘客接受跨班改签，先更新分班申请数再重排。</div></figure>
+ </section></main>
+<nav aria-label="翻页"><span>模拟记录 · 教学示例</span><span class="discreet">← → 翻页</span><div class="pager"><button id="prev">上一页</button><button data-to="0" aria-label="第 1 页：乘车需求">01</button><button data-to="1" aria-label="第 2 页：时间错配">02</button><button data-to="2" aria-label="第 3 页：单次加挂">03</button><button data-to="3" aria-label="第 4 页：调度建议">04</button><button id="next">下一页</button></div></nav></article><script>
+(()=>{
+ const pages=Array.from(document.querySelectorAll('section')),
+ links=Array.from(document.querySelectorAll('[data-to]')),
+ prev=document.querySelector('#prev'),next=document.querySelector('#next');
+ let pos=0;
+ const show=(j,write=true)=>{
+   pos=Math.max(0,Math.min(j,pages.length-1));
+   pages.forEach((p,i)=>p.hidden=i!==pos);
+   links.forEach((p,i)=>p.setAttribute('aria-current',String(i===pos)));
+   prev.disabled=!pos; next.disabled=pos===pages.length-1;
+   if(document.activeElement?.disabled)links[pos].focus({preventScroll:true});
+   if(write)try{history.replaceState(null,'','#'+(pos+1))}catch{}
+   scrollTo({top:0,behavior:'instant'});
+ };
+ const fromURL=()=>show((Number.parseInt(location.hash.slice(1),10)||1)-1,false);
+ addEventListener('hashchange',fromURL);fromURL();
+ links.forEach((e,i)=>e.onclick=()=>show(i));
+ prev.onclick=()=>show(pos-1);next.onclick=()=>show(pos+1);
+ addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const index={ArrowLeft:pos-1,ArrowRight:pos+1,PageUp:pos-1,PageDown:pos+1,Home:0,End:pages.length-1}[e.key];
+  if(Number.isInteger(index)){e.preventDefault();show(index)}
+ });
+ let start=null;
+ addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ addEventListener('touchend',e=>{if(start){let dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+ if(Math.abs(dx)>64&&Math.abs(dy)<Math.abs(dx)*.58)show(pos-(dx>0?1:-1));start=null;}},{passive:true});
+})();
+</script></body></html>

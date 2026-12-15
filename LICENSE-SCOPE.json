@@ -78,13 +78,13 @@
     {
       "path": "README.en.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "bd01aa79055dcf2c7c207f9f4dcc4ba226369af3917a760090e5eafaa6a39f9a",
+      "release_sha256": "fc9854e4ea028c01f554a8a79e39d8c917610fce812bb3cd76d5b64b0ecc9553",
       "legacy_sha256": "ba7eb2a5d822ba39fd244b12b2a2b8b99f8846a9dcdc312941d8b2a792e24eab"
     },
     {
       "path": "README.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "05eb47b7225169a31723eed654c2fe76fd44c14e28387b649c63997212693549",
+      "release_sha256": "f30db2dc68dc2cdc42811027270f57b6d139df4f6184ea05a3ca0fcf409c1ce9",
       "legacy_sha256": "b4dd66a519a04fe8d987f49e4a8f150aac58ef616a51bf732f573a4796467a37"
     },
     {
@@ -2656,6 +2656,246 @@
       "legacy_sha256": null
     },
     {
+      "path": "docs/templates/catalog.json",
+      "status": "new-first-party",
+      "release_sha256": "2ed816ce04c82bc9f9279338759453833469255376fe9c077bbc712d8a934755",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/airtime.html",
+      "status": "new-first-party",
+      "release_sha256": "eab4217c59a9355e5576c51d121b3991d72c600496e91630598ac072c8328251",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/airtime.json",
+      "status": "new-first-party",
+      "release_sha256": "604a8fcd8fbcdccd5c8c6b92a8021ea75adf4d9300d4b87a9334ebee08e13f79",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/airtime.png",
+      "status": "new-first-party",
+      "release_sha256": "80c9850d2699950a20072a02c62e54c5b67ad9ccc4f9674e87b9fcfde3dc2fcc",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/bookshop.html",
+      "status": "new-first-party",
+      "release_sha256": "e787779a010ffb6de75357484687f686c0e7ebb4249398b1ea0b6be38fbaa5a4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/bookshop.json",
+      "status": "new-first-party",
+      "release_sha256": "a9f16579cb10a76fd2407fea351b6ef3e5051d6547111ce6261ca8d6cae9508b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/bookshop.png",
+      "status": "new-first-party",
+      "release_sha256": "fdc8a68f1986ead8247ec0f93076e4bc21868e54041449ccfb31697225dab3aa",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/grove.html",
+      "status": "new-first-party",
+      "release_sha256": "81b7ed3f588201b16660155e777f617ca8c0cd8f8a632cb403e8740387093281",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/grove.json",
+      "status": "new-first-party",
+      "release_sha256": "a885c5c141784fd7f956a0334fec12fc63f48cb12df44c1730fc56a09848c35a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/grove.png",
+      "status": "new-first-party",
+      "release_sha256": "71f86d21a9e937de684b4fd88f50630203cca9c41f4a33734265921700e02d55",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/kiln.html",
+      "status": "new-first-party",
+      "release_sha256": "177dc8c3b986c9aa2596b74241c2f6c1428c5958ef92868db1e874a0f971a3ab",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/kiln.json",
+      "status": "new-first-party",
+      "release_sha256": "883979e876f477732e355d66c3ee72cd74f4af1cadd8485daf8cd40ef30ee0c0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/kiln.png",
+      "status": "new-first-party",
+      "release_sha256": "128f34f1014c53d298d5c9cc91168d52bd200dcf0e7438e1a28a28926ebe804a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/lasttrain.html",
+      "status": "new-first-party",
+      "release_sha256": "50c09e387837d533f9303a2baac0235867b0f3aa8b1ceb767a97c1b472d5b55c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/lasttrain.json",
+      "status": "new-first-party",
+      "release_sha256": "43b62b78e5bac7945511037a7c378bd64e09ada854b6ee3c740c174d96efe754",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/lasttrain.png",
+      "status": "new-first-party",
+      "release_sha256": "1e43610dbf1ca089cb22cd6558b7c1deb90fd9c59e8bf43a70a8dc9600b1ae4d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/loom.html",
+      "status": "new-first-party",
+      "release_sha256": "ab5f77159dd0a750a3268786e70d1452c94df0c2d5bc2d2de756b9d8774d7c60",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/loom.json",
+      "status": "new-first-party",
+      "release_sha256": "92e6826b79fe9a149ad626cfc5120eee4f973e546a4e4b6ddc8e7c9e5000ed22",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/loom.png",
+      "status": "new-first-party",
+      "release_sha256": "a70c5897a50757ed6287e57e492b2ce8771830799dcd3c4699373f6ac57b0bc9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/manifest.json",
+      "status": "new-first-party",
+      "release_sha256": "ff13376bcf02132b4e9d29ab9c9c0f0e858e4f0172db69da310eda67f35d385e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/midnight.html",
+      "status": "new-first-party",
+      "release_sha256": "0f070fa4d0a83ad77aaf89c4a34782606151dfc2bd82190b224c1ce9c1cfe75f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/midnight.json",
+      "status": "new-first-party",
+      "release_sha256": "89053ebde9f065c822a944e61413b96c77fe9453235422f10220123e4424962c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/midnight.png",
+      "status": "new-first-party",
+      "release_sha256": "a27d6a147cbdef1761944a162067b3c8c1485130135bcd0448f479fbc8059133",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/observatory.html",
+      "status": "new-first-party",
+      "release_sha256": "63deb276fdd23fd0816d7b2b7d54dc6dc864c0774640c6f4f3389aaffecff0e6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/observatory.json",
+      "status": "new-first-party",
+      "release_sha256": "4533abbcd08d49b20f12cfbee064a4282fa9c2264efa06780e2b44a16b808557",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/observatory.png",
+      "status": "new-first-party",
+      "release_sha256": "45e74b9c5eb94e52c4b47d749d74eab444ef2b1a46ac165f710920ef916ec636",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/post.html",
+      "status": "new-first-party",
+      "release_sha256": "d8e597b76f0a5e16fa94e1fcf8ad2fa6c91cff4c16a33d5ef020796dd9a52c51",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/post.json",
+      "status": "new-first-party",
+      "release_sha256": "9b205133db20f02fed1af4ca4bb13e9adc05b4c485cf9a49070f93bf688d215b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/post.png",
+      "status": "new-first-party",
+      "release_sha256": "7166e84e0f30ca0ae0d08d08425b785cbb1a21ec28c4b2f7138029561ef5e706",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/press.html",
+      "status": "new-first-party",
+      "release_sha256": "3e4dea6c21f223f8e4e7a17e519dc0138be77b69284b6bc955ac76f6afb3f0c2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/press.json",
+      "status": "new-first-party",
+      "release_sha256": "470acc8297249de9cbca1992eb887b7758ade4237e2af74bb0e0983de5ac8c3d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/press.png",
+      "status": "new-first-party",
+      "release_sha256": "5066344060afbd671e367efcace4656c6b5bc2e887875602dd691b9a0d0f0985",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/reserve.html",
+      "status": "new-first-party",
+      "release_sha256": "2a691306c2e1446aed8824d904ed22050d5c250dadba1c7e83113dc05a0a3edd",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/reserve.json",
+      "status": "new-first-party",
+      "release_sha256": "e334398acf42e603deecbed0c2fad20e01047d81eba13fccb9a88434b7039452",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/reserve.png",
+      "status": "new-first-party",
+      "release_sha256": "8bba1d26fcf1535bb8d7b2ce78813b9ebe23f6bae3f5ce9ec40b9d981ffebb74",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/tide.html",
+      "status": "new-first-party",
+      "release_sha256": "6c20b61c58c5a9a2450f54406d6eacb6fca2a05ffcc0df8400a44faad45ef50d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/tide.json",
+      "status": "new-first-party",
+      "release_sha256": "da23b6cfa5ce9d7b35fa715b688f52975ed2e6561e78aaf63c128e64e08400e2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/editorial/tide.png",
+      "status": "new-first-party",
+      "release_sha256": "1e8806531aea74e5b48505df0630746ed404feb2a5b67f7e0f071d48752c64ac",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/index.html",
+      "status": "new-first-party",
+      "release_sha256": "1a7c3e1d6572fb8f72b10ab5ebb3fb738df8acf8e9c60ba58d7042d7a0e6d3cf",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/templates/transition.png",
+      "status": "new-first-party",
+      "release_sha256": "23cb70a2b42e02bb898eebba6b18351b1128b2952c870d25b92f4121f919053c",
+      "legacy_sha256": null
+    },
+    {
       "path": "docs/usage.md",
       "status": "modified-legacy-MIT-plus-new",
       "release_sha256": "805e639e3175e5f679228f6fa80c6be5edcfb88493de9e0bce53eb6424d95859",
@@ -4468,6 +4708,60 @@
       "legacy_sha256": null
     },
     {
+      "path": "examples/editorial-templates/README.md",
+      "status": "new-first-party",
+      "release_sha256": "817a04ae2da15ce8c37c146085b4904a19bdbbedf543ba8204b94eee0c2a7f7b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/editorial-templates/audit.cjs",
+      "status": "new-first-party",
+      "release_sha256": "202b6ed78e4464ca7657e3bdf08b3b6afba7ae942bc672df47ba18fbf3cd688e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/editorial-templates/build.cjs",
+      "status": "new-first-party",
+      "release_sha256": "7670c5050133258e757a6f24c0c9a52a1463e73c2df2e3d3f1956e12d85ce347",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/editorial-templates/decks.cjs",
+      "status": "new-first-party",
+      "release_sha256": "aa8dd2fdd2685ee0d98a7d41a7aaaaf6b9145161f4375df6f69e4d75d8081f6e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/editorial-templates/forms.cjs",
+      "status": "new-first-party",
+      "release_sha256": "569932ba912f41ef2bce47bb200e3bc9dc9dfd9558b18a65bf519ee228f89d47",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/editorial-templates/ink.css",
+      "status": "new-first-party",
+      "release_sha256": "3c6709b44aa6cd27d06a13171246a44f3b259b958675179b3fc19c4b31779494",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/editorial-templates/preview.cjs",
+      "status": "new-first-party",
+      "release_sha256": "37dac7e44384acb2df2bb98312fa2614480735682c1fa2601a2e0ea1d1d3743c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/editorial-templates/reports.cjs",
+      "status": "new-first-party",
+      "release_sha256": "7d76779df4afc327b9c94131963f3d538cd1b8f443fc1cabe2daee409875a976",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/editorial-templates/test.cjs",
+      "status": "new-first-party",
+      "release_sha256": "89f188f54b5fb523abb896338c0d15cdfb4abbb9dc93a190409f0da2331a9a5e",
+      "legacy_sha256": null
+    },
+    {
       "path": "examples/evidence-bridge/index.html",
       "status": "new-first-party",
       "release_sha256": "83d122a129e0839a490df3da89977ec6463e48d4f46394075ccb32a4f78a8ae9",
@@ -6241,6 +6535,36 @@
       "path": "examples/target-editions.json",
       "status": "new-first-party",
       "release_sha256": "e63aeeeca5ff655934a4620dd6eeba49e3084a945f7b0e662a291703ca6a13af",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/template-library/README.md",
+      "status": "new-first-party",
+      "release_sha256": "07fa2b5227d28c97dff3629e9f5411175da84688b5b0f95d8601b6bff4d6ce23",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/template-library/build.cjs",
+      "status": "new-first-party",
+      "release_sha256": "32e2c08f89a4017e35abbe6d0a3803e903d575e56dc26939f3a540be09576f05",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/template-library/charts.js",
+      "status": "new-first-party",
+      "release_sha256": "01f3b3f5cf765ae493d253e10341d90713808087177d971316e18ad9190461ad",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/template-library/shell.html",
+      "status": "new-first-party",
+      "release_sha256": "3f0e33491d441bbf8ac2adcbfb65df531f7d3ee00a86f7e8e71c8c6036f43acc",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/template-library/test.cjs",
+      "status": "new-first-party",
+      "release_sha256": "fd1fc91365cbe7324fffa4404dd008b20f04c97af6d7ea54037a38668a405cc3",
       "legacy_sha256": null
     },
     {
@@ -8507,5 +8831,6 @@
     }
   ],
   "showcase_refresh": "2026-11-20",
-  "portfolio_refresh": "2026-12-15"
+  "portfolio_refresh": "2026-12-15",
+  "templates_refresh": "2026-12-15"
 }

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="color-scheme" content="light">
+<title>模板库 · Jee Charts</title>
+<meta name="description" content="从问题找图，替换样例，核对原值。离线可用的数据图、连续报告和演示模板。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23163441'/%3E%3Cpath stroke='%23fff' stroke-width='4' fill='none' d='M6 17 Q12 26 18 18 V5'/%3E%3Ccircle cx='25' cy='23' r='3' fill='%23f0814b'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f7f7f2;--ink:#152f37;--slate:#4b626b;--sep:#ced6d4;--red:#bd4426;--blue:#155697;--serif:Georgia,"Songti SC",STSong,"Noto Serif SC",serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.6 "Avenir Next",Arial,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+a,button,input,textarea,select{color:inherit;font:inherit}
+button,input,textarea,select{border:1px solid var(--sep);border-radius:3px;background:#fff;padding:8px 12px;line-height:1.55}
+a{text-decoration-color:#98aaa9;text-underline-offset:.3em}
+button,a,input[type=file]{cursor:pointer}
+button:disabled{cursor:not-allowed}button:hover,a:hover{color:var(--blue);text-decoration-color:currentColor}
+button:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid #217fb5;outline-offset:4px}
+[hidden]{display:none!important}h1,h2,h3,p,figure{margin:0}svg{display:block;height:auto;width:100%}
+.wrap{width:min(91vw,1430px);margin:auto}
+.mast,.mast nav,.tabs,.control,.go,.row,.foot,.groups,.quick{display:flex;align-items:center}
+.mast,.foot,.control{justify-content:space-between;gap:16px}
+.mast{height:78px;border-bottom:1.8px solid var(--ink)}
+.brand{font:600 30px/1 var(--serif);letter-spacing:-1.65px;text-decoration:none}
+.brand em{font-weight:400}.brand b{color:var(--red)}
+nav{gap:26px;font-size:14px;font-weight:550}nav a{text-decoration:none}
+.intro{padding:32px 0 24px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+h1{font:700 clamp(35px,4vw,56px)/1.25 var(--serif);letter-spacing:-1.5px}
+h1 small{font:italic 400 .57em var(--serif);color:var(--slate);letter-spacing:-1px}
+.intro p,.secondary,.foot,.note{color:var(--slate)}
+.quick{gap:7px;font-size:14px}.quick a{font-weight:600}
+.tabs{gap:30px}
+.tabs a{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;padding:11px 0;font-size:20px;font-weight:610;color:var(--slate);border-bottom:3px solid transparent}
+.tabs a[aria-current]{border-color:var(--ink);color:var(--ink)}
+.tabs small{font:14px var(--mono);color:var(--red)}
+.control{border-bottom:1px solid var(--sep)}
+.search{display:flex;align-items:center;gap:12px;width:min(310px,33vw);margin-bottom:8px;border:1px solid var(--sep);padding-left:13px;background:white;border-radius:3px}
+.search svg{width:18px;flex-shrink:0}
+.search input{width:100%;border:0;padding:9px 9px 9px 0;min-width:0}
+.groups{flex-wrap:wrap;gap:6px;margin:18px 0 24px}
+.groups button{padding:6px 13px;background:transparent;border:1px solid transparent;font-size:14px;font-weight:500;border-radius:30px}
+.groups button:hover{border-color:var(--sep)}
+.groups button[aria-pressed=true],.dark,button.active{background:var(--ink);color:#fff}
+.result{margin:0 0 0 auto;font:13px var(--mono);color:var(--slate)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(17px,1.8vw,32px)}
+.card{display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none;min-width:0}
+.plate{display:flex;align-items:center;justify-content:center;border:1px solid #dbe1df;aspect-ratio:1.84;background:white;overflow:hidden;transition:border-color .18s}
+.plate svg{width:93%}
+.plate img{width:100%;height:100%;object-fit:contain}
+.plate.editorial{aspect-ratio:16/9}
+.card:hover .plate{border-color:#587780}
+.card .tile{display:flex;align-items:baseline;gap:10px}
+.card .tile small,.eyebrow{color:var(--slate);font:12px/1.4 var(--mono);letter-spacing:.03em}
+.card .tile small{white-space:nowrap}
+.card .tile b{font-size:17px}
+.card .tile i{font:21px/1 Arial;margin-left:auto;color:var(--slate)}
+.card p{color:var(--slate);margin-top:3px;font-size:14.5px}
+.card:hover i,.accent{color:var(--red)}
+.empty{padding:64px 0}
+.foot{border-top:1px solid var(--sep);margin-top:54px;padding:18px 0 45px;font-size:13px}
+.go{padding:20px 0 23px;gap:15px;margin-bottom:2px}
+.go a,.go span{font-size:14px}
+.go a:last-child{margin-left:auto}
+.editor{display:grid;grid-template-columns:minmax(0,1.87fr) minmax(335px,1fr);gap:clamp(22px,3vw,56px)}
+.editor>*{min-width:0}
+.introbox .actions{display:grid;grid-template-columns:repeat(4,minmax(0,max-content))}
+@media(max-width:1020px){.introbox .actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.show{border:1px solid var(--sep);background:#fffef9;position:relative}
+.show img{width:100%;display:block}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.actions button,.actions a,.bar{display:inline-block;padding:9px 15px;text-decoration:none;line-height:1.5;border:1px solid var(--sep);border-radius:3px;font-size:14px;cursor:pointer}
+.actions a:hover,.dark:hover,.bar:hover{color:var(--ink);background:#d4e3ea;border-color:#9bb7c2}
+button.dark,.actions a.dark{border-color:var(--ink)}
+h2{font:650 clamp(24px,2.1vw,34px)/1.3 var(--serif);margin:6px 0 12px}
+h3{font-size:17px;margin:18px 0 9px}
+.note{font-size:14px;line-height:1.6}
+.sub{border-top:1px solid var(--sep);padding-top:12px;margin-top:16px}
+label.field{display:block;font-weight:600;font-size:14px;margin-top:10px}
+input,textarea{max-width:100%;font-size:15px}
+label.field input,textarea{display:block;width:100%;margin-top:4px;font-weight:400}
+textarea{font:14px/1.7 var(--mono);resize:vertical;tab-size:10;white-space:pre;overflow:auto}
+.row{gap:10px}.row .field:first-child{flex:1}.row .field:last-child{width:95px}
+.row input{min-width:0}
+#fields{font-size:13px;overflow-wrap:anywhere;margin-top:6px}#fields span{display:inline-block}
+.error{color:#a82d14;font-size:14px;font-weight:600;margin-top:8px}
+.bar{background:transparent}
+input[type=file]{font-size:14px;width:100%}
+.scroller{overflow:auto}
+table{font-size:14px;border-collapse:collapse;min-width:100%}
+td,th{white-space:nowrap;padding:7px 9px;border-bottom:1px solid var(--sep);text-align:right}
+td:first-child,th:first-child{text-align:left}th{background:#eef1ed}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e6ebe8;padding:15px;font:14px/1.55 var(--mono)}
+summary{cursor:pointer;font-weight:600;margin-bottom:12px}
+#status{min-height:1.6em}
+.simple{margin-top:18px}
+#status:empty{display:none}
+#modebar{margin:15px 0 12px;gap:8px}
+#modebar button{padding:6px 14px}
+[aria-disabled=true]{opacity:.5}
+@media(max-width:1030px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.groups{margin-top:14px;gap:4px}.groups button{font-size:13px;padding:6px 10px}
+.editor{grid-template-columns:minmax(0,1.4fr) 320px;gap:20px}.tabs{gap:21px}
+.tabs a{font-size:18px}.intro{padding:26px 0 17px}
+}
+@media(max-width:760px){
+.wrap{width:92vw}.mast{height:60px;gap:6px}.brand{font-size:24px}
+.mast nav{gap:16px;font-size:13px}.optional{display:none}
+.control{display:block}.search{width:100%;margin:5px 0 12px}
+.intro{display:block;padding:22px 0 8px}.intro p{margin-top:9px;font-size:14px}
+.tabs{justify-content:flex-start;gap:22px}
+.tabs a{font-size:17px;gap:5px}.tabs small{font-size:12px}
+.groups{gap:1px 3px;margin:12px 0 16px}
+.groups button{padding:5px 8px;font-size:13px;min-height:34px}
+.groups .result{margin-right:4px;font-size:12px}
+.editor{display:flex;flex-direction:column;gap:12px}.go{padding:18px 0;gap:10px}.go a,.go span{font-size:13px}
+.foot{display:block;font-size:13px}.foot a{display:block;margin-top:8px}
+.actions{margin:12px 0;gap:7px}.actions a,.actions button,.bar{padding:8px 11px;font-size:14px}
+input,textarea,.search input{font-size:16px}
+.editor .tablebox{order:3}.editor .introbox{order:1}.editor .editbox{order:2}
+.card .tile b{font-size:16px}.card .tile small{font-size:12px}
+.plate{aspect-ratio:1.78}.plate svg{width:96%}
+.sub{margin-top:12px}
+}
+@media(max-width:580px){.grid{grid-template-columns:1fr;gap:23px}.intro h1 small{font-size:.61em}.card{gap:9px}.card p{font-size:14px;margin-top:3px}}
+@media(max-width:360px){nav a:nth-child(2),.quick .hint{display:none}.tabs{gap:15px}.tabs a{font-size:15px}.brand{font-size:22px}.mast nav{gap:10px}.quick{font-size:13px}.actions{gap:6px}.actions button{padding:8px}.go a,.go span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="#chart">Jee <em>Charts</em><b>.</b></a><nav><a href="../portfolio/index.html">作品集</a><a href="../chart-library/catalog.html#inventory">图型目录</a><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill">GitHub ↗</a></nav></header>
+<main>
+<section id="library">
+<div class="intro"><h1>模板库 <small>  /  Templates</small></h1><p class="quick" id="quick"></p></div>
+<div class="control">
+<nav aria-label="输出形式" class="tabs" id="types"></nav>
+<label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12 12l6 6"/></svg><input type="search" id="q" placeholder="搜问题、字段或图名" aria-label="搜索当前分类"></label>
+</div>
+<div class="groups"></div><div class="grid"></div>
+<div class="empty" hidden>没找到匹配的模板。<button id="reset">清空筛选</button></div>
+</section>
+<section id="detail" hidden></section>
+</main>
+<noscript>换数工具需要开启 JavaScript。<a href="../portfolio/index.html">看作品集</a></noscript>
+<footer class="foot"><span>样例均使用模拟数据。单图在本地计算，不上传输入。</span><a href="https://github.com/jigongxian900-dotcom/jee-charts-skill/tree/main/examples/template-library">字段约定与构建说明 ↗</a></footer>
+</div>
+<script>
+/* engine */
+</script>
+<script>
+'use strict';
+const editorial=/* works */;
+const {draw,sample,ids,list,e,kinds}=JeeKit;
+const $=s=>document.querySelector(s),html=(sel,v)=>$(sel).innerHTML=v;
+const chartPick=['store-transition','calendar','bullet','marimekko','rank-spark-table','bump','scenario-grid','ridgeline','gantt','sankey','pareto','fan','clock','waterfall','box','rate-bridge','migration-matrix','parallel-coordinates','cohort-triangle','candles','butterfly'];
+const charts=[...chartPick.map(id=>ids.get(id)),...list.filter(t=>!chartPick.includes(t.id))];
+const all={chart:charts,report:editorial.filter(t=>t.type==='report'),deck:editorial.filter(t=>t.type==='deck')};
+const names={chart:'单图',report:'连续报告',deck:'演示'};
+const aliases={bullet:'子弹图 target actual 进度 实际与目标 预算 完成率',sankey:'桑基图 流向',calendar:'日历 热力图',fan:'置信区间 扇形 预测',bump:'排名变化 排位变化 竞争',ecdf:'分位数 累积分布',line:'趋势 折线图',waterfall:'瀑布图 桥接',funnel:'漏斗图',donut:'环形图 结构',waffle:'华夫图',beeswarm:'蜂群图',forest:'区间估计',correlation:'相关性',lorenz:'基尼系数',candles:'蜡烛 K 线',heatmap:'热图 热力图',marimekko:'马赛克图','store-transition':'达标迁移 净变化 进出 达标率',gantt:'甘特图 进度表','rate-bridge':'辛普森悖论 权重','volume-price':'量价分析 收入变动'};
+let section='chart',group='',q='',last='',lastY=0,focusId='';
+const quick={chart:'<span class="hint">选图后可粘贴表格，</span>导出 SVG 或 HTML。<a href="#chart/store-transition">试换数据 ↗</a>',report:'三章连读，替换 JSON 后在本地生成整篇报告。',deck:'每套四页，替换 JSON 后生成可放映的 HTML。'};
+const previews=new Map();
+function preview(t){
+ if(!previews.has(t.id))previews.set(t.id,draw(sample(t.id)).svg);
+ return previews.get(t.id);
+}
+function tabs(){
+ html('#types',Object.keys(all).map(k=>'<a href="#'+k+'" '+(section===k?'aria-current="page"':'')+'>'+names[k]+' <small>'+all[k].length+'</small></a>').join(''));
+ html('#quick',quick[section]);
+ const jobs=section==='chart'?['',...new Set(list.map(t=>t.job))]:[];
+ html('.groups',jobs.map(j=>'<button data-job="'+j+'" aria-pressed="'+(j===group)+'">'+(j||'全部')+'</button>').join('')+'<span role="status" class="result"></span>');
+ for(const b of document.querySelectorAll('[data-job]'))b.onclick=()=>{group=b.dataset.job;refresh();for(const c of document.querySelectorAll('[data-job]'))c.setAttribute('aria-pressed',String(group===c.dataset.job))};
+}
+function refresh(){
+ const items=all[section],is=section==='chart';
+ const words=q.trim().toLowerCase().split(/\s+/);
+ const shown=items.filter(t=>(!group||group===t.job)&&words.every(w=>[t.id,t.title,t.name,t.ask,t.task,t.hint,t.job,t.description,aliases[t.id],...(t.headers||t.fields)].join(' ').toLowerCase().includes(w)));
+ $('.result').textContent=shown.length+' / '+items.length;
+ $('.empty').hidden=shown.length>0;
+ html('.grid',shown.map(t=>{
+ const figure=is?preview(t):'<img loading="lazy" width="800" height="450" src="editorial/'+t.thumbnail+'" alt="'+e(t.title+' · '+t.description)+'">';
+ return '<a class="card" id="goto-'+t.id+'" href="#'+section+'/'+t.id+'"><div class="plate'+(is?'':' editorial')+'" aria-hidden="true">'+figure+'</div><div><div class="tile"><small>'+String(items.indexOf(t)+1).padStart(2,'0')+' / '+(t.job||(is?'单图':names[section]))+'</small><b>'+e(t.name||t.title)+'</b><i aria-hidden="true">↗</i></div><p>'+e(t.ask||t.task)+'</p></div></a>';
+ }).join(''));
+}
+function download(filename,data,mime){
+ const href=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'}));
+ const a=document.createElement('a');a.href=href;a.download=filename;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(href),5000);
+}
+const th=(t,spec)=>{
+ if(t.set==='flow')return [t.headers[0],...spec.rows.map(r=>'到'+r[0])];
+ if(t.set==='sales')return ['分项','上期数量','上期均价（'+spec.unit+'）','本期数量','本期均价（'+spec.unit+'）'];
+ if(t.set==='pairbase')return ['参数','基准（数量 / 每单位价格）'];
+ return t.headers;
+};
+function exact(t,spec){
+ const columns=th(t,spec);
+ return '<h3>原始数据 · '+e(spec.unit)+'</h3><div class="scroller" tabindex="0"><table><thead><tr>'+columns.map(h=>'<th scope="col">'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+spec.rows.map(r=>'<tr>'+r.map(v=>'<td>'+e(v===null?'未观察':v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function exported(t,spec,svg){
+ return '<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><title>'+e(spec.title)+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:840px;color:#183844;font:16px/1.6 sans-serif;margin:1em auto;padding:0 10px}svg{width:100%;height:auto}.scroller{overflow:auto}table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:7px 10px;white-space:nowrap;border-bottom:1px solid #ccd6d8}td:first-child,th:first-child{text-align:left}h3{font-size:18px}</style><main>'+svg+'<p>'+e(t.hint)+'</p>'+exact(t,spec)+'</main></html>';
+}
+function editor(t){
+ const links='<a href="https://github.com/jigongxian900-dotcom/jee-charts-skill/tree/main/examples/template-library">用法 ↗</a>';
+ html('#detail',back(t.id,links)+'<div class="editor"><div class="introbox"><figure id="show" class="show"></figure><div class="actions"><button class="dark" id="saveSvg">下载 SVG</button><button id="savePage">下载 HTML</button><button id="saveSpec">保存 JSON</button><button id="blank">空白表头</button></div><p id="read" class="note"></p></div><div class="editbox"><div class="eyebrow">'+t.job+' / '+t.id+'</div><h2 tabindex="-1">'+e(t.ask)+'</h2><p class="note">'+e(t.hint)+'</p><div id="modebar" class="row"><button id="a">样例 A</button><button id="b">样例 B</button><button id="upload">导入 JSON</button><input type="file" id="open" accept=".json,application/json" hidden></div><form id="change" autocomplete="off" spellcheck="false"><div class="row"><label class="field">标题<input id="heading" required maxlength="32"></label><label class="field">单位<input id="unit" required maxlength="8"></label></div><label class="field">数据来源与时间<input id="source" required maxlength="75"></label><label class="field">表格数据 <span class="note">· '+(t.n===t.m?t.n:t.n+'–'+t.m)+' 行，不含表头</span><textarea id="values" required rows="'+Math.min(7,Math.max(2,sample(t.id).rows.length))+'" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea></label><div class="note" id="fields">'+(new Set(t.sig).size===1?t.headers.map(e).join(' ／ ')+'（均为'+kinds[t.sig[0]]+'）':t.headers.map((h,i)=>'<span>'+e(h)+' · '+kinds[t.sig[i]]+'</span>').join('　'))+'</div><div class="error" id="error" role="alert"></div><div class="actions"><button class="dark" type="submit">更新图表 ↗</button><span class="note">粘贴数据后更新。离开页面前请先保存。</span></div></form><div id="status" class="note" role="status"></div></div><section class="tablebox" id="sourceTable"></section></div>');
+ const fail=err=>{$('#error').textContent=err.message;$('#status').textContent='';busy(true)};
+ const busy=dirty=>{for(const sel of ['#saveSvg','#savePage','#saveSpec']){const b=$(sel);b.disabled=dirty;b.setAttribute('aria-disabled',String(dirty))}
+ if(dirty)$('#read').textContent='图与下方原始数据仍为上一次结果。请更新后再导出。'};
+ function paint(spec,idx=-1){
+  if(spec?.id!==t.id)throw Error('请导入 '+t.id+' 模板自己的 JSON。');
+  const {svg,summary}=draw(spec,true);
+  const clean={id:t.id,title:spec.title.trim(),unit:spec.unit.trim(),source:spec.source.trim(),rows:spec.rows};
+  html('#show',svg);
+  html('#sourceTable',exact(t,clean));
+  $('#read').textContent=summary+'。'+(t.id==='store-transition'?' 上期达标 = 连续达标 + 跌出；本期达标 = 连续达标 + 新达标。':'');
+  $('#heading').value=clean.title;$('#unit').value=clean.unit;$('#source').value=clean.source;
+  $('#values').value=clean.rows.map(r=>r.map(v=>v===null?'null':v).join('\t')).join('\n');
+  $('#error').textContent='';
+  $('#status').textContent=idx===-1?'已更新 · '+clean.rows.length+' 行。':'';
+  $('#a').classList.toggle('active',idx===0);$('#b').classList.toggle('active',idx===1);
+  $('#a').setAttribute('aria-pressed',String(idx===0));$('#b').setAttribute('aria-pressed',String(idx===1));
+  busy(false);
+  $('#saveSvg').onclick=()=>download(t.id+'.svg',svg,'image/svg+xml');
+  $('#savePage').onclick=()=>download(t.id+'.html',exported(t,clean,svg),'text/html');
+  $('#saveSpec').onclick=()=>download(t.id+'.json',JSON.stringify(clean,null,2)+'\n','application/json');
+ }
+ $('#a').onclick=()=>paint(sample(t.id,0),0);$('#b').onclick=()=>paint(sample(t.id,1),1);
+ $('#blank').onclick=()=>download(t.id+'.tsv','\ufeff'+t.headers.join('\t')+'\r\n','text/tab-separated-values');
+ $('#upload').onclick=()=>$('#open').click();
+ $('#open').onchange=async ev=>{
+  const file=ev.target.files[0];ev.target.value='';if(!file)return;
+  try{
+   if(file.size>1000000)throw Error('请选择小于 1 MB 的 JSON 文件。');
+   const data=await file.text();if(!ev.target.isConnected)return;
+   paint(JSON.parse(data.replace(/^\ufeff/,'')));
+  }catch(err){if(ev.target.isConnected)fail(err instanceof SyntaxError?Error('文件不是有效的 JSON。'):err)}
+ };
+ $('#change').oninput=()=>{busy(true);$('#status').textContent='';$('#error').textContent=''};
+ $('#change').onsubmit=event=>{
+  event.preventDefault();
+  try{
+   const lines=$('#values').value.replace(/\r/g,'').replace(/\n+$/,'').split('\n');
+   if(lines[0].replace(/^\ufeff/,'')===t.headers.join('\t'))lines.shift();
+   const rows=lines.map((line,i)=>line.split('\t').map((x,j)=>{
+    const value=x.trim();
+    if(t.sig[j]==='s')return value;
+    if(t.sig[j]==='o'&&(value==='null'||!value))return null;
+    if(!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value))throw Error('第 '+(i+1)+' 行第 '+(j+1)+' 列需要数字，请去掉百分号和千分位符。');
+    return Number(value);
+   }));
+   paint({id:t.id,title:$('#heading').value.trim(),unit:$('#unit').value.trim(),source:$('#source').value.trim(),rows});
+   if(innerWidth<=760)$('#show').scrollIntoView();
+  }catch(err){fail(err)}
+ };
+ paint(sample(t.id),0);
+}
+function back(id,link){
+ return '<nav class="go"><a href="#'+section+'">← 返回'+names[section]+'</a><span>/  '+id+'</span>'+link+'</nav>';
+}
+function book(t){
+ const base='editorial/';
+ html('#detail',back(t.id,'<a href="https://github.com/jigongxian900-dotcom/jee-charts-skill/tree/main/examples/editorial-templates">制作说明 ↗</a>')+'<section class="editor"><div><a class="show" style="display:block" href="'+base+t.preview+'"><img src="'+base+t.thumbnail+'" alt="'+e(t.title)+'"></a><div class="actions"><a class="dark" href="'+base+t.preview+'">打开完整'+names[section]+' ↗</a><a href="'+base+t.spec+'" download>下载 JSON 样例</a><a href="'+base+t.preview+'" download>下载 HTML</a></div></div><div><div class="eyebrow">'+e(t.description)+'</div><h2 tabindex="-1">'+e(t.title)+'</h2><p>'+e(t.task)+'</p><h3 class="sub">要准备的数据</h3><p class="note">'+t.fields.map(e).join('　/　')+'</p><h3>生成自己的版本</h3><p class="note">下载样例 JSON，保留字段结构，替换数据、来源与期间。在仓库根目录运行：</p><pre>node examples/editorial-templates/build.cjs '+t.spec+' '+t.id+'-new.html</pre><p class="note">命令假设新 JSON 已放在仓库根目录。生成后请复核单位、结论和适用范围。</p></div></section>');
+}
+function route(){
+ const [cat,id,preset]=location.hash.slice(1).split('/');
+ const next=Object.hasOwn(all,cat)?cat:'chart';
+ if(section!==next){group='';q='';$('#q').value='';lastY=0;focusId=''}
+ section=next;
+ const t=all[section].find(t=>t.id===id);
+ if(t){
+  if(!$('#library').hidden){lastY=scrollY;focusId=t.id}
+  $('#library').hidden=true;$('#detail').hidden=false;
+  if(section==='chart'){editor(t);if(preset==='b')$('#b').click()}else book(t);
+  document.title=(t.name||t.title)+' · Jee Charts';
+  $('#detail h2').focus({preventScroll:true});
+  scrollTo(0,0);
+ }else{
+  $('#detail').hidden=true;html('#detail','');$('#library').hidden=false;
+  document.title=names[section]+'模板库 · Jee Charts';
+  tabs();refresh();
+  if(last==='detail'&&focusId){$('#goto-'+focusId)?.focus({preventScroll:true});scrollTo(0,lastY)}
+  else scrollTo(0,0);
+ }
+ last=t?'detail':'list';
+}
+$('#q').oninput=()=>{q=$('#q').value;refresh()};
+$('#reset').onclick=()=>{q='';group='';$('#q').value='';tabs();refresh();$('#q').focus()};
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

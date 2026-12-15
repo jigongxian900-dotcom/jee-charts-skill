@@ -1,0 +1,191 @@
+[
+  {
+    "id": "post",
+    "type": "report",
+    "title": "海岛邮路",
+    "description": "分层标准化 · 分清线路效率和订单结构",
+    "task": "各线准点率都涨了，总体为什么会降？按上期件量重算。",
+    "fields": [
+      "线路",
+      "上期准点",
+      "上期总件",
+      "本期准点",
+      "本期总件"
+    ],
+    "preview": "post.html",
+    "spec": "post.json",
+    "thumbnail": "post.png"
+  },
+  {
+    "id": "grove",
+    "type": "report",
+    "title": "山谷果园",
+    "description": "量价分解 · 还原每一笔增减",
+    "task": "果园本期收入的变化，多少来自出货量，多少来自单价？",
+    "fields": [
+      "品种",
+      "上期公斤",
+      "上期元/公斤",
+      "本期公斤",
+      "本期元/公斤"
+    ],
+    "preview": "grove.html",
+    "spec": "grove.json",
+    "thumbnail": "grove.png"
+  },
+  {
+    "id": "tide",
+    "type": "report",
+    "title": "赤潮标尺",
+    "description": "连续阈值 · 在缺测中区分已触发与待核",
+    "task": "哪些采样点的读数连续越线？把缺测可能改变的判断单列。",
+    "fields": [
+      "站名",
+      "从 00 时起逐时藻密度（万细胞/升），缺测填 null",
+      "threshold 严格大于",
+      "run 最低连续小时"
+    ],
+    "preview": "tide.html",
+    "spec": "tide.json",
+    "thumbnail": "tide.png"
+  },
+  {
+    "id": "midnight",
+    "type": "report",
+    "title": "夜读来信",
+    "description": "分群留存 · 辨别尚未成熟的观察窗",
+    "task": "首访后的第几周流失最多？只比较已过完整观察期的批次。",
+    "fields": [
+      "入组周",
+      "首访人数",
+      "第 1 至 5 周连续到馆人数，尚未到期填 null"
+    ],
+    "preview": "midnight.html",
+    "spec": "midnight.json",
+    "thumbnail": "midnight.png"
+  },
+  {
+    "id": "loom",
+    "type": "report",
+    "title": "布样暗房",
+    "description": "批次分布 · 找到被中位数遮住的极端值",
+    "task": "同一色差标准下，哪批布样尾部最不稳定，优先复测哪一批？",
+    "fields": [
+      "批次",
+      "各样本色差 ΔE₀₀",
+      "limit 为上限，等于上限算合格"
+    ],
+    "preview": "loom.html",
+    "spec": "loom.json",
+    "thumbnail": "loom.png"
+  },
+  {
+    "id": "airtime",
+    "type": "report",
+    "title": "海风频率",
+    "description": "交叉迁移 · 同一批听众的流入与流出",
+    "task": "最多听众转向哪个时段？区分净增、转入以及原时段留存。",
+    "fields": [
+      "上月首选时段",
+      "本月各时段人数，列序与行序一致"
+    ],
+    "preview": "airtime.html",
+    "spec": "airtime.json",
+    "thumbnail": "airtime.png"
+  },
+  {
+    "id": "lasttrain",
+    "type": "deck",
+    "title": "末班加座",
+    "description": "按班次分配 · 不能跨车次调剂的空座",
+    "task": "只有一节加挂车厢，挂在哪一班能接走最多候补乘客？",
+    "fields": [
+      "车次",
+      "申请人数",
+      "原座位",
+      "extra 加挂席位"
+    ],
+    "preview": "lasttrain.html",
+    "spec": "lasttrain.json",
+    "thumbnail": "lasttrain.png"
+  },
+  {
+    "id": "press",
+    "type": "deck",
+    "title": "印厂停机",
+    "description": "损失排序 · 比较频次与累计停机时长",
+    "task": "先排查哪一类故障？拿掉各自最长的一次后，顺序会不会变？",
+    "fields": [
+      "原因",
+      "每次停机时长（分钟），不重叠"
+    ],
+    "preview": "press.html",
+    "spec": "press.json",
+    "thumbnail": "press.png"
+  },
+  {
+    "id": "kiln",
+    "type": "deck",
+    "title": "窑火试制",
+    "description": "约束筛选 · 在交付底线之上比较有效成本",
+    "task": "交货数量不能打折。哪套工艺交够合格件，而且单件成本最低？",
+    "fields": [
+      "工艺",
+      "投坯",
+      "合格",
+      "批次总成本（元）",
+      "minimum 最少合格件"
+    ],
+    "preview": "kiln.html",
+    "spec": "kiln.json",
+    "thumbnail": "kiln.png"
+  },
+  {
+    "id": "observatory",
+    "type": "deck",
+    "title": "群星排班",
+    "description": "区间排程 · 解出互不重叠的优先组合",
+    "task": "一台望远镜如何安排固定窗口，让整夜观测积分最高？",
+    "fields": [
+      "项目",
+      "起点",
+      "终点（自 18:00 起的整小时）",
+      "任务积分"
+    ],
+    "preview": "observatory.html",
+    "spec": "observatory.json",
+    "thumbnail": "observatory.png"
+  },
+  {
+    "id": "reserve",
+    "type": "deck",
+    "title": "开幕之前",
+    "description": "逐期现金测算 · 定位最低余额与最小补足额",
+    "task": "展期收支能否守住备用金底线？延期到账一周会有多大缺口？",
+    "fields": [
+      "周次",
+      "当周到账",
+      "当周付出",
+      "opening 期初现金",
+      "floor 备用金底线（均为万元）"
+    ],
+    "preview": "reserve.html",
+    "spec": "reserve.json",
+    "thumbnail": "reserve.png"
+  },
+  {
+    "id": "bookshop",
+    "type": "deck",
+    "title": "书店入会",
+    "description": "连续漏斗 · 从流失人数到转化敏感度",
+    "task": "在哪个环节改进最有价值？把各环节转化率逐一提升同样的百分点。",
+    "fields": [
+      "步骤",
+      "本期到达人数（同一批人）",
+      "lift 单步测试增量，单位为百分点"
+    ],
+    "preview": "bookshop.html",
+    "spec": "bookshop.json",
+    "thumbnail": "bookshop.png"
+  }
+]

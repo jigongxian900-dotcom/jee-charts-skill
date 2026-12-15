@@ -1,6 +1,6 @@
 # Jee Charts
 
-**[见数 · 六个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)
+**[见数 · 六个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[换数模板库](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)
 
 **剧场还剩 48 张票，能卖给 24 对观众吗？**
 
@@ -9,6 +9,17 @@
 最多 **10 对**，其中 6 对得坐最后一排。把同行人数换成 4，整场只够坐 3 组。[换个场次试试 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [核对原始座位](docs/portfolio/data/seats.json)
 
 Jee Charts 是给 AI 助手用的数据可视化技能。它可以把数据做成交互单图、连续报告或 16:9 演示。六个现场都用原创模拟数据，点图直接操作，也可以下载单文件 HTML 离线打开。
+
+## 换一组数据，判断还成立吗？
+
+[66 个单图模板](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart)　 [6 篇连续报告](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report)　 [6 套 HTML 演示](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck)
+
+| 达标进出账 · 单图 | 赤潮标尺 · 报告 | 群星排班 · 演示 |
+| --- | --- | --- |
+| [![100 家同店：13 家新达标，17 家跌出](docs/templates/transition.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [![用颜色与缺测标记判断连续越线](docs/templates/editorial/tide.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [![同一晚的可用观测时间窗](docs/templates/editorial/observatory.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
+| [达标净减 4 家，实际换了多少家？](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [空白读数会改变预警吗？](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [只挑最高分，会错过什么组合？](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
+
+单图能直接粘贴表格，换数后导出 SVG、HTML 和 JSON。连续报告与演示采用各自的编排脚本，替换 JSON 后在本地生成。[单图字段与使用说明](examples/template-library/README.md) · [报告与演示重建方法](examples/editorial-templates/README.md)
 
 ## 选一个问题，动手改条件
 

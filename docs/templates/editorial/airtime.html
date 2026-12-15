@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海风频率 · 固定听众 · 七月与八月 | Jee Charts</title><style>*{box-sizing:border-box}
+body{--paper:#faf8ef;--ink:#142e46;--a:#006b83;--b:#c4482e;--c:#8eb7c1;--line:color-mix(in srgb,var(--ink) 18%,transparent);--dim:color-mix(in srgb,var(--ink) 76%,var(--paper));--type:Georgia,'Songti SC','Source Han Serif SC','Noto Serif CJK SC','STSong','SimSun',serif;--sans:Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body[data-id=grove]{--paper:#fbf3df;--ink:#283725;--a:#227151;--b:#b93c1b;--c:#ceab77}
+body[data-id=tide]{--paper:#0b2736;--ink:#f3f7f2;--a:#73dbde;--b:#ff9769;--c:#44758d}
+body[data-id=midnight]{--paper:#191832;--ink:#faf4eb;--a:#ffcc8e;--b:#f998ad;--c:#8587c4}
+body[data-id=loom]{--paper:#f6f3f4;--ink:#2c254c;--a:#5341af;--b:#b2265f;--c:#bcb2dd}
+body[data-id=airtime]{--paper:#f2f0e6;--ink:#31251f;--a:#00695e;--b:#b24424;--c:#dba76a}
+body[data-id=lasttrain]{--paper:#12221e;--ink:#fffede;--a:#d0ed78;--b:#ffa976;--c:#669989}
+body[data-id=press]{--paper:#fffaef;--ink:#211f1d;--a:#bb3515;--b:#344aa2;--c:#b3a494}
+body[data-id=kiln]{--paper:#f5efdf;--ink:#382c27;--a:#016459;--b:#b94926;--c:#c28e6e}
+body[data-id=observatory]{--paper:#0f1832;--ink:#f4f5ff;--a:#8adce2;--b:#ffd79e;--c:#6975ac}
+body[data-id=reserve]{--paper:#edf4f3;--ink:#102a40;--a:#165fa1;--b:#b42b30;--c:#89b7c8}
+body[data-id=bookshop]{--paper:#2b1826;--ink:#fff6e6;--a:#ffbb81;--b:#e9a9c6;--c:#ab7597}
+article{width:min(90vw,1230px);margin:auto}
+header,footer,nav,.meta,.double{display:flex;align-items:center;justify-content:space-between;gap:.8em}
+header,footer,nav,.eyebrow,.meta{font-size:.84em}
+header{padding:1.8em 0 1.2em;border-bottom:2px solid var(--ink)}
+header b,.folio{font:700 1.38em/1.1 var(--type);letter-spacing:-.05em}
+header b i{font:italic 400 1em Georgia,serif}
+header span:last-child,footer span:last-child{text-align:right}
+footer{border-top:1px solid var(--line);padding:1.4em 0;color:var(--dim)}
+section{border-bottom:1px solid var(--line);padding:4.2em 0}
+section:last-child{border:0}
+.story{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.65fr);gap:6%;align-items:center}
+.story>*{min-width:0}
+.eyebrow{display:flex;align-items:center;gap:1em;letter-spacing:.1em;font-weight:700;color:var(--a)}
+.eyebrow em{font:italic 1.55em Georgia,serif;letter-spacing:-.05em}
+h1,h2{font:700 clamp(33px,3vw,46px)/1.23 var(--type);letter-spacing:-.045em;text-wrap:balance;margin:.4em 0}
+h1{font-size:clamp(38px,4vw,60px)}
+p{line-height:1.76;text-wrap:pretty;margin:.82em 0 0}
+.measure{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap;margin:1.65em 0 .6em;color:var(--a)}
+.measure strong{font:normal clamp(54px,6.5vw,96px)/.93 Georgia,var(--type);letter-spacing:-.065em}
+.measure span{font-weight:600;letter-spacing:.02em}
+.measure .word{font:700 clamp(44px,4.8vw,78px)/1.16 var(--type)}
+figure{margin:0}
+figcaption{padding:.72em 0;border-top:1px solid var(--ink);margin-bottom:.8em;font-weight:bold}
+figcaption small,.sub{color:var(--dim);font-size:.84em;font-weight:400}
+figcaption small{display:block;margin-top:.28em}
+.note{font-size:.88em;color:var(--dim);margin-top:.9em}
+.story:nth-child(even){grid-template-columns:minmax(0,1.65fr) minmax(0,1.02fr)}
+.story:nth-child(even) figure{grid-column:1;grid-row:1}
+.wide .intro{display:grid;grid-template-columns:1.7fr 1fr;gap:8%;align-items:center;margin-bottom:2em}
+.wide .measure{margin:0}.wide h2{margin-bottom:0}
+.wide figure{margin:0 2%}
+strong,th{font-weight:700}
+b.hot{color:var(--a)}b.warn{color:var(--b)}
+.row{display:grid;grid-template-columns:minmax(4.3em,max-content) 1fr auto;align-items:center;column-gap:1em}
+.rows{display:grid;grid-template-columns:auto minmax(2.8em,1fr) auto;gap:.78em 1.1em;align-items:center}
+.rows .row{grid-template-columns:subgrid;grid-column:1/-1}
+.val{text-align:right}
+.track{position:relative;height:1.2em;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.track>i,.range>i:not(.dot),.block{position:absolute;display:block;height:100%;top:0}
+.track.signed:before{position:absolute;height:148%;top:-24%;width:1px;background:var(--dim);left:50%;content:""}
+.track>i.pin,.range>i.pin{height:156%;top:-28%;width:2px;transform:translateX(-50%)}
+.stack{display:flex;height:2.8em;gap:0}
+.stack>*{display:block}
+.ramp{flex:1;position:relative}
+.stitch{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.11em;font-size:.88em;align-items:center}
+.stitch span,.stitch b{text-align:center;padding:.64em 0}
+.stitch .gap{color:var(--dim);border:1px dotted var(--line);padding:calc(.64em - 1px) 0}
+.matrix-row{display:grid;grid-template-columns:3.6em 1fr;align-items:center;margin:.12em 0;font-size:1em}
+.photo{display:block;width:100%;height:auto;overflow:visible}
+.unit{font-size:.8em;color:var(--dim)}
+.action{border-left:3px solid var(--a);padding:0 0 0 1.1em;margin-top:2em;max-width:42em}
+.action b{color:var(--a)}
+.band{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1em;margin-top:.7em}
+.band>div{border-top:1px solid var(--line);padding-top:.5em}
+.band b{display:block;color:var(--a);font-size:1.2em}
+.range{height:1.4em;position:relative;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:.54em;height:.54em;display:block}
+.chart>div:not(:last-child){margin-bottom:.55em}
+.deck{margin:auto;display:flex;min-height:100svh;align-items:center;justify-content:center}
+.deck article{width:min(100vw,177.77778svh);aspect-ratio:16/9;display:grid;grid-template-rows:auto 1fr auto;padding:0 5%;font-size:min(1.52vw,2.70svh);margin:auto}
+.deck header{padding:1.36em 0 .8em}
+.deck main{align-self:center}
+.deck section{padding:.84em 0;border:0}
+.deck section h1{font-size:2.36em}
+.deck h2{font-size:2.04em}
+.deck .measure strong{font-size:3.55em}.deck .measure strong.word{font-size:2.9em}
+.deck .story{grid-template-columns:minmax(0,1fr) minmax(0,1.52fr);gap:5.8%}
+.deck .story:nth-child(even){grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}
+.deck p{line-height:1.62}
+.deck nav{border-top:1px solid var(--line);padding:.75em 0 .97em}
+.deck .wide .intro{margin-bottom:1.4em;gap:5%}
+.deck .wide .measure strong{font-size:2.65em}
+.deck .wide .intro p{margin-top:.45em}
+.deck .wide .rows{gap:.5em 1.2em}
+.deck .wide figcaption{margin-bottom:.3em}
+.deck .wide figcaption small{display:inline;margin-left:1.35em}
+.deck .wide .note{margin-top:.64em}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:.4em .92em;cursor:pointer;min-height:2.25em}
+button:hover,button:focus-visible{background:var(--ink);color:var(--paper)}
+button[aria-current=true]{color:var(--paper);background:var(--a);border-color:var(--a)}
+.pager{display:flex;align-items:center;gap:.32em}
+button:disabled{opacity:.42;cursor:default}
+section[hidden]{display:none!important}
+@keyframes settle{from{opacity:.32;transform:translateY(.36em)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){.deck section:not([hidden]) figure{animation:settle .36s both ease-out}}
+@media screen and (max-width:850px) and (orientation:portrait),screen and (max-width:630px),screen and (max-width:890px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){
+ body,.deck,.deck article{font-size:clamp(15px,2.7vw,18px);display:block}
+ .deck article,article{padding:0;margin:auto;width:90vw;aspect-ratio:auto}
+ .deck header,header{padding:1.15em 0 .85em;font-size:.78em}
+ header span:last-child{max-width:53%}
+ .story,.story:nth-child(even),.deck .story,.deck .story:nth-child(even),.wide .intro{display:block}
+ section,.deck section{padding:2.25em 0}
+ .deck section{padding:1.2em 0}
+ .deck .wide .intro,.wide .intro{margin:0}
+ .wide figure,.story figure{margin:1.5em 0 0}
+ .measure,.wide .measure{display:inline-flex;gap:.42em;margin:.7em 0 .1em}
+ .deck .measure strong,.measure strong,.deck .wide .measure strong{font-size:3em}
+ .deck .measure strong.word,.measure .word{font-size:2.45em}
+ .deck section h1,.deck h2,h1,h2{font-size:2.1em;letter-spacing:-.035em;margin:.26em 0}
+ .deck p,p{line-height:1.56;margin-top:.68em}
+ .deck .wide figcaption small{display:block;margin:.28em 0 0}
+ .rows,.deck .wide .rows{gap:.68em .62em}
+ .stitch{font-size:.81em}
+ .matrix-row{grid-template-columns:3.25em 1fr}
+ .band{gap:.5em;font-size:.85em}
+ .deck nav{position:sticky;bottom:0;background:var(--paper);padding:.66em 0;flex-wrap:wrap;font-size:.8em}
+ .deck nav .pager{order:-1;width:100%;justify-content:space-between}
+ .deck nav button{min-height:2.8em;padding:.34em .85em}
+ .deck nav .discreet{display:none}
+ .row .val{max-width:12em;overflow-wrap:anywhere}
+ .double{gap:.38em}
+ .track>i.pin{width:1.5px}
+ .compact{font-size:.88em}
+}
+@media screen and (min-width:890px){
+ .break{display:block}.report .story:first-of-type,.report .wide:first-of-type{min-height:min(49vw,710px)}
+ .report .wide:first-of-type .intro{margin-bottom:1em}
+ .report .wide:first-of-type .rows{font-size:1.12em}
+ .report .wide:first-of-type .track{height:1.56em}
+ .report .wide:first-of-type figure{margin:0}
+ .report[data-id=midnight] .story:first-child{grid-template-columns:minmax(0,1.65fr) minmax(0,1.02fr)}
+ .report[data-id=midnight] .story:first-child figure{grid-row:1;grid-column:1}
+ .report[data-id=midnight] .stitch{font-size:1em}
+ .report[data-id=midnight] .stitch span,.report[data-id=midnight] .stitch b{padding:.84em 0}
+ .report[data-id=tide] .stitch{font-size:.98em}
+ .report[data-id=tide] .stitch b{padding:1.08em 0}
+ .report[data-id=tide] .stitch .gap{padding:calc(1.08em - 1px) 0}
+ .report[data-id=post] .rows{font-size:1.1em;gap:1em 1em}.report[data-id=grove] h1{font-size:clamp(40px,4.4vw,61px)}
+ .report .wide:first-child .measure strong{font-size:clamp(50px,6.5vw,87px)}
+ .report .wide:first-child .measure strong.word{font-size:clamp(42px,4.5vw,72px)}
+ .deck[data-id=press] .story:first-child,.deck[data-id=reserve] .story:first-child{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .deck[data-id=press] .story:first-child figure,.deck[data-id=reserve] .story:first-child figure{grid-column:1;grid-row:1}
+ .deck[data-id=press] .story:first-child .track{height:1.9em}.deck[data-id=lasttrain] .story:first-child .track{height:1.65em}
+ .deck[data-id=press] h1,.deck[data-id=lasttrain] h1{font-family:var(--sans);font-weight:800}
+}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html,body,.deck,.deck article{display:block;min-height:auto}article,.deck article{width:100%;padding:0;margin:auto;font-size:12pt;aspect-ratio:auto}.deck section[hidden]{display:grid!important}.deck section.wide[hidden]{display:block!important}.deck nav{display:none}.deck section{break-after:page;break-inside:avoid;padding:4% 0}.deck section:last-child{break-after:auto}figure,.rows,.action{break-inside:avoid}}
+</style></head>
+<body class="report" data-id="airtime"><article>
+<header><b><i>Jee Charts</i>　海风频率</b><span>固定听众 · 七月与八月</span></header>
+<main ><section class="story" aria-labelledby="topic0" >
+ <div class="intro"><div><div class="eyebrow"><em>01</em> 时段迁移</div><h1 id="topic0">听众换了收听时间</h1></div><div class="measure"><strong class="">34.7%</strong><span>改变了首选时段</span></div><p>跟踪同一批 896 名听众。深夜净增最多，多了 81 人。</p></div>
+ <figure><figcaption>上月首选 → 本月首选<small>带宽代表人数 · 沿原时段着色 · 两端按人数计</small></figcaption><svg role="img" aria-label="两期首选时段的迁移带，原值见下一章" class="photo" viewBox="0 0 520 314"><title>两期首选时段的迁移带，原值见下一章</title><path fill="var(--a)" opacity="0.69" d="M102 7 C260 7 260 7 418 7 v42.754464285714285 C260 49.754464285714285 260 49.754464285714285 102 49.754464285714285Z"><title>清晨→清晨 157 人</title></path><path fill="var(--a)" opacity="0.35" d="M102 49.754464285714285 C260 49.754464285714285 260 81.09821428571428 418 81.09821428571428 v6.535714285714285 C260 87.63392857142856 260 56.29017857142857 102 56.29017857142857Z"><title>清晨→午后 24 人</title></path><path fill="var(--a)" opacity="0.35" d="M102 56.29017857142857 C260 56.29017857142857 260 139.94642857142856 418 139.94642857142856 v3.8124999999999996 C260 143.75892857142856 260 60.10267857142857 102 60.10267857142857Z"><title>清晨→黄昏 14 人</title></path><path fill="var(--a)" opacity="0.35" d="M102 60.10267857142857 C260 60.10267857142857 260 231.47321428571428 418 231.47321428571428 v7.624999999999999 C260 239.09821428571428 260 67.72767857142857 102 67.72767857142857Z"><title>清晨→深夜 28 人</title></path><path fill="var(--c)" opacity="0.35" d="M102 85.72767857142857 C260 85.72767857142857 260 49.754464285714285 418 49.754464285714285 v5.718749999999999 C260 55.473214285714285 260 91.44642857142857 102 91.44642857142857Z"><title>午后→清晨 21 人</title></path><path fill="var(--c)" opacity="0.69" d="M102 91.44642857142857 C260 91.44642857142857 260 87.63392857142856 418 87.63392857142856 v28.32142857142857 C260 115.95535714285712 260 119.76785714285714 102 119.76785714285714Z"><title>午后→午后 104 人</title></path><path fill="var(--c)" opacity="0.35" d="M102 119.76785714285714 C260 119.76785714285714 260 143.75892857142856 418 143.75892857142856 v15.522321428571427 C260 159.28124999999997 260 135.29017857142856 102 135.29017857142856Z"><title>午后→黄昏 57 人</title></path><path fill="var(--c)" opacity="0.35" d="M102 135.29017857142856 C260 135.29017857142856 260 239.09821428571428 418 239.09821428571428 v6.8080357142857135 C260 245.90625 260 142.09821428571428 102 142.09821428571428Z"><title>午后→深夜 25 人</title></path><path fill="var(--b)" opacity="0.35" d="M102 160.09821428571428 C260 160.09821428571428 260 55.473214285714285 418 55.473214285714285 v5.446428571428571 C260 60.919642857142854 260 165.54464285714286 102 165.54464285714286Z"><title>黄昏→清晨 20 人</title></path><path fill="var(--b)" opacity="0.35" d="M102 165.54464285714286 C260 165.54464285714286 260 115.95535714285712 418 115.95535714285712 v3.2678571428571423 C260 119.22321428571426 260 168.8125 102 168.8125Z"><title>黄昏→午后 12 人</title></path><path fill="var(--b)" opacity="0.69" d="M102 168.8125 C260 168.8125 260 159.28124999999997 418 159.28124999999997 v47.92857142857142 C260 207.2098214285714 260 216.74107142857142 102 216.74107142857142Z"><title>黄昏→黄昏 176 人</title></path><path fill="var(--b)" opacity="0.35" d="M102 216.74107142857142 C260 216.74107142857142 260 245.90625 418 245.90625 v18.79017857142857 C260 264.69642857142856 260 235.53125 102 235.53125Z"><title>黄昏→深夜 69 人</title></path><path fill="var(--ink)" opacity="0.35" d="M102 253.53125 C260 253.53125 260 60.919642857142854 418 60.919642857142854 v2.1785714285714284 C260 63.098214285714285 260 255.70982142857142 102 255.70982142857142Z"><title>深夜→清晨 8 人</title></path><path fill="var(--ink)" opacity="0.35" d="M102 255.70982142857142 C260 255.70982142857142 260 119.22321428571426 418 119.22321428571426 v2.7232142857142856 C260 121.94642857142856 260 258.4330357142857 102 258.4330357142857Z"><title>深夜→午后 10 人</title></path><path fill="var(--ink)" opacity="0.35" d="M102 258.4330357142857 C260 258.4330357142857 260 207.2098214285714 418 207.2098214285714 v6.263392857142857 C260 213.47321428571425 260 264.69642857142856 102 264.69642857142856Z"><title>深夜→黄昏 23 人</title></path><path fill="var(--ink)" opacity="0.69" d="M102 264.69642857142856 C260 264.69642857142856 260 264.69642857142856 418 264.69642857142856 v40.30357142857142 C260 305 260 305 102 305Z"><title>深夜→深夜 148 人</title></path><rect x="94" y="7" width="8" height="60.72767857142857" fill="var(--a)"/><text font-size="19" font-weight="600" fill="var(--ink)" text-anchor="end" x="84" y="43.363839285714285">清晨 223</text><rect x="418" y="7" width="8" height="56.09821428571428" fill="var(--a)"/><text font-size="19" font-weight="600" fill="var(--ink)" text-anchor="start" x="436" y="41.04910714285714">清晨 206</text><rect x="94" y="85.72767857142857" width="8" height="56.37053571428571" fill="var(--c)"/><text font-size="19" font-weight="600" fill="var(--ink)" text-anchor="end" x="84" y="119.91294642857142">午后 207</text><rect x="418" y="81.09821428571428" width="8" height="40.848214285714285" fill="var(--c)"/><text font-size="19" font-weight="600" fill="var(--ink)" text-anchor="start" x="436" y="107.52232142857142">午后 150</text><rect x="94" y="160.09821428571428" width="8" height="75.43303571428571" fill="var(--b)"/><text font-size="19" font-weight="600" fill="var(--ink)" text-anchor="end" x="84" y="203.81473214285714">黄昏 277</text><rect x="418" y="139.94642857142856" width="8" height="73.52678571428571" fill="var(--b)"/><text font-size="19" font-weight="600" fill="var(--ink)" text-anchor="start" x="436" y="182.70982142857142">黄昏 270</text><rect x="94" y="253.53125" width="8" height="51.46874999999999" fill="var(--ink)"/><text font-size="19" font-weight="600" fill="var(--ink)" text-anchor="end" x="84" y="285.265625">深夜 189</text><rect x="418" y="231.47321428571428" width="8" height="73.52678571428571" fill="var(--ink)"/><text font-size="19" font-weight="600" fill="var(--ink)" text-anchor="start" x="436" y="274.2366071428571">深夜 270</text></svg><div class="note">只比较固定样本首选时段，不能据此推断电台整体增长。</div></figure>
+ </section>
+<section class="wide" aria-labelledby="topic1" >
+ <div class="intro"><div><div><div class="eyebrow"><em>02</em> 来去方向</div><h2 id="topic1">看清从哪里来，到哪里去</h2></div><p>对角线上的人保留原来选择，横看就知道原有听众去了哪里，竖看可找出新转入的人来自哪个时段。</p></div><div class="measure"><strong class="word">深夜</strong><span>转入人数最多</span></div></div>
+ <figure><figcaption>每人只计一次 · 单位人<small>行是上月，列是本月 · 深色为未改变</small></figcaption><div class="matrix-row"><b>原选</b><div class="stitch" style="--n:4"><b>清晨</b><b>午后</b><b>黄昏</b><b>深夜</b></div></div><div class="matrix-row"><b>清晨</b><div class="stitch" style="--n:4"><b style="background:color-mix(in srgb,var(--a) 89%,var(--paper));color:var(--paper)">157</b><b style="background:color-mix(in srgb,var(--b) 12.901639344262296%,var(--paper));color:var(--ink)">24</b><b style="background:color-mix(in srgb,var(--b) 10.442622950819672%,var(--paper));color:var(--ink)">14</b><b style="background:color-mix(in srgb,var(--b) 13.885245901639344%,var(--paper));color:var(--ink)">28</b></div></div><div class="matrix-row"><b>午后</b><div class="stitch" style="--n:4"><b style="background:color-mix(in srgb,var(--b) 12.163934426229508%,var(--paper));color:var(--ink)">21</b><b style="background:color-mix(in srgb,var(--a) 89%,var(--paper));color:var(--paper)">104</b><b style="background:color-mix(in srgb,var(--b) 21.01639344262295%,var(--paper));color:var(--ink)">57</b><b style="background:color-mix(in srgb,var(--b) 13.147540983606557%,var(--paper));color:var(--ink)">25</b></div></div><div class="matrix-row"><b>黄昏</b><div class="stitch" style="--n:4"><b style="background:color-mix(in srgb,var(--b) 11.918032786885245%,var(--paper));color:var(--ink)">20</b><b style="background:color-mix(in srgb,var(--b) 9.950819672131148%,var(--paper));color:var(--ink)">12</b><b style="background:color-mix(in srgb,var(--a) 89%,var(--paper));color:var(--paper)">176</b><b style="background:color-mix(in srgb,var(--b) 23.9672131147541%,var(--paper));color:var(--ink)">69</b></div></div><div class="matrix-row"><b>深夜</b><div class="stitch" style="--n:4"><b style="background:color-mix(in srgb,var(--b) 8.967213114754099%,var(--paper));color:var(--ink)">8</b><b style="background:color-mix(in srgb,var(--b) 9.459016393442623%,var(--paper));color:var(--ink)">10</b><b style="background:color-mix(in srgb,var(--b) 12.655737704918032%,var(--paper));color:var(--ink)">23</b><b style="background:color-mix(in srgb,var(--a) 89%,var(--paper));color:var(--paper)">148</b></div></div><div class="note">横向合计对应第一章左侧人数，纵向合计对应右侧人数。</div></figure>
+ </section>
+<section class="story" aria-labelledby="topic2" >
+ <div class="intro"><div><div class="eyebrow"><em>03</em> 此消彼长</div><h2 id="topic2">转入还要扣掉转出</h2></div><div class="measure"><strong class="">78.3%</strong><span>最高原时段留存</span></div><p>深夜的留存率最高。留存用上月人数作分母，净增看转入减转出。</p></div>
+ <figure><figcaption>净变动 · 人<small>左减右增 · 次行依次为转入、转出、留存率</small></figcaption><div class="rows"><div class="row"><div>清晨</div><div class="track signed"><i aria-hidden="true" style="left:39.50617283950617%;width:10.493827160493826%;background:var(--b);"></i></div><div class="val"><b class="warn">−17</b><div class="sub">49 / 66 / 70.4%</div></div></div><div class="row"><div>午后</div><div class="track signed"><i aria-hidden="true" style="left:14.814814814814813%;width:35.18518518518518%;background:var(--b);"></i></div><div class="val"><b class="warn">−57</b><div class="sub">46 / 103 / 50.2%</div></div></div><div class="row"><div>黄昏</div><div class="track signed"><i aria-hidden="true" style="left:45.67901234567901%;width:4.320987654320987%;background:var(--b);"></i></div><div class="val"><b class="warn">−7</b><div class="sub">94 / 101 / 63.5%</div></div></div><div class="row"><div>深夜</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:50%;background:var(--a);"></i></div><div class="val"><b class="">+81</b><div class="sub">122 / 41 / 78.3%</div></div></div></div><div class="note">时段偏好会变化；只凭两期记录不能区分节目影响和日程变化。</div></figure>
+ </section><p class="action"><b>下一步　</b>在转入最多的时段跟踪四周，比较同批听众是否持续收听，再决定是否调整节目档期。</p><br></main>
+<footer><span>来源 · 模拟记录 · 教学示例</span><span>海风频率　/　见数</span></footer></article></body></html>

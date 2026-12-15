@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山谷果园 · 秋收 · 上季与本季 | Jee Charts</title><style>*{box-sizing:border-box}
+body{--paper:#faf8ef;--ink:#142e46;--a:#006b83;--b:#c4482e;--c:#8eb7c1;--line:color-mix(in srgb,var(--ink) 18%,transparent);--dim:color-mix(in srgb,var(--ink) 76%,var(--paper));--type:Georgia,'Songti SC','Source Han Serif SC','Noto Serif CJK SC','STSong','SimSun',serif;--sans:Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body[data-id=grove]{--paper:#fbf3df;--ink:#283725;--a:#227151;--b:#b93c1b;--c:#ceab77}
+body[data-id=tide]{--paper:#0b2736;--ink:#f3f7f2;--a:#73dbde;--b:#ff9769;--c:#44758d}
+body[data-id=midnight]{--paper:#191832;--ink:#faf4eb;--a:#ffcc8e;--b:#f998ad;--c:#8587c4}
+body[data-id=loom]{--paper:#f6f3f4;--ink:#2c254c;--a:#5341af;--b:#b2265f;--c:#bcb2dd}
+body[data-id=airtime]{--paper:#f2f0e6;--ink:#31251f;--a:#00695e;--b:#b24424;--c:#dba76a}
+body[data-id=lasttrain]{--paper:#12221e;--ink:#fffede;--a:#d0ed78;--b:#ffa976;--c:#669989}
+body[data-id=press]{--paper:#fffaef;--ink:#211f1d;--a:#bb3515;--b:#344aa2;--c:#b3a494}
+body[data-id=kiln]{--paper:#f5efdf;--ink:#382c27;--a:#016459;--b:#b94926;--c:#c28e6e}
+body[data-id=observatory]{--paper:#0f1832;--ink:#f4f5ff;--a:#8adce2;--b:#ffd79e;--c:#6975ac}
+body[data-id=reserve]{--paper:#edf4f3;--ink:#102a40;--a:#165fa1;--b:#b42b30;--c:#89b7c8}
+body[data-id=bookshop]{--paper:#2b1826;--ink:#fff6e6;--a:#ffbb81;--b:#e9a9c6;--c:#ab7597}
+article{width:min(90vw,1230px);margin:auto}
+header,footer,nav,.meta,.double{display:flex;align-items:center;justify-content:space-between;gap:.8em}
+header,footer,nav,.eyebrow,.meta{font-size:.84em}
+header{padding:1.8em 0 1.2em;border-bottom:2px solid var(--ink)}
+header b,.folio{font:700 1.38em/1.1 var(--type);letter-spacing:-.05em}
+header b i{font:italic 400 1em Georgia,serif}
+header span:last-child,footer span:last-child{text-align:right}
+footer{border-top:1px solid var(--line);padding:1.4em 0;color:var(--dim)}
+section{border-bottom:1px solid var(--line);padding:4.2em 0}
+section:last-child{border:0}
+.story{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.65fr);gap:6%;align-items:center}
+.story>*{min-width:0}
+.eyebrow{display:flex;align-items:center;gap:1em;letter-spacing:.1em;font-weight:700;color:var(--a)}
+.eyebrow em{font:italic 1.55em Georgia,serif;letter-spacing:-.05em}
+h1,h2{font:700 clamp(33px,3vw,46px)/1.23 var(--type);letter-spacing:-.045em;text-wrap:balance;margin:.4em 0}
+h1{font-size:clamp(38px,4vw,60px)}
+p{line-height:1.76;text-wrap:pretty;margin:.82em 0 0}
+.measure{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap;margin:1.65em 0 .6em;color:var(--a)}
+.measure strong{font:normal clamp(54px,6.5vw,96px)/.93 Georgia,var(--type);letter-spacing:-.065em}
+.measure span{font-weight:600;letter-spacing:.02em}
+.measure .word{font:700 clamp(44px,4.8vw,78px)/1.16 var(--type)}
+figure{margin:0}
+figcaption{padding:.72em 0;border-top:1px solid var(--ink);margin-bottom:.8em;font-weight:bold}
+figcaption small,.sub{color:var(--dim);font-size:.84em;font-weight:400}
+figcaption small{display:block;margin-top:.28em}
+.note{font-size:.88em;color:var(--dim);margin-top:.9em}
+.story:nth-child(even){grid-template-columns:minmax(0,1.65fr) minmax(0,1.02fr)}
+.story:nth-child(even) figure{grid-column:1;grid-row:1}
+.wide .intro{display:grid;grid-template-columns:1.7fr 1fr;gap:8%;align-items:center;margin-bottom:2em}
+.wide .measure{margin:0}.wide h2{margin-bottom:0}
+.wide figure{margin:0 2%}
+strong,th{font-weight:700}
+b.hot{color:var(--a)}b.warn{color:var(--b)}
+.row{display:grid;grid-template-columns:minmax(4.3em,max-content) 1fr auto;align-items:center;column-gap:1em}
+.rows{display:grid;grid-template-columns:auto minmax(2.8em,1fr) auto;gap:.78em 1.1em;align-items:center}
+.rows .row{grid-template-columns:subgrid;grid-column:1/-1}
+.val{text-align:right}
+.track{position:relative;height:1.2em;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.track>i,.range>i:not(.dot),.block{position:absolute;display:block;height:100%;top:0}
+.track.signed:before{position:absolute;height:148%;top:-24%;width:1px;background:var(--dim);left:50%;content:""}
+.track>i.pin,.range>i.pin{height:156%;top:-28%;width:2px;transform:translateX(-50%)}
+.stack{display:flex;height:2.8em;gap:0}
+.stack>*{display:block}
+.ramp{flex:1;position:relative}
+.stitch{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.11em;font-size:.88em;align-items:center}
+.stitch span,.stitch b{text-align:center;padding:.64em 0}
+.stitch .gap{color:var(--dim);border:1px dotted var(--line);padding:calc(.64em - 1px) 0}
+.matrix-row{display:grid;grid-template-columns:3.6em 1fr;align-items:center;margin:.12em 0;font-size:1em}
+.photo{display:block;width:100%;height:auto;overflow:visible}
+.unit{font-size:.8em;color:var(--dim)}
+.action{border-left:3px solid var(--a);padding:0 0 0 1.1em;margin-top:2em;max-width:42em}
+.action b{color:var(--a)}
+.band{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1em;margin-top:.7em}
+.band>div{border-top:1px solid var(--line);padding-top:.5em}
+.band b{display:block;color:var(--a);font-size:1.2em}
+.range{height:1.4em;position:relative;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:.54em;height:.54em;display:block}
+.chart>div:not(:last-child){margin-bottom:.55em}
+.deck{margin:auto;display:flex;min-height:100svh;align-items:center;justify-content:center}
+.deck article{width:min(100vw,177.77778svh);aspect-ratio:16/9;display:grid;grid-template-rows:auto 1fr auto;padding:0 5%;font-size:min(1.52vw,2.70svh);margin:auto}
+.deck header{padding:1.36em 0 .8em}
+.deck main{align-self:center}
+.deck section{padding:.84em 0;border:0}
+.deck section h1{font-size:2.36em}
+.deck h2{font-size:2.04em}
+.deck .measure strong{font-size:3.55em}.deck .measure strong.word{font-size:2.9em}
+.deck .story{grid-template-columns:minmax(0,1fr) minmax(0,1.52fr);gap:5.8%}
+.deck .story:nth-child(even){grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)}
+.deck p{line-height:1.62}
+.deck nav{border-top:1px solid var(--line);padding:.75em 0 .97em}
+.deck .wide .intro{margin-bottom:1.4em;gap:5%}
+.deck .wide .measure strong{font-size:2.65em}
+.deck .wide .intro p{margin-top:.45em}
+.deck .wide .rows{gap:.5em 1.2em}
+.deck .wide figcaption{margin-bottom:.3em}
+.deck .wide figcaption small{display:inline;margin-left:1.35em}
+.deck .wide .note{margin-top:.64em}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:.4em .92em;cursor:pointer;min-height:2.25em}
+button:hover,button:focus-visible{background:var(--ink);color:var(--paper)}
+button[aria-current=true]{color:var(--paper);background:var(--a);border-color:var(--a)}
+.pager{display:flex;align-items:center;gap:.32em}
+button:disabled{opacity:.42;cursor:default}
+section[hidden]{display:none!important}
+@keyframes settle{from{opacity:.32;transform:translateY(.36em)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:no-preference){.deck section:not([hidden]) figure{animation:settle .36s both ease-out}}
+@media screen and (max-width:850px) and (orientation:portrait),screen and (max-width:630px),screen and (max-width:890px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:4/3){
+ body,.deck,.deck article{font-size:clamp(15px,2.7vw,18px);display:block}
+ .deck article,article{padding:0;margin:auto;width:90vw;aspect-ratio:auto}
+ .deck header,header{padding:1.15em 0 .85em;font-size:.78em}
+ header span:last-child{max-width:53%}
+ .story,.story:nth-child(even),.deck .story,.deck .story:nth-child(even),.wide .intro{display:block}
+ section,.deck section{padding:2.25em 0}
+ .deck section{padding:1.2em 0}
+ .deck .wide .intro,.wide .intro{margin:0}
+ .wide figure,.story figure{margin:1.5em 0 0}
+ .measure,.wide .measure{display:inline-flex;gap:.42em;margin:.7em 0 .1em}
+ .deck .measure strong,.measure strong,.deck .wide .measure strong{font-size:3em}
+ .deck .measure strong.word,.measure .word{font-size:2.45em}
+ .deck section h1,.deck h2,h1,h2{font-size:2.1em;letter-spacing:-.035em;margin:.26em 0}
+ .deck p,p{line-height:1.56;margin-top:.68em}
+ .deck .wide figcaption small{display:block;margin:.28em 0 0}
+ .rows,.deck .wide .rows{gap:.68em .62em}
+ .stitch{font-size:.81em}
+ .matrix-row{grid-template-columns:3.25em 1fr}
+ .band{gap:.5em;font-size:.85em}
+ .deck nav{position:sticky;bottom:0;background:var(--paper);padding:.66em 0;flex-wrap:wrap;font-size:.8em}
+ .deck nav .pager{order:-1;width:100%;justify-content:space-between}
+ .deck nav button{min-height:2.8em;padding:.34em .85em}
+ .deck nav .discreet{display:none}
+ .row .val{max-width:12em;overflow-wrap:anywhere}
+ .double{gap:.38em}
+ .track>i.pin{width:1.5px}
+ .compact{font-size:.88em}
+}
+@media screen and (min-width:890px){
+ .break{display:block}.report .story:first-of-type,.report .wide:first-of-type{min-height:min(49vw,710px)}
+ .report .wide:first-of-type .intro{margin-bottom:1em}
+ .report .wide:first-of-type .rows{font-size:1.12em}
+ .report .wide:first-of-type .track{height:1.56em}
+ .report .wide:first-of-type figure{margin:0}
+ .report[data-id=midnight] .story:first-child{grid-template-columns:minmax(0,1.65fr) minmax(0,1.02fr)}
+ .report[data-id=midnight] .story:first-child figure{grid-row:1;grid-column:1}
+ .report[data-id=midnight] .stitch{font-size:1em}
+ .report[data-id=midnight] .stitch span,.report[data-id=midnight] .stitch b{padding:.84em 0}
+ .report[data-id=tide] .stitch{font-size:.98em}
+ .report[data-id=tide] .stitch b{padding:1.08em 0}
+ .report[data-id=tide] .stitch .gap{padding:calc(1.08em - 1px) 0}
+ .report[data-id=post] .rows{font-size:1.1em;gap:1em 1em}.report[data-id=grove] h1{font-size:clamp(40px,4.4vw,61px)}
+ .report .wide:first-child .measure strong{font-size:clamp(50px,6.5vw,87px)}
+ .report .wide:first-child .measure strong.word{font-size:clamp(42px,4.5vw,72px)}
+ .deck[data-id=press] .story:first-child,.deck[data-id=reserve] .story:first-child{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .deck[data-id=press] .story:first-child figure,.deck[data-id=reserve] .story:first-child figure{grid-column:1;grid-row:1}
+ .deck[data-id=press] .story:first-child .track{height:1.9em}.deck[data-id=lasttrain] .story:first-child .track{height:1.65em}
+ .deck[data-id=press] h1,.deck[data-id=lasttrain] h1{font-family:var(--sans);font-weight:800}
+}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html,body,.deck,.deck article{display:block;min-height:auto}article,.deck article{width:100%;padding:0;margin:auto;font-size:12pt;aspect-ratio:auto}.deck section[hidden]{display:grid!important}.deck section.wide[hidden]{display:block!important}.deck nav{display:none}.deck section{break-after:page;break-inside:avoid;padding:4% 0}.deck section:last-child{break-after:auto}figure,.rows,.action{break-inside:avoid}}
+</style></head>
+<body class="report" data-id="grove"><article>
+<header><b><i>Jee Charts</i>　山谷果园</b><span>秋收 · 上季与本季</span></header>
+<main ><section class="wide" aria-labelledby="topic0" >
+ <div class="intro"><div><div><div class="eyebrow"><em>01</em> 出货季报</div><h1 id="topic0">果园增收，量价各占多少？</h1></div><p>本季收入 31,620 元，上季 28,330 元。分解后，出货量项 +1,510 元，单价项 +1,780 元。</p></div><div class="measure"><strong class="">+3,290</strong><span>元 · 收入净变动</span></div></div>
+ <figure><figcaption>出货量和单价，各自贡献了多少？<small>上条为数量项，下条为价格项 · 共用零线 · 元</small></figcaption><div class="rows"><div class="row"><div>蜜柑</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:50%;background:var(--a);top:0%;height:43%"></i><i aria-hidden="true" style="left:36.26373626373626%;width:13.736263736263737%;background:var(--b);top:57%;height:43%"></i></div><div class="val"><b class="hot">+4,550</b> / <b class="warn">−1,250</b></div></div><div class="row"><div>金桔</div><div class="track signed"><i aria-hidden="true" style="left:30.219780219780223%;width:19.78021978021978%;background:var(--a);top:0%;height:43%"></i><i aria-hidden="true" style="left:50%;width:25.71428571428571%;background:var(--b);top:57%;height:43%"></i></div><div class="val"><b class="hot">−1,800</b> / <b class="warn">+2,340</b></div></div><div class="row"><div>柚子</div><div class="track signed"><i aria-hidden="true" style="left:21.978021978021978%;width:28.021978021978022%;background:var(--a);top:0%;height:43%"></i><i aria-hidden="true" style="left:50%;width:6.153846153846154%;background:var(--b);top:57%;height:43%"></i></div><div class="val"><b class="hot">−2,550</b> / <b class="warn">+560</b></div></div><div class="row"><div>脐橙</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:1.5384615384615385%;background:var(--a);top:0%;height:43%"></i><i aria-hidden="true" style="left:42.1978021978022%;width:7.802197802197802%;background:var(--b);top:57%;height:43%"></i></div><div class="val"><b class="hot">+140</b> / <b class="warn">−710</b></div></div><div class="row"><div>青柠</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:12.857142857142856%;background:var(--a);top:0%;height:43%"></i><i aria-hidden="true" style="left:50%;width:9.230769230769232%;background:var(--b);top:57%;height:43%"></i></div><div class="val"><b class="hot">+1,170</b> / <b class="warn">+840</b></div></div></div><div class="note">两项相加等于该品种收入增减。先按品种拆分，再合计。</div></figure>
+ </section>
+<section class="wide" aria-labelledby="topic1" >
+ <div class="intro"><div><div><div class="eyebrow"><em>02</em> 出货明细</div><h2 id="topic1">收入变化最大的品种</h2></div><p>同一品种对照两个出货季。这里用实际成交均价，不用本季末的挂牌价倒算。</p></div><div class="measure"><strong class="word">蜜柑</strong><span>按变动绝对额</span></div></div>
+ <figure><figcaption>公斤数 × 每公斤成交价<small>长度为单品收入 · 上期 → 本期，单位元</small></figcaption><div class="rows"><div class="row"><div>蜜柑</div><div class="track"><i aria-hidden="true" style="left:0%;width:65.625%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:100%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">6,300 → 9,600</b><div class="sub">450×14 → 800×12</div></div></div><div class="row"><div>金桔</div><div class="track"><i aria-hidden="true" style="left:0%;width:68.75%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:74.375%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">6,600 → 7,140</b><div class="sub">660×10 → 510×14</div></div></div><div class="row"><div>柚子</div><div class="track"><i aria-hidden="true" style="left:0%;width:59.166666666666664%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:38.4375%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">5,680 → 3,690</b><div class="sub">710×8 → 410×9</div></div></div><div class="row"><div>脐橙</div><div class="track"><i aria-hidden="true" style="left:0%;width:54.6875%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:48.75%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">5,250 → 4,680</b><div class="sub">350×15 → 360×13</div></div></div><div class="row"><div>青柠</div><div class="track"><i aria-hidden="true" style="left:0%;width:46.875%;background:var(--c);height:40%;"></i><i aria-hidden="true" style="left:0%;width:67.8125%;background:var(--a);top:56%;height:44%;"></i></div><div class="val"><b class="">4,500 → 6,510</b><div class="sub">250×18 → 310×21</div></div></div></div><div class="note">数量变化按两季平均单价计；价格变化按两季平均数量计。量价交互项由双方各分一半。</div></figure>
+ </section>
+<section class="story" aria-labelledby="topic2" >
+ <div class="intro"><div><div class="eyebrow"><em>03</em> 增减对账</div><h2 id="topic2">净额背后的相互抵消</h2></div><div class="measure"><strong class="">8,410</strong><span>元 · 各品种变动绝对额之和</span></div><p>收入增加的品种合计 5,850 元，减少的合计 2,560 元。</p></div>
+ <figure><figcaption>各品种对果园的净贡献<small>中心为零 · 左减右增 · 元</small></figcaption><div class="rows"><div class="row"><div>蜜柑</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:50%;background:var(--a);"></i></div><div class="val"><b class="">+3,300</b></div></div><div class="row"><div>金桔</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:8.181818181818182%;background:var(--a);"></i></div><div class="val"><b class="">+540</b></div></div><div class="row"><div>柚子</div><div class="track signed"><i aria-hidden="true" style="left:19.848484848484848%;width:30.151515151515152%;background:var(--b);"></i></div><div class="val"><b class="warn">−1,990</b></div></div><div class="row"><div>脐橙</div><div class="track signed"><i aria-hidden="true" style="left:41.36363636363637%;width:8.636363636363637%;background:var(--b);"></i></div><div class="val"><b class="warn">−570</b></div></div><div class="row"><div>青柠</div><div class="track signed"><i aria-hidden="true" style="left:50%;width:30.454545454545457%;background:var(--a);"></i></div><div class="val"><b class="">+2,010</b></div></div></div><div class="note">收入不是利润；未计入采摘、包装或冷链成本。</div></figure>
+ </section><p class="action"><b>下一步　</b>按等级和渠道复核成交价。若规格或等级发生变化，先分规格计算，再判断是否有调整报价的空间。</p><br></main>
+<footer><span>来源 · 模拟记录 · 教学示例</span><span>山谷果园　/　见数</span></footer></article></body></html>

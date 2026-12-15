@@ -1,6 +1,6 @@
 # Jee Charts
 
-**[Field Notes · Six original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md)
+**[Field Notes · Six original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[Template library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md)
 
 **48 theatre seats are still available. Can 24 couples sit together?**
 
@@ -9,6 +9,17 @@
 At most **10 couples**, six of them in the back row. For parties of four, only three groups fit. [Change the showtime or party size](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [Seat data](docs/portfolio/data/seats.json)
 
 Jee Charts is a data visualization skill for AI agents. Explore interactive figures, a continuous report and a five-slide HTML presentation. All six works feature original synthetic data. The gallery is in Chinese. Open any image to try the work, or download its single-file HTML from the gallery for offline use.
+
+## Change the data, check the result
+
+[66 chart templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart) · [6 continuous reports](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report) · [6 HTML presentations](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck)
+
+| Store transitions · chart | Coastal readings · report | Night sky · presentation |
+| --- | --- | --- |
+| [![Of 100 matched stores, 13 newly qualified and 17 dropped out](docs/templates/transition.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [![A time-by-station heatmap showing missing readings](docs/templates/editorial/tide.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [![A schedule of observation windows](docs/templates/editorial/observatory.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
+| [A net loss of four hides how many changes?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [Can a missing reading change an alert?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [Is the highest-scoring target worth the time it blocks?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
+
+Paste rows in the browser to recalculate a chart and export SVG, HTML or JSON. Reports and decks use dedicated local Node.js builders with editable JSON. [Chart data contracts](examples/template-library/README.md) · [Report and deck instructions](examples/editorial-templates/README.md)
 
 ## Change the question
 
@@ -84,7 +95,7 @@ To rebuild all 54 curated examples and the hosted gallery, run `node scripts/bui
 
 ## Scope and license
 
-The 54 examples use fixed synthetic datasets. They do not form an arbitrary-JSON renderer for 54 chart types. A separate Python helper supports six generic types: bar, line, stacked, waterfall, box and scatter. Adaptation requires recalculating titles, scales, labels and derived values.
+The older gallery of 54 examples uses fixed synthetic datasets and is separate from the new template library. They do not form an arbitrary-JSON renderer for 54 chart types. A separate Python helper supports six generic types: bar, line, stacked, waterfall, box and scatter. Adaptation requires recalculating titles, scales, labels and derived values.
 
 PPTX guidance requires a separate authoring tool and actual editing checks. The repository does not include a fully native-editable 54-slide deck. The gallery is Chinese-first. This English README does not imply a fully translated chart gallery.
 

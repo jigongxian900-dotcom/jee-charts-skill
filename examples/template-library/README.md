@@ -1,6 +1,6 @@
 # Jee Charts · 换数模板库
 
-[在线选图](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/) · [结构化目录与全部 A/B 输入](../../docs/templates/catalog.json) · [报告与演示制作说明](../editorial-templates/README.md) · [六个独立数据故事](../field-notes/README.md)
+[在线选图](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/) · [结构化目录与全部 A/B 输入](../../docs/templates/catalog.json) · [报告与演示制作说明](../editorial-templates/README.md) · [八个独立数据故事](../field-notes/README.md)
 
 ## 先试一次
 

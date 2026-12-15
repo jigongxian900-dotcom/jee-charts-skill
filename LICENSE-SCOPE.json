@@ -78,13 +78,13 @@
     {
       "path": "README.en.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "fc9854e4ea028c01f554a8a79e39d8c917610fce812bb3cd76d5b64b0ecc9553",
+      "release_sha256": "40a3d0e9258a57d4087633072c97595677fbe10f456ac160443f139dba9ad9a0",
       "legacy_sha256": "ba7eb2a5d822ba39fd244b12b2a2b8b99f8846a9dcdc312941d8b2a792e24eab"
     },
     {
       "path": "README.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "f30db2dc68dc2cdc42811027270f57b6d139df4f6184ea05a3ca0fcf409c1ce9",
+      "release_sha256": "91cb9f92af15970eb66cb6c5bdc2b44015c47c91061db01e2403df137605d138",
       "legacy_sha256": "b4dd66a519a04fe8d987f49e4a8f150aac58ef616a51bf732f573a4796467a37"
     },
     {
@@ -2128,6 +2128,12 @@
       "legacy_sha256": "5e64e2228d7bf3a02f87e0d479d2b6f5524f3c7b38d59db23c7b969ce9b77636"
     },
     {
+      "path": "docs/portfolio/data/edition.json",
+      "status": "new-first-party",
+      "release_sha256": "b9e4cc9434cf6e9c7a625b26290771ae69f43e5b5612addafda0b5709d6f357b",
+      "legacy_sha256": null
+    },
+    {
       "path": "docs/portfolio/data/ferry.json",
       "status": "new-first-party",
       "release_sha256": "21503d69830372657ab9d868b00613afe0800ed06ca62f7755c23e40718ed595",
@@ -2143,6 +2149,12 @@
       "path": "docs/portfolio/data/repair.json",
       "status": "new-first-party",
       "release_sha256": "dbe198a3e31184ef958cedfa9569bb24aea8d3aee1f09b6e93eefbb6c71acb20",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/data/rivers.json",
+      "status": "new-first-party",
+      "release_sha256": "27946eeaf31cd2de5e9360265f035e7c6b3b6398868d030db1ab551557ea2f05",
       "legacy_sha256": null
     },
     {
@@ -2164,6 +2176,12 @@
       "legacy_sha256": null
     },
     {
+      "path": "docs/portfolio/edition.html",
+      "status": "new-first-party",
+      "release_sha256": "464ed4b70aa5eaefb2ff12e7e3981cff66214dc2692f2fd0caa4f4c61d9754af",
+      "legacy_sha256": null
+    },
+    {
       "path": "docs/portfolio/ferry.html",
       "status": "new-first-party",
       "release_sha256": "dc51a8257bbb0009a98059c988cb76fa3ca7bcd56a3d9eb4eb3246ba7105726e",
@@ -2173,6 +2191,24 @@
       "path": "docs/portfolio/flow.html",
       "status": "new-first-party",
       "release_sha256": "6753453af55be05365cc47072d932599c97fb4545429999c99c9ffd1ff9300fc",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/images/edition-2.png",
+      "status": "new-first-party",
+      "release_sha256": "47ce9c324438644129896a0bb24ae3b13117f21e51e541c2ec9cd3e63340c787",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/images/edition-3.png",
+      "status": "new-first-party",
+      "release_sha256": "db1f433ad519ae0d0343602c8489607b38d8380a1272b4d6f9f1f116b5410edb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/images/edition.png",
+      "status": "new-first-party",
+      "release_sha256": "f0cf50597280cd438391e56853b5404f9d8d9b3e4bf1dd8697efe0693e33fae8",
       "legacy_sha256": null
     },
     {
@@ -2218,6 +2254,18 @@
       "legacy_sha256": null
     },
     {
+      "path": "docs/portfolio/images/rivers-2.png",
+      "status": "new-first-party",
+      "release_sha256": "0f0da55206539b7edeb68cc38a50c1a55eae21c3a84f4a7bf59ca8d31bddf4f3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/images/rivers.png",
+      "status": "new-first-party",
+      "release_sha256": "e6338c67646f5c4e5fb674f1d407fcd72cfbcf2d2e2b950f91c310987caa1bea",
+      "legacy_sha256": null
+    },
+    {
       "path": "docs/portfolio/images/seats.png",
       "status": "new-first-party",
       "release_sha256": "caa8f1cf2f6dbaf6f954cc9714c24e0ce53483070aa98f9a7a7967a943c0c25c",
@@ -2238,13 +2286,19 @@
     {
       "path": "docs/portfolio/index.html",
       "status": "new-first-party",
-      "release_sha256": "eab479b30570eb327d6d36077f9f188a3d3e3783b28676b172969e6ce0540cf7",
+      "release_sha256": "9ae78fad1f64079eeb757517cba9a850561db6d59498634952ef489559089c17",
       "legacy_sha256": null
     },
     {
       "path": "docs/portfolio/repair.html",
       "status": "new-first-party",
       "release_sha256": "2c6adf2f143f7c6f0ab1bc5dc5301cb5545f8b93746ae423fb9dbf2f576d70c5",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/rivers.html",
+      "status": "new-first-party",
+      "release_sha256": "5ed1f3260b605f6773b26d981d9de1f44ef7d94390dcc3c4ff96ecc1ca8078bb",
       "legacy_sha256": null
     },
     {
@@ -4866,13 +4920,25 @@
     {
       "path": "examples/field-notes/README.md",
       "status": "new-first-party",
-      "release_sha256": "4595d2250861ddc6c84c14032e40a878864f501fbc2a0e13bdfef746f7a03d01",
+      "release_sha256": "a9bf8aa2fc79a5701ab4f14fe0fe644c8fd88c68bc613892229618c32464c040",
       "legacy_sha256": null
     },
     {
       "path": "examples/field-notes/build.cjs",
       "status": "new-first-party",
-      "release_sha256": "322f6f2c01c8c2ab17f2d113f2d7a8b66b289bc99b9c8f4112b38a116089ddb2",
+      "release_sha256": "20d754e20d280d3c4ad5b73cdc68011eb8788329ef8f6e5ce409883b8db950b3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/field-notes/edition.html",
+      "status": "new-first-party",
+      "release_sha256": "813a66d725b7046c9731342f5c45e49da49c9c35b557c05a5e6cd836ac7f6872",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/field-notes/exhibition-test.cjs",
+      "status": "new-first-party",
+      "release_sha256": "920f0070ab6c4b3b6484f23fce2f85ee2cfbd533bddb4951ad1ac51f7f06c803",
       "legacy_sha256": null
     },
     {
@@ -4884,13 +4950,19 @@
     {
       "path": "examples/field-notes/gallery.html",
       "status": "new-first-party",
-      "release_sha256": "971b80522fbe4c9ffe397017125036087bc1aef5a652c306b35da09fa02e2ba3",
+      "release_sha256": "c44f21e7bd445c1272035e5101d2bf81d9af7c34a9d855fba04b351b0b316f9d",
       "legacy_sha256": null
     },
     {
       "path": "examples/field-notes/previews.cjs",
       "status": "new-first-party",
-      "release_sha256": "b0027842dbf4a5a32e7f1f0fb04943e1aa51f45f33819b7155b278937edbdd38",
+      "release_sha256": "594662d37e533919e09b045081255f3c1346a5536bda50cb4d53605ae873ab10",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/field-notes/rivers.html",
+      "status": "new-first-party",
+      "release_sha256": "08196c4a1fb08eaae2c976533e10a7d55ea71630487225bef33980dd41b1a992",
       "legacy_sha256": null
     },
     {
@@ -6540,7 +6612,7 @@
     {
       "path": "examples/template-library/README.md",
       "status": "new-first-party",
-      "release_sha256": "07fa2b5227d28c97dff3629e9f5411175da84688b5b0f95d8601b6bff4d6ce23",
+      "release_sha256": "fcfc7b5b4ff55ee13ac9b9075b1260c10f0e01d44c5b20f479db3974d5090755",
       "legacy_sha256": null
     },
     {
@@ -8832,5 +8904,6 @@
   ],
   "showcase_refresh": "2026-11-20",
   "portfolio_refresh": "2026-12-15",
-  "templates_refresh": "2026-12-15"
+  "templates_refresh": "2026-12-15",
+  "exhibition_refresh": "2026-12-15"
 }

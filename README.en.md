@@ -1,14 +1,36 @@
 # Jee Charts
 
-**[Field Notes · Six original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[Template library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md)
+**[Field Notes · Eight original data stories ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[Template library](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Install](#install-and-use) · [中文版](README.md)
 
-**48 theatre seats are still available. Can 24 couples sit together?**
+Jee Charts is a data visualization skill for AI agents. Start with a decision and the underlying records. Build an interactive figure, a continuous report or a 16:9 HTML presentation.
 
-[![The Last Row: orange connectors identify ten pairs of seats within the same row and section](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)
+## One print schedule, three different priorities
 
-At most **10 couples**, six of them in the back row. For parties of four, only three groups fit. [Change the showtime or party size](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [Seat data](docs/portfolio/data/seats.json)
+The press has shipped 37,250 copies. The dispatch clerk, the scheduler and the quality team all have the same eight rows of data. Which title should each check first?
 
-Jee Charts is a data visualization skill for AI agents. Explore interactive figures, a continuous report and a five-slide HTML presentation. All six works feature original synthetic data. The gallery is in Chinese. Open any image to try the work, or download its single-file HTML from the gallery for offline use.
+| [Audit shipments ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#volume) | [Schedule reprints ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) | [Review progress ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#rate) |
+| --- | --- | --- |
+| [![Eight stacks of magazines; each division is 500 copies](docs/portfolio/images/edition.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#volume) | [![Shortfalls and surpluses around the order quantity](docs/portfolio/images/edition-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) | [![Order sizes versus completion rates for seven confirmed titles](docs/portfolio/images/edition-3.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#rate) |
+| **潮生 · 12,600 copies**. Check the largest shipment first. | **故道 · 2,100 short**. This one title accounts for 51.9% of unmet orders. | **候鸟 · 40% filled**. Another 800 copies would bring it to the 80% review line. |
+
+For seven confirmed orders, deliveries trail demand by a net 2,950 copies. But the 1,100 extra copies of two titles cannot fill orders for the others. **The press still owes 4,050 copies.** The eighth title, 初雪, counts toward deliveries only: its order has not been confirmed. [Switch views](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [Check the eight records](docs/portfolio/data/edition.json)
+
+One of eight original studies with synthetic data. The exhibits are in Chinese. [Try your own data without installing anything](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) or [install the skill](#install-and-use).
+
+## Find a task
+
+| Task | Question | Explore and verify |
+| --- | --- | --- |
+| **Chart choice** | Which title shipped the most? Which has the largest shortage? | [Change the question](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [Decision atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/decision-atlas/index.html) · [Eight orders](docs/portfolio/data/edition.json) |
+| **Scales** | Can you compare quantities and rates on one scale? | [Replace the data](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet) · [Chart catalog](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [Check variance](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/target-gap) |
+| **Thresholds** | Does a fall of exactly four points count? | [Check the rule](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [Missing readings](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) · [Five varieties](docs/portfolio/data/seeds.json) |
+| **Flows** | The same number met target both months. Who changed? | [Trace transitions](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html) · [Dependencies](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/distribution-and-network/dependencies.html) · [120 stores](docs/portfolio/data/flow.json) |
+| **Reach** | Can one more minute change the best crossing? | [Follow a path](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) · [Regional map](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/geospatial/story.html) · [Toy network](docs/portfolio/data/rivers.json) |
+| **Dashboards** | Which week needs investigation, and why? | [Switch weeks](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/kpi-operations/index.html) · [Operating review](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/operating-story/report.html) · [Chart atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/dashboard-atlas/atlas.html) |
+| **Reports** | Does more revenue justify adding sailings? | [Read three chapters](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [Report templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report) · [Ferry inputs](docs/portfolio/data/ferry.json) |
+| **Briefings** | With 312 jobs open, which should the team tackle first? | [Play five slides](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [Deck templates](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck) · [June ledger](docs/portfolio/data/repair.json) |
+
+[All tasks](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#use) · [Selection guide](docs/catalog.md) · [Machine-readable inventory](assets/chart-inventory.json) · [Try different shapes and download SVG](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-shapes.html)
 
 ## Change the data, check the result
 
@@ -20,6 +42,24 @@ Jee Charts is a data visualization skill for AI agents. Explore interactive figu
 | [A net loss of four hides how many changes?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [Can a missing reading change an alert?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [Is the highest-scoring target worth the time it blocks?](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
 
 Paste rows in the browser to recalculate a chart and export SVG, HTML or JSON. Reports and decks use dedicated local Node.js builders with editable JSON. [Chart data contracts](examples/template-library/README.md) · [Report and deck instructions](examples/editorial-templates/README.md)
+
+**What counts as a template?** The library has 66 single-chart templates, six reports and six presentations. Colors, sample datasets, chapters and slides do not add to the count. The eight full works, the [older atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/) of 54 fixed examples and the chart selection inventory are separate.
+
+## 07 · One extra minute changes the preferred bridge
+
+[![Three candidate bridges, one existing bridge and three libraries connected to 18 east-bank blocks](docs/portfolio/images/rivers.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10)
+
+At [ten minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10), the north bridge adds 495 households, 65 more than the south bridge. Change the limit to [eleven minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) and select C5. Its 92 households just make the cut; the south bridge now leads by 27. At [twelve minutes](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#12), even the old crossing alone serves more households.
+
+This is a **fictional network diagram**, not a basemap or a record of measured walking distances. Find the shortest route to any library using the supplied segment times, then subtract households already covered by the old bridge. Disconnected blocks are marked separately. [Nodes and edges](docs/portfolio/data/rivers.json) · [Calculation and drawing](examples/field-notes/rivers.html) · [A regional map example](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/geospatial/story.html)
+
+## 01 · The last row
+
+**48 theatre seats are still available. Can 24 couples sit together?**
+
+[![The Last Row: orange connectors identify ten pairs of seats within the same row and section](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)
+
+At most **10 couples**, six of them in the back row. For parties of four, only three groups fit. [Change the showtime or party size](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [Seat data](docs/portfolio/data/seats.json)
 
 ## Change the question
 
@@ -41,11 +81,16 @@ Six extra sailings. ¥9,600 more in ticket receipts. Fifteen **fewer** tickets s
 | [![Germination rates, denominators and the inspection threshold](docs/portfolio/images/seeds.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) | [![Intake, completions and the outstanding balance](docs/portfolio/images/repair-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) [![Of 114 overdue items, 86 are waiting on parts](docs/portfolio/images/repair-4.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) |
 | Overall germination improved, but two varieties need a second look. [Inspect the boundary](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [Input](docs/portfolio/data/seeds.json) | Where should repairs begin? [Present in landscape](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [Mobile reader](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) · [Input](docs/portfolio/data/repair.json) |
 
-### How these works were made
+<a id="autonomous-examples"></a>
 
-Release **6.0.0-rc.13.2+public.1**. [Reproduction guide](examples/field-notes/README.md) · [Release notes](PUBLIC-RELEASE.md) · [Earlier work](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/)
+## More work by subject
 
-The same production entry routed all six works. Cases 01–03 use custom, authored encodings for seats, wind and matched cohorts. Cases 04–06 are direct outputs from the native figure, report and presentation builders using new inputs and editorial plans. The screenshots are previews of the running HTML.
+| Question | Examples and methods |
+| --- | --- |
+| Did a request, invoice or unit get counted twice? | [Receivables](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/receivables-reconciliation.html) · [Tenant allocation](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/tenant-unit-allocation.html) · [Civic requests](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/civic-request-overlap.html) · [Regression inputs](examples/regression/README.md) |
+| How do steps, dependencies or states change? | [Diagram atlas](https://jigongxian900-dotcom.github.io/jee-charts-skill/diagram-atlas.html) · [Workflows](https://jigongxian900-dotcom.github.io/jee-charts-skill/workflow-diagrams.html) · [Motion](https://jigongxian900-dotcom.github.io/jee-charts-skill/motion-gallery.html) · [Knowledge diagrams](references/knowledge-visuals.md) |
+| How do I turn source materials into a report? | [Extract evidence](references/start-from-materials.md) · [Annual review](references/annual-review.md) · [Technical report](references/model-technical-report.md) · [Layouts](references/report-layouts.md) |
+| Can my records support the conclusion? | [Operating windows](references/operating-window.md) · [Spatial data](references/geospatial-maps.md) · [Specialist methods](references/specialist-entry-index.md) |
 
 ## Install and use
 
@@ -73,36 +118,67 @@ git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .claude/s
 
 Open an agent session in that project. Invoke `$jee-charts` in Codex or `/jee-charts` in Claude Code. If discovery is unavailable, ask the agent to read the installed `SKILL.md` directly.
 
-```text
-Use jee-charts. Identify which regions missed target.
-Check periods, units, denominators and missing values before choosing the chart.
-Build an offline HTML with source notes, raw table, mobile layout and SVG export.
-Use the ruby palette. A missing target is unknown, not zero.
+### Four prompts to try
+
+Give your agent the linked JSON and one request. Compare the resulting numbers and decisions, not exact pixels.
+
+1. **Chart choice** · [Input](docs/portfolio/data/edition.json): “Use jee-charts to show which title to audit, reprint and review first. Keep the source table available across three interactive views. An unconfirmed order is not zero.”
+2. **Spatial decisions** · [Input](docs/portfolio/data/rivers.json): “Compare the additional households reached by each bridge within 10, 11 and 12 minutes. Show the legs of C5’s shortest route to a library. Use segment times, not straight-line distances, and label the diagram as synthetic.”
+3. **Continuous report** · [Input](docs/portfolio/data/ferry.json): “Build a three-chapter HTML report. Compare all four lines, explain why the White Sand line earned more while selling fewer tickets per sailing, then outline the next test. Put sources next to the charts, with no appendix table.”
+4. **Meeting presentation** · [Input](docs/portfolio/data/repair.json): “Create five 16:9 HTML slides. Reconcile the opening balance, receipts, completions and closing balance. Separate all pending repairs from those older than 30 days. Recommend a priority, and enable keyboard navigation.”
+
+[Usage, updates and troubleshooting](docs/usage.md) · [Skill entry](SKILL.md) · [Review checklist](references/production-gate.md)
+
+## Reproduce an example without an agent
+
+From the skill directory, use Node.js 20+ and fresh output filenames. These examples need only built-in modules.
+
+```sh
+node scripts/first-draft-entry.cjs examples/first-draft/quality.json --inspect
+node scripts/first-draft-entry.cjs examples/first-draft/quality.json out/figure.html
+node scripts/build_editorial_report.cjs examples/operating-story/retail-audit.json out/report.html
+node scripts/build_evidence_deck.cjs examples/briefing/rate-ledger-native.json out/deck.html
 ```
 
-### Run a complete example
+Change `rule.operator` in a copy of the [quality input](examples/first-draft/quality.json) from `greaterThan` to `atLeast`. Machine B fell by exactly one percentage point. The strict rule excludes it; the inclusive one flags it. In the deck, 40/1,000 and 40/999 can both display as 4%, yet the raw counts fall on opposite sides of the decision.
 
-From the skill folder, with Python 3.10+ (standard library only):
+- **Inputs:** establish scope, periods, units, denominators, thresholds and missingness. The renderer reads structured JSON. Reports and decks need an editorial plan. Output HTML can contain source records, so check embedded fields and access rights before sharing.
+- **Outputs:** `ready` means HTML can be rendered. `author` requires a custom design or a specialized path. `review` means check the data or rules; `multiple` means split the deliverables. None is a quality score. An HTML presentation is not an editable PPTX. [Routing guide](references/first-draft-entry.md)
+- **Verification:** run `node examples/field-notes/build.cjs --check` to check all eight works and the gallery. Cases 01–03 and 07–08 use bespoke graphics, calculations and interactions after the skill selects `author`. Cases 04–06 come directly from the figure, report and deck builders. The gallery’s preview controls are part of the website. Browser tests additionally require Playwright and Chromium. [Calculation, narrow-screen and keyboard checks](examples/field-notes/README.md)
+
+### A small Python alternative
+
+Python 3.10+ can validate and build a generic chart using only its standard library:
 
 ```sh
 python scripts/chart_html.py validate examples/representative.json
 python scripts/chart_html.py build examples/representative.json --out sample.html --theme ruby
 ```
 
-On Windows, use `py` if that is your Python launcher. Open `sample.html`. The command also writes `sample.data.json` beside it.
+Open `sample.html`. The helper writes `sample.data.json` beside it. It supports bar, line, stacked, waterfall, box and scatter charts, not arbitrary inputs for every work shown here.
 
-To rebuild all 54 curated examples and the hosted gallery, run `node scripts/build_gallery.js` with Node.js 20+. See [usage, updates and troubleshooting](docs/usage.md).
+## Repository guide
+
+This selected public release **6.0.0-rc.13.2+public.1** contains a subset of the scripts, notes and examples from **6.0.0-rc.13.2**, not a mirror of other installations. Archived examples reflect the versions that produced them. [Release scope](PUBLIC-RELEASE.md) · [Capabilities and limits](references/capability-evidence.md)
+
+| Path | Contents |
+| --- | --- |
+| [SKILL.md](SKILL.md) · [references/](references/) | Agent entry, chart selection and review guides |
+| [scripts/](scripts/) · [examples/first-draft/](examples/first-draft/) | Builders, tests and runnable inputs |
+| [docs/portfolio/](docs/portfolio/) · [examples/field-notes/](examples/field-notes/) | Eight complete exhibits, data, bespoke sources and tests |
+| [docs/templates/](docs/templates/) · [examples/template-library/](examples/template-library/) · [examples/editorial-templates/](examples/editorial-templates/) | Template library and rebuild instructions |
+| [Previous work](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/) · [Earlier studio](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/) | Preserved historical links |
+
+## Jee projects
+
+| Website | Best for | GitHub |
+| --- | --- | --- |
+| [Jee Charts](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/) | Charts, evidence, reports and HTML presentations | [jee-charts-skill](https://github.com/jigongxian900-dotcom/jee-charts-skill) |
+| [Jee PPT](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) | Presentation design, composition and editable reconstruction | [jee-ppt-skill](https://github.com/jigongxian900-dotcom/jee-ppt-skill) |
+| [Jee Brand](https://jigongxian900-dotcom.github.io/jee-brand-skill/) | Visual identity and brand applications | [jee-brand-skill](https://github.com/jigongxian900-dotcom/jee-brand-skill) |
 
 ## Scope and license
 
-The older gallery of 54 examples uses fixed synthetic datasets and is separate from the new template library. They do not form an arbitrary-JSON renderer for 54 chart types. A separate Python helper supports six generic types: bar, line, stacked, waterfall, box and scatter. Adaptation requires recalculating titles, scales, labels and derived values.
+New original additions and changes from v5.3 use [PolyForm Noncommercial 1.0.0](LICENSE); commercial use requires separate permission. [License scope](LICENSE-SCOPE.md) preserves historical MIT grants and distinguishes unchanged, modified and new material. This is source-available, not unrestricted commercial open source. [Commercial use](COMMERCIAL.md) · [Validation](docs/validation.md) · [Contributing](CONTRIBUTING.md)
 
-PPTX guidance requires a separate authoring tool and actual editing checks. The repository does not include a fully native-editable 54-slide deck. The gallery is Chinese-first. This English README does not imply a fully translated chart gallery.
-
-Our operating examples are synthetic. New original additions and changes from v5.3 use [PolyForm Noncommercial](LICENSE); commercial use requires separate permission. [License scope](LICENSE-SCOPE.md) preserves historical MIT grants and distinguishes unchanged, modified and new material. This is source-available, not unrestricted free commercial open source. Linked third-party works retain their own rights.
-
-[Validation](docs/validation.md) · [Capability boundaries](references/capability-evidence.md) · [Contributing](CONTRIBUTING.md)
-
-Inspired by [Lieflat Charts](https://github.com/larashero3-dotcom/lieflat-charts), [Diagram Design](https://github.com/cathrynlavery/diagram-design), [Vivid Figures](https://github.com/yjz211/vivid-illustration-skill) and [Tableau](https://www.tableau.com/data-insights/dashboard-showcase). The repository does not include upstream source or artwork. See [notices](THIRD_PARTY_NOTICES.md).
-
-Useful results deserve real feedback. Star the project to find it again, report a reproducible issue or contribute an original synthetic case. No Star is required to download, try or discuss a license.
+Inspired by [Lieflat Charts](https://github.com/larashero3-dotcom/lieflat-charts), [Diagram Design](https://github.com/cathrynlavery/diagram-design), [Vivid Figures](https://github.com/yjz211/vivid-illustration-skill) and [Tableau](https://www.tableau.com/data-insights/dashboard-showcase). Linked third-party works retain their own rights. See [notices](THIRD_PARTY_NOTICES.md).

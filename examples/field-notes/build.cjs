@@ -3,7 +3,7 @@ const fs=require('node:fs'), path=require('node:path'), assert=require('node:ass
 const {render}=require('../../scripts/first-draft-entry.cjs');
 const out=path.join(__dirname,'../../docs/portfolio');
 const check=process.argv.includes('--check');
-for(const id of ['seats','wind','flow','seeds','ferry','repair']){
+for(const id of ['seats','wind','flow','seeds','ferry','repair','rivers','edition']){
   const input=JSON.parse(fs.readFileSync(path.join(out,'data',id+'.json'),'utf8'));
   const authored=!input.delivery;
   const {route,html}=render(authored?{delivery:'figure',chart:input}:input);

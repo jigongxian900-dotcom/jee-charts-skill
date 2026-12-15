@@ -1,14 +1,36 @@
 # Jee Charts
 
-**[见数 · 六个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[换数模板库](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)
+**[见数 · 八个数据现场 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)**　 **[换数模板库](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/)**　 [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory)　 [安装](#安装与第一次使用)　 [English](README.en.md)
 
-**剧场还剩 48 张票，能卖给 24 对观众吗？**
+Jee Charts 是给 AI 助手用的数据可视化技能。告诉它你要做什么决定，再给数据。交付物可以是一张能追到原数的交互图、一篇连续报告，或一套 16:9 HTML 演示。
 
-[![最后一排：342 个座位逐一排开，橙线连起可同坐的 10 对，另 28 张票无法再配对](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)
+## 同一张排期表，先查哪本刊物？
 
-最多 **10 对**，其中 6 对得坐最后一排。把同行人数换成 4，整场只够坐 3 组。[换个场次试试 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [核对原始座位](docs/portfolio/data/seats.json)
+印厂刚交付 37,250 册。出库员、排印员和质检员拿到同一张表，第一件要做的事却不同。
 
-Jee Charts 是给 AI 助手用的数据可视化技能。它可以把数据做成交互单图、连续报告或 16:9 演示。六个现场都用原创模拟数据，点图直接操作，也可以下载单文件 HTML 离线打开。
+| [抽查交付量 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#volume) | [安排补印 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) | [复核进度 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#rate) |
+| --- | --- | --- |
+| [![按交付量排列的八摞刊物，每格五百册](docs/portfolio/images/edition.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#volume) | [![七种刊物相对订单的短缺及超交](docs/portfolio/images/edition-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) | [![按订单量和完成率定位七种刊物](docs/portfolio/images/edition-3.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#rate) |
+| **《潮生》12,600 册**。出库量最大，先核单。 | **《故道》缺 2,100 册**。一本就占待补量的 51.9%。 | **《候鸟》只交了 40%**。要到 80% 复核线，还差 800 册。 |
+
+七本有订单的刊物，交付比订单合计少 2,950 册。但《潮生》和《风向》多交的 1,100 册不能替别的刊物补缺，**逐刊还得补 4,050 册**。《初雪》的订单待核，只计交付量。[打开交互图](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [核对八行原数](docs/portfolio/data/edition.json)
+
+这是八个原创模拟案例之一。点图可操作，点输入可复算。想用自己的数据，先试[不用安装的换数模板](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b)；需要定制，直接看[安装与第一次使用](#安装与第一次使用)。
+
+## 从你要做的判断出发
+
+| 用途 | 先问一句 | 打开作品、试操作、核对依据 |
+| --- | --- | --- |
+| **按问题选图** | 交付最多、欠交最多，是同一本吗？ | [换个判断](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/edition.html#gap) · [复杂选图](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/decision-atlas/index.html) · [八刊原数](docs/portfolio/data/edition.json) |
+| **图型与量尺** | 计划量和完成率，能否共用一把尺？ | [换一组数据](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/bullet) · [图型目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/catalog.html#inventory) · [核对偏差](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/target-gap) |
+| **阈值与缺测** | 刚好下降 4 个百分点，要不要复查？ | [看复查线](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [缺测处理](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) · [五个品种](docs/portfolio/data/seeds.json) |
+| **状态与路径** | 两个月同样多的达标店，谁进谁出？ | [追踪门店](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/flow.html) · [节点关系](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/distribution-and-network/dependencies.html) · [120 家店](docs/portfolio/data/flow.json) |
+| **空间与覆盖** | 只多给 1 分钟，选桥会反过来吗？ | [走一条路](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11) · [区域地图](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/geospatial/story.html) · [模拟路网](docs/portfolio/data/rivers.json) |
+| **看板与复盘** | 园区用电，先看异常还是拆开原因？ | [切换周次](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/kpi-operations/index.html) · [经营复盘](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/operating-story/report.html) · [同表多图](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/dashboard-atlas/atlas.html) |
+| **连续阅读** | 票款增加了，为什么不能直接加班？ | [读完三章](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/ferry.html) · [换数报告](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report) · [航线数据](docs/portfolio/data/ferry.json) |
+| **演示与交付** | 312 件没修完，会上先讲哪一批？ | [放映五页](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [演示模板](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck) · [查月末数](docs/portfolio/data/repair.json) |
+
+[全部用途](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#use) · [图形选型依据](docs/catalog.md) · [机器可读目录](assets/chart-inventory.json) · [同一组数据换图形、下载 SVG](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-shapes.html)
 
 ## 换一组数据，判断还成立吗？
 
@@ -20,6 +42,24 @@ Jee Charts 是给 AI 助手用的数据可视化技能。它可以把数据做�
 | [达标净减 4 家，实际换了多少家？](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#chart/store-transition/b) | [空白读数会改变预警吗？](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#report/tide) | [只挑最高分，会错过什么组合？](https://jigongxian900-dotcom.github.io/jee-charts-skill/templates/#deck/observatory) |
 
 单图能直接粘贴表格，换数后导出 SVG、HTML 和 JSON。连续报告与演示采用各自的编排脚本，替换 JSON 后在本地生成。[单图字段与使用说明](examples/template-library/README.md) · [报告与演示重建方法](examples/editorial-templates/README.md)
+
+**怎样计数？** 78 套按用途和数据结构分为 66 + 6 + 6。配色、换一组示例数据、报告章节和演示页不重复计算。八个完整作品、[历史图谱](https://jigongxian900-dotcom.github.io/jee-charts-skill/)的 54 个固定数据示例和选图目录都不计入模板数。
+
+## 07　桥的另一岸：多给一分钟，选址就变了
+
+[![三座候选桥、旧桥和三所图书馆，按东岸 18 个街区逐一计算步行时间](docs/portfolio/images/rivers.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10)
+
+[限时 10 分钟](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#10)，北桥新增覆盖 495 户，比南桥多 65 户。[改成 11 分钟](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#11)，点 C5 看分段用时：92 户刚好赶上，南桥反超 27 户。[再给一分钟](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/rivers.html#12)，连原本只走旧桥的覆盖数也变了。
+
+这是**模拟路网示意**。给定每段步行分钟数，计算到任一图书馆的最短时间，扣除只走旧桥就能覆盖的住户。图上距离不表示实地距离，断路单列为未连通。[节点与边](docs/portfolio/data/rivers.json) · [计算与绘图](examples/field-notes/rivers.html) · [区域地图案例](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-library/examples/geospatial/story.html)
+
+## 01　最后一排：空票不等于连座
+
+**剧场还剩 48 张票，能卖给 24 对观众吗？**
+
+[![最后一排：342 个座位逐一排开，橙线连起可同坐的 10 对，另 28 张票无法再配对](docs/portfolio/images/seats.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/)
+
+最多 **10 对**，其中 6 对得坐最后一排。把同行人数换成 4，整场只够坐 3 组。[换个场次试试 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html) · [核对原始座位](docs/portfolio/data/seats.json)
 
 ## 选一个问题，动手改条件
 
@@ -41,16 +81,22 @@ Jee Charts 是给 AI 助手用的数据可视化技能。它可以把数据做�
 | [![五个品种的出芽率和复查阈值](docs/portfolio/images/seeds.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) | [![六月收件、完工与积压的数量核对](docs/portfolio/images/repair-2.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) [![超期 114 件中有 86 件在等零件](docs/portfolio/images/repair-4.png)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) |
 | 总体出芽率上升，薄荷和鼠尾草为什么要复查？[查看边界值](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seeds.html) · [输入](docs/portfolio/data/seeds.json) | 六月末 312 件没修完，先处理哪批？[横屏放映](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/repair.html) · [手机逐页读](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/#repair) · [输入](docs/portfolio/data/repair.json) |
 
-### 作品怎样生成
+<a id="autonomous-examples"></a>
 
-当前公开版 **6.0.0-rc.13.2+public.1**。[六件作品的构建与复核](examples/field-notes/README.md) · [版本说明](PUBLIC-RELEASE.md) · [往期案例](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/)
+## 复杂业务与专题
 
-- **01–03 定制图形**：制作入口判断需要单独设计。剧场座席、风速窗口、同店迁移分别用独立代码绘制，保留输入和交互计算。
-- **04–06 原生输出**：把新数据与内容计划交给同一个入口，直接生成阈值单图、连续报告、HTML 演示。浏览器实拍用于预览，完整作品和数据均可打开。
+| 要解决的问题 | 看案例或制作方法 |
+| --- | --- |
+| 一张单据、一个请求或一套房源被重复计算了吗？ | [应收交叉核对](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/receivables-reconciliation.html) · [租户匹配](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/tenant-unit-allocation.html) · [市政请求与工作量](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/civic-request-overlap.html) · [回归输入](examples/regression/README.md) |
+| 怎样画流程、依赖关系和状态变化？ | [图形图谱](https://jigongxian900-dotcom.github.io/jee-charts-skill/diagram-atlas.html) · [流程](https://jigongxian900-dotcom.github.io/jee-charts-skill/workflow-diagrams.html) · [动效](https://jigongxian900-dotcom.github.io/jee-charts-skill/motion-gallery.html) · [知识图解](references/knowledge-visuals.md) |
+| 有一份材料，如何组织成报告？ | [从材料提取证据](references/start-from-materials.md) · [年度复盘](references/annual-review.md) · [技术报告](references/model-technical-report.md) · [纸面、长文和演示](references/report-layouts.md) |
+| 现有数据够不够支撑判断？ | [经营时间窗](references/operating-window.md) · [地理口径](references/geospatial-maps.md) · [专项入口索引](references/specialist-entry-index.md) |
 
 ## 安装与第一次使用
 
-在项目根目录运行安装命令，再选择你正在用的 Agent。
+**只想看成品？** 打开[最后一排](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/seats.html)，把同行人数从 2 改成 4。想离线看，下载作品页上的单个 HTML，或[下载整个仓库](https://github.com/jigongxian900-dotcom/jee-charts-skill/archive/refs/heads/main.zip)，解压后打开 `docs/portfolio/index.html`。浏览器即可，不需要密钥。
+
+**要让 Agent 制作？** 在项目根目录运行这条命令，再选择使用的 Agent。
 
 ```sh
 npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
@@ -70,37 +116,56 @@ git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .agents/s
 git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .claude/skills/jee-charts
 ```
 
-把数据交给 Agent，在 Codex 中点名 `$jee-charts`，在 Claude Code 中使用 `/jee-charts`。也可以直接把下面的请求和数据一起交给 Agent。
+把数据交给 Agent，在 Codex 中点名 `$jee-charts`，在 Claude Code 中使用 `/jee-charts`。未识别时，指定安装目录中的 `SKILL.md`。
 
-```text
-用 jee-charts 把这份运营数据做成带交互的 16:9 HTML 演示。
-开场回答一个经营问题，两期原值和走势先给全，再拆主要变化。
-最后给出动作和复核时点。
+### 四个可复现的请求
+
+在仓库根目录把对应 JSON 和下列任一条要求交给 Agent。对照原数和判断，版式不必相同。
+
+1. **同题选图** · [输入](docs/portfolio/data/edition.json)：“用 jee-charts 读取 `docs/portfolio/data/edition.json`，分别回答抽查、补印和复核该先看谁。三幅图切换时保留原表；订单待核不能算 0。”
+2. **空间比较** · [输入](docs/portfolio/data/rivers.json)：“用 jee-charts 比较三座桥在 10、11、12 分钟内各自新增多少户。给出 C5 到最近图书馆每段用时。标为示意图，不用直线距离。”
+3. **连续报告** · [输入](docs/portfolio/data/ferry.json)：“用 jee-charts 把这份航线数据做成三章连续 HTML，先比较四条线，再解释白沙线票款与每班售票的反差，最后写下一轮怎样验证。口径随图，不加附表。”
+4. **会议演示** · [输入](docs/portfolio/data/repair.json)：“用 jee-charts 生成五页 16:9 HTML。核对月初、收件、完工和月末数，区分全部待修与超过 30 天的物件，再说先处理谁。支持键盘翻页。”
+
+[使用说明与排错](docs/usage.md) · [技能入口](SKILL.md) · [成品检查](references/production-gate.md)
+
+## 不依赖 Agent，先复现一次
+
+在技能目录使用 Node.js 20+；以下示例只需要内置模块。输出请用新的文件名。
+
+```sh
+node scripts/first-draft-entry.cjs examples/first-draft/quality.json --inspect
+node scripts/first-draft-entry.cjs examples/first-draft/quality.json out/figure.html
+node scripts/build_editorial_report.cjs examples/operating-story/retail-audit.json out/report.html
+node scripts/build_evidence_deck.cjs examples/briefing/rate-ledger-native.json out/deck.html
 ```
 
-[安装、更新和排错](docs/usage.md) · [技能入口](SKILL.md)
+可以把[设备样例](examples/first-draft/quality.json)里的 `rule.operator` 从 `greaterThan` 改为 `atLeast`，另存后重跑。乙机恰好下降 1 个百分点，前者不选，后者要选。演示中的 40/1,000 和 40/999 即使都显示为 4%，按原始计数判断也不同。
 
-## 配置与依赖
+- **输入**：准备好范围、期间、单位、分母、阈值和缺测标记。制作入口读取结构化 JSON；报告和演示还需要编排计划。生成的 HTML 可能内嵌输入，分享前检查隐藏字段及读者权限。
+- **输出**：`ready` 代表能生成 HTML；`author` 需要专门设计或切换制作方法；`review` 先复核数据和规则；`multiple` 需要拆成交付物。以上都不是审美评分。HTML 演示不等于可编辑 PPTX。[入口说明](references/first-draft-entry.md)
+- **作品复核**：运行 `node examples/field-notes/build.cjs --check` 复核八份 HTML 和首页。01–03、07–08 是 `author` 路径下专门编写的图形、交互和算法；04–06 由现役单图、报告和演示脚本直接生成。首页的切图与导览属于展示层。浏览器测试另需 Playwright 和 Chromium。[复算、窄屏与键盘检查](examples/field-notes/README.md)
 
-查看单文件 HTML 用现代浏览器，无需额外配置。制作入口使用 Node.js 或 Python，按所选入口准备。自动比较报告或演示首稿需要 Playwright 和 Chromium，可用 `JEE_BROWSER_PATH` 指定浏览器。可编辑 PPTX 交给原生演示工具制作并保存复核。
+## 仓库里有什么
 
-## 图表与制作索引
+公开版 **6.0.0-rc.13.2+public.1** 收录现役 **6.0.0-rc.13.2** 的部分脚本、说明与案例，不是其他安装环境的逐文件镜像。历史作品仅代表当时的输出。[公开范围](PUBLIC-RELEASE.md) · [能力与限制](references/capability-evidence.md)
 
-| 入口 | 可以找到什么 |
+| 路径 | 内容 |
 | --- | --- |
-| [在线图表目录](https://jigongxian900-dotcom.github.io/jee-charts-skill/) · [选图依据](docs/catalog.md) | KPI、比较、趋势、分布、结构、关系和目标达成 |
-| [图形与动效图谱](https://jigongxian900-dotcom.github.io/jee-charts-skill/diagram-atlas.html) · [交互示例](https://jigongxian900-dotcom.github.io/jee-charts-skill/motion-gallery.html) | 路径、时序、状态、区间和对象连续变换 |
-| [同数据多种图形](https://jigongxian900-dotcom.github.io/jee-charts-skill/chart-shapes.html) | 同一比较关系用不同形态表达，可下载 SVG |
-| [报告与演示版式](references/report-layouts.md) | A4 单页、连续阅读和会议演示的制作入口 |
+| [SKILL.md](SKILL.md) · [references/](references/) | Agent 入口、选图和检查方法 |
+| [scripts/](scripts/) · [examples/first-draft/](examples/first-draft/) | 生成脚本、测试与可运行输入 |
+| [docs/portfolio/](docs/portfolio/) · [examples/field-notes/](examples/field-notes/) | 八个完整作品、数据、定制源码与验证 |
+| [docs/templates/](docs/templates/) · [examples/template-library/](examples/template-library/) · [examples/editorial-templates/](examples/editorial-templates/) | 换数模板与重建方法 |
+| [往期案例](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/) · [早期展厅](https://jigongxian900-dotcom.github.io/jee-charts-skill/studio/) | 保留原链接的历史作品 |
 
-从判断任务、口径和缺失值开始。每张图承载一个需要证据的问题，页面负责把这些问题串起来。动效跟着数据关系走，交互用于切换比较、展开明细和追踪对象。
+## Jee 系列
 
-<a id="autonomous-examples"></a>
-
-## 复杂业务案例
-
-[应收交叉核对](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/receivables-reconciliation.html) · [租户与房源匹配](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/tenant-unit-allocation.html) · [市政请求与工作量](https://jigongxian900-dotcom.github.io/jee-charts-skill/desktop/civic-request-overlap.html) · [六个回归案例及输入](examples/regression/README.md)
+| 作品站 | 适用场景 | GitHub |
+| --- | --- | --- |
+| [Jee Charts](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/) | 选图、验证数据、报告与 HTML 演示 | [jee-charts-skill](https://github.com/jigongxian900-dotcom/jee-charts-skill) |
+| [Jee PPT](https://jigongxian900-dotcom.github.io/jee-ppt-skill/) | 演示设计、版式与可编辑还原 | [jee-ppt-skill](https://github.com/jigongxian900-dotcom/jee-ppt-skill) |
+| [Jee Brand](https://jigongxian900-dotcom.github.io/jee-brand-skill/) | 品牌识别与物料延展 | [jee-brand-skill](https://github.com/jigongxian900-dotcom/jee-brand-skill) |
 
 ## 范围与许可
 
-现行原创新增与修改使用 [PolyForm Noncommercial 1.0.0](LICENSE)，商用另行授权。已有 MIT 授权范围见 [历史授权边界](LICENSE-SCOPE.md)。[商用说明](COMMERCIAL.md) · [贡献指南](CONTRIBUTING.md)
+现行原创新增与修改使用 [PolyForm Noncommercial 1.0.0](LICENSE)，商用另行授权。已有 MIT 授权范围见 [历史授权边界](LICENSE-SCOPE.md)。[商用说明](COMMERCIAL.md) · [第三方来源](THIRD_PARTY_NOTICES.md) · [贡献指南](CONTRIBUTING.md)

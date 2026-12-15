@@ -1,11 +1,11 @@
+<!-- jee-charts-showreel:start -->
 <p>
-<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/">
-  <picture>
-    <source media="(max-width: 640px)" srcset="assets/readme/returns-en-mobile.svg">
-    <img src="assets/readme/returns-en.svg" width="100%" alt="Jee Charts: overall returns fell from 8.61% to 5.00% while all five categories rose. Open the 16-second demo.">
-  </picture>
-</a>
+  <a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/"><img src="docs/showcase/reel/cover.webp" width="100%" alt="Jee Charts: data graphics, interactive analysis, dashboards, reports and live presentations."></a>
 </p>
+
+**[Play the 25-second reel ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/)** · [Try the rush-hour chart ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)
+
+<!-- jee-charts-showreel:end -->
 
 **Jee Charts** turns data into interactive figures, continuous reports and HTML presentations for AI agents.
 

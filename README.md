@@ -1,11 +1,11 @@
+<!-- jee-charts-showreel:start -->
 <p>
-<a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/film/">
-  <picture>
-    <source media="(max-width: 640px)" srcset="assets/readme/returns-zh-mobile.svg">
-    <img src="assets/readme/returns-zh.svg" width="100%" alt="Jee Charts：总体退货率从 8.61% 降到 5.00%，五类均上升。点击打开 16 秒真实演示。">
-  </picture>
-</a>
+  <a href="https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/"><img src="docs/showcase/reel/cover.webp" width="100%" alt="Jee Charts 见数：定制信息图、交互分析、看板、连续报告和动态演示。"></a>
 </p>
+
+**[播放 25 秒作品片 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/)** · [先玩晚高峰图 ↗](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/motion/rhythm.html)
+
+<!-- jee-charts-showreel:end -->
 
 **Jee Charts** 是给 AI 助手用的可视化技能，能做交互图、连续报告和 HTML 演示。
 

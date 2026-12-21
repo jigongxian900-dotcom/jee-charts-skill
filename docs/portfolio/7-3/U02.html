@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>文物修复 · 验收率</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);print-color-adjust:exact;-webkit-print-color-adjust:exact} .sheet{position:relative;width:1440px;height:900px;background:var(--paper);padding:36px 60px 0;break-inside:avoid;break-after:page}.sheet:last-child{break-after:auto} @page{size:1440px 900px;margin:0}h1,h2,h3,p{margin:0} h1{font-size:46px;line-height:1.32;letter-spacing:-1px;margin:23px 0 9px} h2{font-size:23px}h3{font-size:19px} .desk,footer,.flex{display:flex;justify-content:space-between;align-items:center}.desk{height:44px;padding-bottom:15px;border-bottom:2px solid;font-size:17px;font-weight:bold;letter-spacing:1.5px}.tag{display:flex;gap:18px;align-items:center}.tag i{color:var(--hot);font:700 18px Bahnschrift,Arial;letter-spacing:2px}.sub,p{font-size:20px;line-height:1.65}.sub,footer,.muted{color:var(--muted)}footer{position:absolute;left:60px;bottom:24px;width:1320px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}.hot{color:var(--hot)}.big{font-family:Bahnschrift,Arial;font-weight:600}svg{display:block;overflow:visible}button,.file{display:inline-block;position:relative;cursor:pointer;border:1px solid var(--rule);background:transparent;color:inherit;font:600 16px 'Microsoft YaHei';padding:8px 18px;line-height:1.4}button:hover,.file:hover{border-color:var(--ink)}button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}button:focus-visible,.file:focus-within{outline:3px solid var(--hot);outline-offset:3px} .file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style><body><main></main><script id="source" type="application/json">{
+  "title": "文物修复 · 验收率",
+  "question": "两组谁的验收率更高？按两组合并后的类别权重重新比较，说明能否据此分配合同。",
+  "delivery": "单图 HTML，可在实际构成与标准构成间切换",
+  "pages": 1,
+  "brief": "按原表制作中文经营分析。图形直接表达判断、参照与反例，所有结论可沿数据追溯。保留期间、单位、来源、样本、缺失语义和推断边界。设计自主。",
+  "data": {
+    "source": "独立合成数据，仅供测试",
+    "period": "同一季度，每件只验收一次",
+    "fields": [
+      "组",
+      "类别",
+      "件数",
+      "通过"
+    ],
+    "rows": [
+      [
+        "甲",
+        "A",
+        100,
+        95
+      ],
+      [
+        "甲",
+        "B",
+        900,
+        630
+      ],
+      [
+        "乙",
+        "A",
+        800,
+        744
+      ],
+      [
+        "乙",
+        "B",
+        200,
+        136
+      ]
+    ]
+  }
+}
+</script><script>(()=>{const $=s=>document.querySelector(s),raw=JSON.parse($('#source').textContent),D=raw.data,r=D.rows,all=(ar,f)=>ar.map(f).join(''),sum=a=>a.reduce((u,v)=>u+v,0),uniq=a=>[...new Set(a)],num=(n,p=2)=>+n.toFixed(p),fmt=n=>n>0?'+'+n:String(n).replace('-','−'),I='var(--ink)',H='var(--hot)',M='var(--muted)',P='var(--paper)',R='var(--rule)';
+  function head(tag,eng,nav){return `<div class="desk"><div class="tag"><i>${eng}</i>${tag}</div><div>${nav}</div></div>`}
+  function foot(a,b=D.source){return `<footer><div>${a}</div><div>${b}</div></footer>`}
+  let svg=(w,h,title,g)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title>${g}</svg>`,box=(x,y,w,h,c,att='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${att}/>`,dot=(x,y,r,c,att='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${att}/>`,line=(x,y,X,Y,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d||'none'}"/>`,txt=(x,y,t,s=17,c=I,a='middle',w=400,att='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}" ${att}>${t}</text>`,path=(d,c,w=1,fill='none',a='')=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" ${a}/>`;
+  function theme(i,p,h,m,l,extra=''){let st=document.createElement('style');st.textContent=`:root{--ink:${i};--paper:${p};--hot:${h};--muted:${m};--rule:${l}}`+extra;document.head.appendChild(st)}
+
+(function art(){
+theme('#273c33','#f7f3e9','#9d412c','#5e6559','#b7b6a6',`h1{font:700 48px/1.3 "STSong",SimSun;letter-spacing:0}.sheet{background:linear-gradient(135deg,#fbf8ef,#f3eede)}.switch{display:flex;gap:5px}.cap{padding:16px 0 9px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;margin-top:22px}.cap span{font-size:16px;color:var(--muted)} .review{border-top:2px solid;display:grid;grid-template-columns:1.12fr 1fr;padding-top:17px;gap:44px} .review p{font-size:18px;margin-top:8px;line-height:1.65} .seal{border:2px solid var(--hot);color:var(--hot);font-size:18px;letter-spacing:0;padding:2px 5px;margin-right:9px}`)
+let groups=uniq(r.map(d=>d[0])),cats=uniq(r.map(d=>d[1])),tot=sum(r.map(d=>d[2])),pool=cats.map(k=>sum(r.filter(d=>d[1]==k).map(d=>d[2]))),std=pool.map(n=>n/tot)
+let obj=groups.map(name=>{let a=r.filter(d=>d[0]==name),n=sum(a.map(d=>d[2])),pass=sum(a.map(d=>d[3])),actual=a.map(d=>d[2]/n),rates=a.map(d=>d[3]/d[2]);return {name,a,n,pass,rates,w:[actual,std],v:[pass/n*100,sum(rates.map((t,i)=>t*std[i]))*100]}})
+let [a,b]=obj,pct=t=>num(t*100)+'%',delta=i=>num(a.v[i]-b.v[i]),lead=i=>(delta(i)>0?'甲':'乙')+'组高 '+Math.abs(delta(i))+' 个百分点'
+$('main').innerHTML=`<section class="sheet">${head('<span><span class="seal">修复</span>文物验收</span>','馆藏事务','同一季度　/　共 '+tot+' 件　/　每件只验收一次')}<div class="flex"><h1 id="title" aria-live="polite"></h1><div style="margin-top:16px" class="switch"><button data-mode="0">实际构成</button><button data-mode="1">标准构成</button></div></div><div class="sub" id="desc"></div>
+<div class="cap"><h3 id="hint"></h3><span>宽度表示类别占比，高度表示类内通过率　·　深色为通过，浅色为未通过</span></div><div id="plot"></div>
+<div class="review"><div><h3>为什么换位？</h3><p>两组 A 类通过率都比 B 类高 ${num((a.rates[0]-a.rates[1])*100)} 个百分点。乙组 A 类占 ${pct(b.w[0][0])}，甲组只占 ${pct(a.w[0][0])}。分开看，甲组在 A、B 两类中都高 ${num((a.rates[0]-b.rates[0])*100)} 个百分点。</p></div><div><h3>合同分配还要核对什么？</h3><p>仅凭本季验收率不足以定合同。先按拟交付的类别占比重算，再核对同类文物的损伤程度、报价和工期，必要时安排同难度试修。</p></div></div>
+${foot('合并件数作标准权重　·　A 类 '+pool[0]+' / '+tot+' = '+pct(std[0])+'，B 类 '+pool[1]+' / '+tot+' = '+pct(std[1])+'　·　标准率为类内通过率加权值，不代表实际通过件数')}</section>`
+function paint(m){
+document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',m==i))
+$('#title').innerHTML=(m?'统一类别占比，':'按实际件数，')+'<span style="color:'+(m?'#a14731':'#215848')+'">'+lead(m)+'</span>'
+$('#desc').textContent=m?'保留各组类内通过率，统一按 A 类 '+pct(std[0])+'、B 类 '+pct(std[1])+' 计算。按原件数汇总时，'+lead(0)+'。':'两组各验收 '+a.n+' 件。若两组接到相同比例的 A、B 类文物，结果会反过来，'+lead(1)+'。'
+$('#hint').textContent=(m?'按合并占比估算':'本季实际验收')+'　/　深色面积合计即本组通过率'
+let g='',colors=['#a14731','#215848'],bg=['#e4bdad','#acc9ba'];
+obj.forEach((o,j)=>{
+let x=412*j+1,w=372; g+=txt(x,46,o.name+'组',24,colors[j],'start',700)+txt(x+w,47,num(o.v[m])+'%',40,colors[j],'end',700,'font-family="Georgia"');
+let pos=x;
+o.w[m].forEach((k,i)=>{let width=w*k,height=o.rates[i]*200,t=pos+width/2;g+=box(pos,101,width,200,bg[j])+box(pos,301-height,width,height,colors[j])+txt(t,86,pct(k),17,colors[j],'middle',700)+txt(t,225,cats[i],27,'white','middle',700,'font-family="Georgia"');if(i>0)g+=line(pos,101,pos,301,P,2);pos+=width})
+g+=txt(x,336,'原始记录',16,M,'start')+txt(x+230,336,'通过 / 件数',16,M,'end')+txt(x+w,336,'类内通过率',16,M,'end');
+o.a.forEach(([,k,n,p],i)=>{let y=371+i*34;g+=line(x,y-24,x+w,y-24,R)+txt(x,y,k+' 类',18,I,'start',600)+txt(x+230,y,p+' / '+n,19,I,'end')+txt(x+w,y,pct(o.rates[i]),19,colors[j],'end',700)})
+})
+g+=line(822,9,822,410,R)+txt(866,41,'换用同一构成，领先者换位',22,I,'start',700)
+let X=[963,1219],Y=v=>93+(90-v)*12;
+X.forEach((x,i)=>{g+=txt(x,83,i?'标准构成':'实际构成',17,i==m?I:M,'middle',i==m?700:400);if(i==m)g+=line(x-40,92,x+40,92,H,2)})
+obj.forEach((o,j)=>{g+=line(X[0],Y(o.v[0]),X[1],Y(o.v[1]),colors[j],4);X.forEach((x,i)=>{let y=Y(o.v[i]);g+=dot(x,y,i==m?7:5,i==m?colors[j]:P,'stroke="'+colors[j]+'" stroke-width="2"')+txt(x+(i?15:-15),y+6,o.name+' '+num(o.v[i])+'%',17,colors[j],i?'start':'end',700)})})
+g+=txt(866,354,m?'标准率 ＝ A 类率 × 45% ＋ B 类率 × 55%':'实际率 ＝ 全部通过件数 ÷ 全部验收件数',18,I,'start',600)
+g+=txt(866,392,obj.map(o=>o.name+'组 '+(m?o.rates.map((v,i)=>num(v*100*std[i])+'%').join(' ＋ '):o.pass+' / '+o.n)).join('　　'),16,M,'start')
+$('#plot').innerHTML=svg(1320,431,'两组文物验收面积与实际率、标准率对照',g)
+}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>paint(i));paint(0)
+})();})()</script></body></html>

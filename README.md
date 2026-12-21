@@ -13,6 +13,14 @@
 
 [用自己的表](#用自己的表怎么开始) · [安装](#安装与第一次使用)
 
+## 十五份 7.3 首稿，逐份可以打开
+
+[![回声黑胶制造社：现行版原作预览](docs/portfolio/7-3/preview/H02.jpg)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/H02.html)
+
+**[看完整十五份作品](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/)** · [ASML：增速和增量](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/R03.html) · [LEGO：利润到现金](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/R05.html) · [卫星地面站：读 20 页运营年鉴](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/U05.html)
+
+五份主题作品用图形讲清数据，五份企业分析附财报原始披露，五份跨行业作品使用合成数据。作品直接打开，无需注册；可下载的 PDF 和配置列在对应作品旁。
+
 ## 六种问题，不用同一种图
 
 | 座席图 · 谁还能坐在一起 | 热力图 · 没有读数，还能判第一吗 |
@@ -255,7 +263,7 @@ node scripts/build_evidence_deck.cjs examples/briefing/rate-ledger-native.json o
 
 ## 仓库里有什么
 
-公开版 **6.0.0-rc.13.2+public.1** 收录现役 **6.0.0-rc.13.2** 的部分脚本、说明与案例，不是其他安装环境的逐文件镜像。历史作品仅代表当时的输出。[公开范围](PUBLIC-RELEASE.md) · [能力与限制](references/capability-evidence.md)
+现行公开版为 **7.3.0**。历版作品标注原有来源，不冒充本次首稿。[发布范围](PUBLIC-RELEASE.md) · [能力与限制](references/capability-evidence.md)
 
 | 路径 | 内容 |
 | --- | --- |

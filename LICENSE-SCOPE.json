@@ -1,5 +1,5 @@
 {
-  "release": "6.0.0-rc.13.2+public.1",
+  "release": "7.3.0",
   "legacy_mit_boundary": "0ffed29325bd5c0ec01c819e5e9aec41b92c1947",
   "legacy_mit_release": "v5.2.0",
   "new_original_additions_and_changes": "PolyForm-Noncommercial-1.0.0; separate commercial permission",
@@ -12,7 +12,7 @@
     {
       "path": ".gitattributes",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "10270a2bfa53c58d6c9ce5469deafb9e5e7133d591a1a37c801649fa9dcc6779",
+      "release_sha256": "d5a281ef2f7353400e8986bd18944c19a342731ff8e489a308b0adb89d2caf8d",
       "legacy_sha256": "030f1faa0f61d82bb04d5951f3ecdec988bdda3aeb1278684e6d8733c7c98d48"
     },
     {
@@ -72,31 +72,31 @@
     {
       "path": "PUBLIC-RELEASE.md",
       "status": "new-first-party",
-      "release_sha256": "d16afe993bfe54635c84a2a412a2e0f2fd87d5d22c723ef2ab3ba4c22a681f12",
+      "release_sha256": "75cd75a7438796465c660a35ffb91f4f8468c523c553d51d6c0c60c2b6e8b255",
       "legacy_sha256": null
     },
     {
       "path": "README.en.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "ccaeb6cba82a52042dd8bcef77b66dfce86e950a05b71b01bddd0c86df5a26f6",
+      "release_sha256": "abec4ca78618efe5fd592f6cc50a0338e189db7c378dd7ef4bdb972e1c69af45",
       "legacy_sha256": "ba7eb2a5d822ba39fd244b12b2a2b8b99f8846a9dcdc312941d8b2a792e24eab"
     },
     {
       "path": "README.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "8f154adda7f5176a721d185b12b61d2cbce9f4d3e521243590d3775c66d626b8",
+      "release_sha256": "4b1de683f90622339d801460d698f43c1786e94ec1a097264cc1b088fb3521ba",
       "legacy_sha256": "b4dd66a519a04fe8d987f49e4a8f150aac58ef616a51bf732f573a4796467a37"
     },
     {
       "path": "SKILL.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "d9e11084bf51a14cab7b2fbc8a1db13d7f92c85d9c829c6122be3bf2fc4b6591",
+      "release_sha256": "fdf6d3339c4d7c625fbe502687086dcbb5d47dd93a32a11928dec90dfa0b1bcd",
       "legacy_sha256": "c6c56831820be2e563ea88e962d64b88004c7a6464690cb8489da392e8848e4d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "16879ac0241693658d6dcbd33c1324d26134d1313c54fbcab33fbb03742e0aff",
+      "release_sha256": "1c9a0b5b37bfe3db33fd99ec497bb2c9f6a72456674ed1d3da538b00af3d3944",
       "legacy_sha256": "7f3237afada7904d523acac31cd2b5d0169783b4c97fca9b9362535bb354678d"
     },
     {
@@ -138,7 +138,7 @@
     {
       "path": "assets/c25.css",
       "status": "new-first-party",
-      "release_sha256": "f7d1bc90edbafaf66584d86e7f5ff6599bde97daf9b7b2efd1083fef70cfe742",
+      "release_sha256": "af9618aa64649f95f32c2726c53daafcc68b947291ce69a7bd6d85878d3bc5c3",
       "legacy_sha256": null
     },
     {
@@ -742,6 +742,30 @@
       "legacy_sha256": null
     },
     {
+      "path": "assets/readme/ledger-en-mobile.svg",
+      "status": "new-first-party",
+      "release_sha256": "258c96d9c9ffe050a45d72b6de90128e77f71f42dde55d9f9df89f4273bfe2a0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/ledger-en.svg",
+      "status": "new-first-party",
+      "release_sha256": "21f2e067dbeae6780c233f72c2a9309f5508f29bf72c4b5b5976a77fbc2a8863",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/ledger-zh-mobile.svg",
+      "status": "new-first-party",
+      "release_sha256": "fdb99e96c7be81c3aeadc7997b0d2e5a7c3e6e8cabb1e51abe3b56b95e9b94fd",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/ledger-zh.svg",
+      "status": "new-first-party",
+      "release_sha256": "a3a265c139f14f467bf51bbaeccf89c9d610db203b2fb9ae14dda923f6c1eb6f",
+      "legacy_sha256": null
+    },
+    {
       "path": "assets/readme/returns-en-mobile.svg",
       "status": "new-first-party",
       "release_sha256": "1feceee76eacce237bd43b8c3a663bcd6876c42c18fadf0fbf215b725d001caf",
@@ -763,6 +787,30 @@
       "path": "assets/readme/returns-zh.svg",
       "status": "new-first-party",
       "release_sha256": "68f7c6d863f4b21c194778e825c9096430c44e4aeb89e7d92ef3d486667fb128",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/stores-en-narrow.svg",
+      "status": "new-first-party",
+      "release_sha256": "527d0ebd3ce4747dee8da65360e91dda3ac0ed3dc7ce3f248fb3e956647dbabb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/stores-en.svg",
+      "status": "new-first-party",
+      "release_sha256": "9e17c3021cdc89115b0c3ffe3b4a121a65f1332ca0ea5faf36412c3c2cd4609e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/stores-zh-narrow.svg",
+      "status": "new-first-party",
+      "release_sha256": "1719e233690fbc1de5d2cdc54ddd988c8b94c84ad4b0a7b8ed1300a89b02b4b2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/readme/stores-zh.svg",
+      "status": "new-first-party",
+      "release_sha256": "e4ee284d50133ebf40bf5f47557aa4b07986739df9e2edc0a2aa5c60ed73cf78",
       "legacy_sha256": null
     },
     {
@@ -2094,8 +2142,404 @@
     {
       "path": "docs/index.html",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "d021b299cc1ab1f333d67a82c7a2a2eeae126256008207702784f4726f54c08b",
+      "release_sha256": "90afb9966aca97467e4c791c61b4849e6883cda7a5ae7033cf52d9e43d672ae3",
       "legacy_sha256": "83bf0be7e897b5a8b748d7fe716268ca0042ee9b3cfdd4b6a98e3f744abb54f7"
+    },
+    {
+      "path": "docs/jee/assets/brand-pack.webp",
+      "status": "new-first-party",
+      "release_sha256": "c2d38bd108fccaa02861fd3a79f691f13c1d8bc38c556e7ae1befaad18bd752d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/brand.webp",
+      "status": "new-first-party",
+      "release_sha256": "a4f9e8fb8e3adf8094d83d4971ff88b5e4d845505adedac9efe23ad020200fb3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/chart.webp",
+      "status": "new-first-party",
+      "release_sha256": "dd09796f9e4f3d2ed3d07f9c2ea1fe97a8bc20357386bcd6b21cfe5b75722260",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/exhibit-pear.webp",
+      "status": "new-first-party",
+      "release_sha256": "720ab4c4fa707bde4a254a82a7c4ba0b30e886c5d21b769a62f8661bac3630e6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/exhibit-rivt.webp",
+      "status": "new-first-party",
+      "release_sha256": "0d84fb5f3497695ffb11374c153f30a5e86c26c01a429bf5fcf4d5ce6eb57af4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/pear.webp",
+      "status": "new-first-party",
+      "release_sha256": "aa7e05b82a20ef3ba946155401fa0b8fc5ba17bb7ab593b014eb62c1e453b2d4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/proof-hero.webp",
+      "status": "new-first-party",
+      "release_sha256": "3a71cdb0866aed9c4101c6c64da224895848d4e2f5c2d966ca900bdc287adf5e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/proof-phone.webp",
+      "status": "new-first-party",
+      "release_sha256": "479cc71f63005d558e366e6ec4407b88cef13f57749362639c1529b80f03974d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/proof.webp",
+      "status": "new-first-party",
+      "release_sha256": "464bb0ca2a3f7d603476578df748169c380b897d551d27235af7cf3c98219f04",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/assets/report.webp",
+      "status": "new-first-party",
+      "release_sha256": "3d83610e96628ab0c85aedf3eecd560381fa7df6f25cfcc2e1d557d71e442753",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/charts-preview.html",
+      "status": "new-first-party",
+      "release_sha256": "ae3f671a7ca13a7226024fed2cba673298db673deaf708bbbb715364b7ca4e02",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/exhibit.css",
+      "status": "new-first-party",
+      "release_sha256": "e76aba9be57e769bd6274430e9dc712bccf3b0b39fde90d5e393cc49e128a9f7",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/exhibit.js",
+      "status": "new-first-party",
+      "release_sha256": "b6aa106e8652d55a012abcce8c1c28ed4fc4783b50b6a896932243a435b5a8cb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/ebb.svg",
+      "status": "new-first-party",
+      "release_sha256": "0fa885ea4472e7dc63ff5b88b334a3df821e851332e41be029eabe2458e2290f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/ebb.webp",
+      "status": "new-first-party",
+      "release_sha256": "ad6e3f1f6f0f3cac53987d618686f3a5320ef9260bbee13d4b68ed6c937ea393",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/fold-cut.webp",
+      "status": "new-first-party",
+      "release_sha256": "158f2541cfbda3d60f591f0a43bb0ee7ae48b61172a2bda089d189ae5e5c17d6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/fold-kv.webp",
+      "status": "new-first-party",
+      "release_sha256": "3e498ce52d9e5b54e38be657468ced7b3acbf4d263bc711cb7270ae562e85557",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/fold-shelf.webp",
+      "status": "new-first-party",
+      "release_sha256": "37b912dfd3c9d69f2ca190e8f05c4d34e46046abf2340f82bc1d95417a9c8eb5",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/identity-range.webp",
+      "status": "new-first-party",
+      "release_sha256": "a92415ea5b8befebd49741ac583af855cd5988e1cb48f93662f48b910827524b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/motion-still.webp",
+      "status": "new-first-party",
+      "release_sha256": "36d15c2d24b8460bf285e2d015a6d193e3a9cdbb16ef0e550af4415abf0fde27",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/night1.webp",
+      "status": "new-first-party",
+      "release_sha256": "2d18b4614912b74fc8e34b80c1870dab16ac59f867b8746167c2f68a5944d109",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/night2.webp",
+      "status": "new-first-party",
+      "release_sha256": "b0d5a7710fdda8527f8ec1fbe391bc4cb072cb403edc383cd93c60b346b93365",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/night3.webp",
+      "status": "new-first-party",
+      "release_sha256": "dcef8b36c7b4aaab6ed2e9161c4bb8f206d551e3924769322f9b98a64ce88a27",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/night4.webp",
+      "status": "new-first-party",
+      "release_sha256": "d9e5696362172ff0e0abbcf1f2ef04f1888ff9e155f06c213b1ae7e1661470c0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/night5.webp",
+      "status": "new-first-party",
+      "release_sha256": "11e4627af3ac677407563733af6c0a14c1a2c398bb00686ccb7eed31679b67fc",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/ovra-mousse.svg",
+      "status": "new-first-party",
+      "release_sha256": "011a07cbb84a6d8119ccb5a3f72b773681b87308aa9c2204acd0a3b6a3b6287a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/ovra.svg",
+      "status": "new-first-party",
+      "release_sha256": "77e5ed467568dc723ddaa1a5bb2953178db64a6ebaedb9ff4f9ecc20158b8c0d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/ovra.webp",
+      "status": "new-first-party",
+      "release_sha256": "bb7008c9eff651ac0367b2e85cf305a91c3e80ed54f140c5301c44c768c320f5",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/pear1.webp",
+      "status": "new-first-party",
+      "release_sha256": "342b8bdf78d91602576ff5d29c25566f25a52b8feca2e8aaa90a138b805d8730",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/pear2.webp",
+      "status": "new-first-party",
+      "release_sha256": "c62240ff126eb02d65b0707b4659140bcc0f95afb0eb73bcaf7193c60dea92fa",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/pear3.webp",
+      "status": "new-first-party",
+      "release_sha256": "db7c8f0f1277263015bf9b1ecf754a112e97c2a9fb6cac79d79a4f520494921d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/pliio.svg",
+      "status": "new-first-party",
+      "release_sha256": "215bb860ebe255fce0acac3ac676e4f103b50b4249fd7012097753ec903956ab",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/pliio.webp",
+      "status": "new-first-party",
+      "release_sha256": "268adfc20aecc88d2b4482e66b0f7d29e55fbc826dd19a8602677c375e28c4fb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/proposal.pptx",
+      "status": "new-first-party",
+      "release_sha256": "82bbea5528f34d26f87903a2230943fb6369d7da37c06a77bc3ba75d351aceaa",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/proposal1.webp",
+      "status": "new-first-party",
+      "release_sha256": "3c43704f727c5c04f1cbc338cb301d049384a9649fd415cf6570e9001f00e968",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/proposal2.webp",
+      "status": "new-first-party",
+      "release_sha256": "76ae70b6b9addea360517499bbb9ea5d06f72e638db909b324d6503b8020efe0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/proposal3.webp",
+      "status": "new-first-party",
+      "release_sha256": "81ae308dd63bf622fdd2579bbe773c182db32ef84ea5ca09278d8364bee569f7",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rain1.webp",
+      "status": "new-first-party",
+      "release_sha256": "73f0cae4029081c628113793de0eb505937a82a1f4d514c334c4dee7395e61c8",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rain2.webp",
+      "status": "new-first-party",
+      "release_sha256": "954d15ecac4ad7077f29494b60a878eff4174e1d8b01bc129a051a82b46adb5d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rain3.webp",
+      "status": "new-first-party",
+      "release_sha256": "a6713e3697a5c440fbf8732915c2630a53d696ea82930f8e577f1f3674e9bd39",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rainEdit.webp",
+      "status": "new-first-party",
+      "release_sha256": "ef054f93a36de91c541d641756b988cb42793e69289e0cc5881ded189ca10da6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rainMaster.webp",
+      "status": "new-first-party",
+      "release_sha256": "3c1c76328f41c258d4b0090fe50d565ae1543292008a2067cd0fc7ec880929f5",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rainPlate.webp",
+      "status": "new-first-party",
+      "release_sha256": "537b2090f63d8e8a264dbfe00c75fe6d47c259e49dca8e9dfd5a0bed62ee9e47",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/research.pptx",
+      "status": "new-first-party",
+      "release_sha256": "608b9542d9c2fe297e034093c8e82db19f835bac64891b08866647ce4eb2091a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/research1.webp",
+      "status": "new-first-party",
+      "release_sha256": "99fbe34d2186532548e4f1d81d869fd10f88ad7c71e6f05319837ec2f34ecbc0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/research2.webp",
+      "status": "new-first-party",
+      "release_sha256": "31dfbfed0ca34c22d0dff8f4e387a7b2ba4028a55fc463e97f4afe25cd51bab3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/research3.webp",
+      "status": "new-first-party",
+      "release_sha256": "26c71f9a4756b77e848d6bf96ad11cec73cce28a2c2ca91253ca00df17971835",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rivt-0782.svg",
+      "status": "new-first-party",
+      "release_sha256": "9f6d81f97e1bde0dc12e9b1d4e30b732bf4bb6f330a145bd98525a6334b33f2b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rivt.svg",
+      "status": "new-first-party",
+      "release_sha256": "8244001cbbc49422261631d3c049c6b688bee8e60050a86b88b295ce603cea4e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/rivt.webp",
+      "status": "new-first-party",
+      "release_sha256": "8667c7d72fb9c91feaa20738da2eed7e10d6d946ebf4832009fd993722531435",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/route-compare.webp",
+      "status": "new-first-party",
+      "release_sha256": "de5829a09e78c06277eab1b4f30a4110adc2d90733f03540a422609cf2975adf",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/stage1.webp",
+      "status": "new-first-party",
+      "release_sha256": "b88c384e235b08a769b4b8ed50436789ed75f2846ca987bf64fc353a996c3395",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/stage2.webp",
+      "status": "new-first-party",
+      "release_sha256": "761c4d3c2b3f850f93da7963cad9fdd0bfc57c0b0f2a651dc957653dd2835818",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/stage3.webp",
+      "status": "new-first-party",
+      "release_sha256": "e911041d05ee360eb706bedb7a33eee9e26cfb68d82271e722ad29a48ff7a348",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/stage4.webp",
+      "status": "new-first-party",
+      "release_sha256": "24f0d1721150ac127915a3cd9bd94aeea22bcbb88a7bb15fba7f50287b517afe",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/work.pptx",
+      "status": "new-first-party",
+      "release_sha256": "ebb28327e1579a9c969f47fd226ab59573cc19b2abe1860a83b492c9c9eb56c1",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/work1.webp",
+      "status": "new-first-party",
+      "release_sha256": "a652f564eaacc7271b1cad9bf0168f328c47af02afedbe9bc9b6047013f97170",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/work2.webp",
+      "status": "new-first-party",
+      "release_sha256": "e50d15d8801131ffeddb9b643e3717cbb009d6955625d0c92b77cc5a1d9966f3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/work3.webp",
+      "status": "new-first-party",
+      "release_sha256": "f642e6b4f4b39435474ffb567b28e37aec500e06d693f0bad81d0965ada3a051",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/zuzu.svg",
+      "status": "new-first-party",
+      "release_sha256": "2eb1cde97a392ae640e4cd760ddc4d0eae8771ae4ffffd8d19efa04e1f8dab56",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/folios/zuzu.webp",
+      "status": "new-first-party",
+      "release_sha256": "ee5057d7d3e960a33922f7006d3949ff33c39da6a3e19da290946f7a7aeddb1d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/gallery.css",
+      "status": "new-first-party",
+      "release_sha256": "2f64fd2939bb5f20c3afc0f9242db10abc9790af0facc5bd0d8cbde4fb91521d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/gallery.js",
+      "status": "new-first-party",
+      "release_sha256": "17c45a2b8aa472dfceba6f14be519c174963563b7f4dab379d7476f2dfa61768",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/index.html",
+      "status": "new-first-party",
+      "release_sha256": "02844059c3d6ad66dc0675262c81774842b52768473cc53f599540b4bd66ac2c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/pro.html",
+      "status": "new-first-party",
+      "release_sha256": "8b0551c75a0ecf2720aa4ca8b6c00fcde8707a3a80e066bd05833272b302299d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/jee/style.css",
+      "status": "new-first-party",
+      "release_sha256": "41e111363c70c00a4ca066ae906926d0b90a034e9beef826423c1d4ae2f8e82a",
+      "legacy_sha256": null
     },
     {
       "path": "docs/labs/dir-1.html",
@@ -2150,6 +2594,252 @@
       "status": "modified-legacy-MIT-plus-new",
       "release_sha256": "03b2ad96856b7c5105667ea76417cebda1ef6543b1d8c85c1d5d15f365f64491",
       "legacy_sha256": "5e64e2228d7bf3a02f87e0d479d2b6f5524f3c7b38d59db23c7b969ce9b77636"
+    },
+    {
+      "path": "docs/portfolio/7-0/bakery.html",
+      "status": "new-first-party",
+      "release_sha256": "bc38f119e88de7c99a555324804a2f93076edd8019e2c56306867e840fe33855",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-0/watch.html",
+      "status": "new-first-party",
+      "release_sha256": "37a123551533ffa683dc65fcf8cfecda31e9a8a50f1846d72f00d56f4ef87e27",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/H01.html",
+      "status": "new-first-party",
+      "release_sha256": "7afa14823cf8eb06b469b0a246c7bfc5c2de49ba25dd8acae99ea8f00f0821c9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/H02.html",
+      "status": "new-first-party",
+      "release_sha256": "eb5523b098b5a68b4df89434d323c35600aa84cb2da2e4dcdcd8256f9f9e519e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/H03.html",
+      "status": "new-first-party",
+      "release_sha256": "453a660710656583929ee0fbd820c6e28196ab241e5cabb76993aa706b0101f2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/H04.html",
+      "status": "new-first-party",
+      "release_sha256": "cf8ca6af4563554a7c95ef6683d7844e2c63310449c4dd32eeca1e15629a044b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/H05.html",
+      "status": "new-first-party",
+      "release_sha256": "02519825449af2c15763d3f534084796c697af1b72a204592058c356b409bbea",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R01.html",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "827a29c0586bfb20b16137f65fcffe4b82c62ae9688e5d25548f8596f5568093",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R01.pdf",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "c76a5c79ce9d7960ed5589a694332b4ea7a3f64c1ce2252fd57e0c4e34da5605",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R02.html",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "26a688739d8c6c4d781dffa749636c8e52ffb29f0da876555cb616bfe807747f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R02.pdf",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "5535eff846184e42b91cb3f83225755f4e5e12388e3fcfcef9f101111b1778de",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R03.html",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "f7ca3e3542b31186f82a16ff1ac3722d82dc584ca9318c54e75bc388bac56f4e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R03.json",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "3f04911dc7dd4eb8c397dc7495c683a586f8faf4234f1f30d771c3f6bf04cd7e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R04.html",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "da68cb6d4f3196431173580aaca1b2b03f222a43df3c814d76750c977bc29565",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R05.html",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "b2a12aeaa8f64035720ba32a48166b5fd2187efe20c8f076c72e310b71bd273d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/R05.pdf",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "f3761ca6d0d261e13a1d49ffa0798667451145c7be812a657f34b4d25078b8a3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U01.html",
+      "status": "new-first-party",
+      "release_sha256": "bb96b59d1f50451f3ded7941c8ba4c239b0e5fe85680ecf8c07b2f84448863ac",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U01.pdf",
+      "status": "new-first-party",
+      "release_sha256": "3007208634399d8fb7d86bb6e06c70b424eae3149f3ebed2311d6f2b486827a6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U02.html",
+      "status": "new-first-party",
+      "release_sha256": "484c2dd49f11e823a11a0c99c57e5b17ea9a888b844686319cd1bd14271b0c48",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U03.html",
+      "status": "new-first-party",
+      "release_sha256": "3b8d4d6716d3cc4da14f93a89b907f6d7428c12ca86902227f5dc65865ec564b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U04.html",
+      "status": "new-first-party",
+      "release_sha256": "d649511e83b0374d812c8608b9b05b152d1949d139a1bb75477ce5babfb92ddf",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U04.json",
+      "status": "new-first-party",
+      "release_sha256": "cd0822bd91945b4894c256b42a47f4c4ff8b8dca1afa715e1da7d45e4ff9900d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U05.html",
+      "status": "new-first-party",
+      "release_sha256": "c7c0d62044a1b2065921ddda94c41b0eebd18147d865f5d597cb8c7a594bbcaa",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U05.json",
+      "status": "new-first-party",
+      "release_sha256": "f91668fad61c6506a26c305647632b6ec05499369b0608048df455f03ffcfad0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/U05.pdf",
+      "status": "new-first-party",
+      "release_sha256": "37f5025066b42381b21827b447c2c4dc62ba15b9fc5093f77bc069f0a9252fc3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/index.html",
+      "status": "new-first-party",
+      "release_sha256": "b49237f18b3a8ba5c81fb2e437818f5f32d5a9ccc1c1f1b4824fca37661cf810",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/H01.jpg",
+      "status": "new-first-party",
+      "release_sha256": "9a938101f6feef2086e8c84003e119063def2b3fbcebb12a6cad2c8aa6accb96",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/H02.jpg",
+      "status": "new-first-party",
+      "release_sha256": "5b66c1ff3a3d8e8dcd801b739791d170c872d3d73d484469f1ecebdb148dd74e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/H03.jpg",
+      "status": "new-first-party",
+      "release_sha256": "e98fe7a92a716033b82647ee082bc2ee7a62ef4f67d80d388f3bd0f1419b27b9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/H04.jpg",
+      "status": "new-first-party",
+      "release_sha256": "1d34efad1993c1d69a8d57216c7b847506dabfc924cb849d9ba66d7c5104f560",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/H05.jpg",
+      "status": "new-first-party",
+      "release_sha256": "7f618e99173f7af4573a246eb9cd82f3c5f33a69386b4d54c02acf328c963878",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/R01.jpg",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "688abe14c2c56a8554ba7ed0c7f6826f174084b4fe4745ad645ef8e8d128b138",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/R02.jpg",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "85ebfc8da4be133913d8ad72dda84b1a1070b5892295562551a49ca6330b4893",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/R03.jpg",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "179abb926a7b21e0aee7be84084fce258e19da96e2a422c8c968be45f7b6cbb4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/R04.jpg",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "b05c6e3316d6b68e3f0f9e2fab50cee3c182486490162f88c20dbffe4852b75a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/R05.jpg",
+      "status": "public-source-data-see-notices",
+      "release_sha256": "51c6b86bfb58935c4765c3319bccb399b289c25d20772c6765057142dd250050",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/U01.jpg",
+      "status": "new-first-party",
+      "release_sha256": "e03655b3c4cfaccb348acef5eae2a5f649c5beec926ae195b83100965f04d8b9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/U02.jpg",
+      "status": "new-first-party",
+      "release_sha256": "b71e2a9baf442f48407df5f426830dcea2527fde4e06bf38f5ad343de8430c09",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/U03.jpg",
+      "status": "new-first-party",
+      "release_sha256": "b0b252cb01ea13edfddf1e8969fcb078e991aee74f6f25df4e7a4d0daf339fc7",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/U04.jpg",
+      "status": "new-first-party",
+      "release_sha256": "b52d4b88cc4789912ac153269f0bad23a1b3b891d843a29203fe3ce98bf5303b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/portfolio/7-3/preview/U05.jpg",
+      "status": "new-first-party",
+      "release_sha256": "9df50766a687013afa4a52f3549b007b24805d70a8f46363e7d3ac9a357f9ef5",
+      "legacy_sha256": null
     },
     {
       "path": "docs/portfolio/data/edition.json",
@@ -2245,12 +2935,6 @@
       "path": "docs/portfolio/film/jee-charts-demo.mp4",
       "status": "mixed-media-and-original",
       "release_sha256": "0c8a0cccb458163480947765b1d5579ac59a1f807fe8ee5ff39fefafa8f72f12",
-      "legacy_sha256": null
-    },
-    {
-      "path": "docs/portfolio/film/music-license.txt",
-      "status": "third-party-preserve",
-      "release_sha256": "a951b5c37da6c196071c718917413994e8241d1da5462c43a42a0281de3dfff0",
       "legacy_sha256": null
     },
     {
@@ -2376,7 +3060,7 @@
     {
       "path": "docs/portfolio/index.html",
       "status": "new-first-party",
-      "release_sha256": "e62b9c9b6a5d43d9994c73191c6e863b0385e8d277bb480db690ef274ff13cb2",
+      "release_sha256": "d883ddffeecebb0a298b83a7b44b5f379838bfe76c33cd2e00239e080cd6b554",
       "legacy_sha256": null
     },
     {
@@ -2716,6 +3400,24 @@
       "legacy_sha256": null
     },
     {
+      "path": "docs/showcase/reel/cover.webp",
+      "status": "new-first-party",
+      "release_sha256": "0a554aa96983fd1aee93ff16b3a01bcea1ee4de90b61d0442b5a498d8596c8f3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/showcase/reel/index.html",
+      "status": "new-first-party",
+      "release_sha256": "e0a2e76653a24b5b7b0162f58ce1e6749dbf12f5bfa6e44d6b46c4aff2ce4df2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/showcase/reel/showreel.mp4",
+      "status": "new-first-party",
+      "release_sha256": "e721fdd1d80357dbdc28558073d6a0aa43f28e9ffa4777a4454ca67f6000e567",
+      "legacy_sha256": null
+    },
+    {
       "path": "docs/showcase/repairs.html",
       "status": "new-first-party",
       "release_sha256": "af984f6d85d9039cc032a9dc63b9155af7e771f33517077067a71e81f6543a4b",
@@ -2802,7 +3504,7 @@
     {
       "path": "docs/studio/index.html",
       "status": "new-first-party",
-      "release_sha256": "171e8250f6647dcc539c79d4e243acefcdaec7b02be207272a32ea1264e7ea03",
+      "release_sha256": "4b9c6403f91eea0d9362bd681faff09bb1833edc59362d1086ee4bbebbee2520",
       "legacy_sha256": null
     },
     {
@@ -3061,6 +3763,24 @@
       "path": "docs/workflow-diagrams.html",
       "status": "new-first-party",
       "release_sha256": "ca2ece8b174a7588d980beb53d4170c01628980ddd8b83a55a5c240257bf6002",
+      "legacy_sha256": null
+    },
+    {
+      "path": "evals/README.md",
+      "status": "new-first-party",
+      "release_sha256": "76373c8cf9bd6005ad25e2b15cc5bdb4d02e3ab4ff859b62428dbec49f07609c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "evals/evals.json",
+      "status": "new-first-party",
+      "release_sha256": "80a77cb00dd99ce0a03ffa3236d3a6b534efe9a7ff25c06ed3f5d86b77bafcfb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "evals/release-review.md",
+      "status": "new-first-party",
+      "release_sha256": "de2a8daeca1bc87b202d4cd29405e739ddcc47555fa739432104bcc4ef5dc846",
       "legacy_sha256": null
     },
     {
@@ -4014,13 +4734,13 @@
     {
       "path": "examples/dashboard-atlas/atlas.html",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "88dde430c257b3d818b24398de7a2014b20122336c53cf048b9b757ef9429186",
+      "release_sha256": "feb335fd2b239ab194ab8661fe077aec08fa8b776bf1417531ad35a644142523",
       "legacy_sha256": "cf3b67eb61666c22103bf9a32d36e91381148fc9359363c25c743dd9cd1a20c4"
     },
     {
       "path": "examples/dashboard-atlas/build_atlas.js",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "2639346cdfc05934d1f4c1dc1748ea1c29313886b21b2414283bd4ac21ca8525",
+      "release_sha256": "a91b1ed72516661b5810bcff89e333f5ac41a619346179485ab9df3257e7685d",
       "legacy_sha256": "52900b9b61e8674fdebe54331d1671baa58a34d0343c43e8f90e28358516b1e9"
     },
     {
@@ -5046,7 +5766,7 @@
     {
       "path": "examples/field-notes/gallery.html",
       "status": "new-first-party",
-      "release_sha256": "d3a21bb3e8f568a2bc424be6afe4c539b38a2cd54fdf48ee49d973f21e0ab77a",
+      "release_sha256": "d5e400520b15720e2e510656097e54d37f054bf2770f3fd565d777982848c4a2",
       "legacy_sha256": null
     },
     {
@@ -5375,8 +6095,8 @@
     },
     {
       "path": "examples/interaction-lab/README.md",
-      "status": "unchanged-legacy",
-      "release_sha256": "a44126a3576abc201bd07acdc5393a1813b158de23565c700ec4f15a3fe4a60b",
+      "status": "modified-legacy-MIT-plus-new",
+      "release_sha256": "a35d7ec76223733b861395c0ca5d85f4d4c54f080bed45b733bcdb99c0fabab0",
       "legacy_sha256": "a44126a3576abc201bd07acdc5393a1813b158de23565c700ec4f15a3fe4a60b"
     },
     {
@@ -6888,7 +7608,7 @@
     {
       "path": "references/c25-decision.md",
       "status": "new-first-party",
-      "release_sha256": "09a84284c03ed758767fac6cec726f87f66c56d0bcd7c9fce985262499dc64a0",
+      "release_sha256": "826a829b3a4381acaef7c9e0d386a0f6dd1fe9743f3650adb6d68fb20969b2fc",
       "legacy_sha256": null
     },
     {
@@ -6952,6 +7672,18 @@
       "legacy_sha256": null
     },
     {
+      "path": "references/claim-check.md",
+      "status": "new-first-party",
+      "release_sha256": "7baaa6bedeccb52babe8f25b017a1f0728aa61e15ee11e58cbd5f5e9de5e5af8",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/classic-art.md",
+      "status": "new-first-party",
+      "release_sha256": "7aa4a3d1a309c52c19f8a0ecba59d56ba8a704c1852612f26d73f769f46420ee",
+      "legacy_sha256": null
+    },
+    {
       "path": "references/cohort-research-contract.md",
       "status": "new-first-party",
       "release_sha256": "2a33f1b12eaecea5a9d40ab4b5617fcfb6e3edf2eead7653293a510c955debe0",
@@ -7008,7 +7740,7 @@
     {
       "path": "references/data-story-and-insights.md",
       "status": "new-first-party",
-      "release_sha256": "d1db2ef3bea540dd3a3aa5697ef6a63f9f2a7abc0c14fb8094318d5cbafdc87d",
+      "release_sha256": "beb4541f3ff50c60c0e7425fa79dabdcf51c5a6a9e143e4221cec358f8ed24f1",
       "legacy_sha256": null
     },
     {
@@ -7024,9 +7756,21 @@
       "legacy_sha256": null
     },
     {
+      "path": "references/decision-picture.md",
+      "status": "new-first-party",
+      "release_sha256": "0e827920d405638626b988df02449bd6444f59952fa4e57c20ff961e1b6b19b8",
+      "legacy_sha256": null
+    },
+    {
       "path": "references/decision-under-missing.md",
       "status": "new-first-party",
       "release_sha256": "e36e0eb2da793d29b0b777a3da04b99ed42192fcc81f007237f739ab533885b6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/dense-proof.md",
+      "status": "new-first-party",
+      "release_sha256": "44139c130a3e5dd9de29aa80b6c0652955ba7d27cbcbdc4b5b4ed1638729ca96",
       "legacy_sha256": null
     },
     {
@@ -7051,6 +7795,12 @@
       "path": "references/diagrams-and-data.md",
       "status": "new-first-party",
       "release_sha256": "c514105990236a7b879f08968b306f3610793dc1a5eb77c4d4a431e188d71cfe",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/discovery-design.md",
+      "status": "new-first-party",
+      "release_sha256": "26be4de88651c508111f02a86ea6d184017bba35973369aed7b379fb4fbba60b",
       "legacy_sha256": null
     },
     {
@@ -7183,6 +7933,12 @@
       "path": "references/html-motion-playbook.md",
       "status": "new-first-party",
       "release_sha256": "924ff61c9ab5a1b3b4fb64694e7008766a723be22c2e06657c1b84af5d1b47b0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/illustrated-reports.md",
+      "status": "new-first-party",
+      "release_sha256": "2a9556073ba22f709b8558d6bcf197e5ce38cbd1af171936ef785d333aedbc41",
       "legacy_sha256": null
     },
     {
@@ -7356,7 +8112,7 @@
     {
       "path": "references/production-gate.md",
       "status": "new-first-party",
-      "release_sha256": "504e5dc480e26fdc84378edaced11e5992e2287fd2a10b8929e7bbf8a3f9d42c",
+      "release_sha256": "5fb6b5bb3aefb421a6fa0b80d601f3c2db2b80272cc26a156abc7f788fb345d6",
       "legacy_sha256": null
     },
     {
@@ -7368,7 +8124,7 @@
     {
       "path": "references/professional-reports.md",
       "status": "new-first-party",
-      "release_sha256": "ea4c706773246918e053b9943b2fee5fa02b5d579605c1fbce2c752ef1a9fbd9",
+      "release_sha256": "a92a1c4376faf0724157790fc11e49708b88a83dcb2566ae3e76dedc85b26955",
       "legacy_sha256": null
     },
     {
@@ -7405,6 +8161,12 @@
       "path": "references/reading-modes.md",
       "status": "new-first-party",
       "release_sha256": "b7edf7bf809699621477cb1a86b3b58707509845b656f00b6caec399db89093c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/reading-pages.md",
+      "status": "new-first-party",
+      "release_sha256": "93b325f72a1989f1c9c4d98b9035344b9216a1981bbd3aa96d94f43da86e1d4e",
       "legacy_sha256": null
     },
     {
@@ -7459,6 +8221,12 @@
       "path": "references/scale-and-intervals.md",
       "status": "new-first-party",
       "release_sha256": "f12e868e005f422cd990a1037a4c992b68a4bb5bd911b917dbe399e1c44d9c83",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/scene-and-scale.md",
+      "status": "new-first-party",
+      "release_sha256": "6f8486c88f279892df017d1ff025ee8dd4904e4d1a6b982194c465e21a00a028",
       "legacy_sha256": null
     },
     {
@@ -7522,6 +8290,12 @@
       "legacy_sha256": null
     },
     {
+      "path": "references/topic-guide.md",
+      "status": "new-first-party",
+      "release_sha256": "8fc5c15234d8f3205937926d9afb2e732726d7efd2a35c999bd584399abade7a",
+      "legacy_sha256": null
+    },
+    {
       "path": "references/v6-evidence-pilot.md",
       "status": "new-first-party",
       "release_sha256": "3ce45511a791f3df6d6aaa3decaabac5a9802c6a30d69f05678beb34f6d3b68b",
@@ -7531,6 +8305,12 @@
       "path": "references/variant-charts.md",
       "status": "new-first-party",
       "release_sha256": "e823e308b7c1b2097bbc1d56aea01409751c8dfc777e40115980e5103a3ef94e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/visual-form.md",
+      "status": "new-first-party",
+      "release_sha256": "425b043226b70918a49ff09a20448ee3ca9e560a09e5c6e68024c892a6f02215",
       "legacy_sha256": null
     },
     {
@@ -7596,7 +8376,7 @@
     {
       "path": "scripts/artifact_preflight.cjs",
       "status": "new-first-party",
-      "release_sha256": "126c1e7352e357be18d588f98251aac43368bfb48c28009a004cebe39eb9342c",
+      "release_sha256": "b1ade4e2eb2b5a4b3f1c189ce5f2d0d1b53cb2eb307ecb2edb5d513bbc362ec0",
       "legacy_sha256": null
     },
     {
@@ -7876,6 +8656,12 @@
       "legacy_sha256": null
     },
     {
+      "path": "scripts/change-balance.cjs",
+      "status": "new-first-party",
+      "release_sha256": "481e10a3184e388033c7ad4372068ff5b93d1009e820b801efdb6d5faab8aa79",
+      "legacy_sha256": null
+    },
+    {
       "path": "scripts/chart-combinations.cjs",
       "status": "new-first-party",
       "release_sha256": "f4e2998cef126b771dad274ead9de98d239b6f1be79d037966c0ef17e74b96d4",
@@ -7920,7 +8706,13 @@
     {
       "path": "scripts/check_skill_routes.cjs",
       "status": "new-first-party",
-      "release_sha256": "9379cd04c066d3a64cd8812fd3fa3aab04f699571fe745f9d9640aca05bd21b4",
+      "release_sha256": "1d8e912e8241d661f22d6e01f5ba1d47049fb1bf6c7ebffda9e15805698e62f2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "scripts/claim-proof.cjs",
+      "status": "new-first-party",
+      "release_sha256": "296519d31b3f04cfb3d46cec1443254c8d2378876c526790057798783c26c451",
       "legacy_sha256": null
     },
     {
@@ -7942,6 +8734,12 @@
       "legacy_sha256": null
     },
     {
+      "path": "scripts/compare-priorities.cjs",
+      "status": "new-first-party",
+      "release_sha256": "2d74f37f27b2753641c08b920dcc28cbe23c685c8d902974e28e0eeedd4a612a",
+      "legacy_sha256": null
+    },
+    {
       "path": "scripts/comparison-editions.cjs",
       "status": "new-first-party",
       "release_sha256": "133db5ae838a983fabadcdbacf024ffa2e20d71bacb12119d97d33a22f128817",
@@ -7960,6 +8758,12 @@
       "legacy_sha256": "9fef4bf79c706e46d1f46edd5cf9113c9f5b5421571f51e54720fd4ee336401a"
     },
     {
+      "path": "scripts/contrast-bands.cjs",
+      "status": "new-first-party",
+      "release_sha256": "f04c9d36a06ad20a57e2f69483b38d09eea8e6895d21264c9d3cb158f74858bf",
+      "legacy_sha256": null
+    },
+    {
       "path": "scripts/custom_chart.py",
       "status": "unchanged-legacy",
       "release_sha256": "4028ba0aff41cb1435078be7fa449f403b316ac98ef379629ae09cc7f4556127",
@@ -7972,6 +8776,18 @@
       "legacy_sha256": null
     },
     {
+      "path": "scripts/dense-proof.cjs",
+      "status": "new-first-party",
+      "release_sha256": "f7d363949dac50b82527f8c7e66de38c15ee32eb6b00907b75ca5e5039a82101",
+      "legacy_sha256": null
+    },
+    {
+      "path": "scripts/discover-rates.cjs",
+      "status": "new-first-party",
+      "release_sha256": "73265b7820c617134375e3efe28c48e5f4740316a31e56be29618ed5d98c79a6",
+      "legacy_sha256": null
+    },
+    {
       "path": "scripts/editorial-charts.cjs",
       "status": "new-first-party",
       "release_sha256": "ecae015fa3320fe97a47c9c0e5430f109f406f9f7ef1e1cfd2cd9f73fc329d00",
@@ -7980,7 +8796,7 @@
     {
       "path": "scripts/editorial-evidence-r2.cjs",
       "status": "new-first-party",
-      "release_sha256": "030148ad5aa564db992d5e3ee320666956bc226893f77f20155e56a04b2e3466",
+      "release_sha256": "f6c8364d812db6f47e82b2ff937a37dad2ad5dfd1fa8862bdcfd0d77f99328de",
       "legacy_sha256": null
     },
     {
@@ -8065,6 +8881,12 @@
       "path": "scripts/fold-rule.cjs",
       "status": "new-first-party",
       "release_sha256": "35250ed511ea44d2441a22ad60e1eb020811d35c35710560adf5ba392e0ca2df",
+      "legacy_sha256": null
+    },
+    {
+      "path": "scripts/form-proof.cjs",
+      "status": "new-first-party",
+      "release_sha256": "ddf5cdb9112fa0b9d645d549f87edc00153cd9440c9d481b78c0af3babeb9b34",
       "legacy_sha256": null
     },
     {
@@ -8352,7 +9174,7 @@
     {
       "path": "scripts/rate-bridge.cjs",
       "status": "new-first-party",
-      "release_sha256": "72c2f355139978e08c526845dcd1171499b6aa00b3c117a9dc37c1d5b73b0604",
+      "release_sha256": "2b40124badd45ddb401cc2071cea3e2f8f714137a41c71b8c09e4a6966e0ea33",
       "legacy_sha256": null
     },
     {
@@ -8365,6 +9187,12 @@
       "path": "scripts/rate-evidence-single.cjs",
       "status": "new-first-party",
       "release_sha256": "18bf9a7173f9fa89b2c00f58f7e8bfa3c75ecdf28a2882cb174096c779dfe986",
+      "legacy_sha256": null
+    },
+    {
+      "path": "scripts/reading-proof.cjs",
+      "status": "new-first-party",
+      "release_sha256": "d5e5e4488414cea5d733a8c270cd5cd8fb96759faa0a82c6a2375a77cf82db85",
       "legacy_sha256": null
     },
     {
@@ -8524,6 +9352,12 @@
       "legacy_sha256": null
     },
     {
+      "path": "scripts/screen-proof.cjs",
+      "status": "new-first-party",
+      "release_sha256": "d396121dbdb2fa4692093ace27cd066776844c87e107385ede7bf77098ab5da4",
+      "legacy_sha256": null
+    },
+    {
       "path": "scripts/signature-proof.cjs",
       "status": "new-first-party",
       "release_sha256": "a64e2cbb2a0c17d8d54d6e60249d53c0eebf6ae67a0d201990838612ee37b592",
@@ -8644,6 +9478,12 @@
       "legacy_sha256": null
     },
     {
+      "path": "scripts/test_claim_visibility.cjs",
+      "status": "new-first-party",
+      "release_sha256": "e42e88c42b51e57a54ee19c5aade41b6e9899796da642bec55bb134e4ae478c2",
+      "legacy_sha256": null
+    },
+    {
       "path": "scripts/test_comparison_editions.cjs",
       "status": "new-first-party",
       "release_sha256": "8bb60149fa38efe3a21c326c611ded3e1ea37fb1cec0a4cc863a6d972fbe8f0b",
@@ -8710,6 +9550,12 @@
       "legacy_sha256": null
     },
     {
+      "path": "scripts/test_empty_mix.cjs",
+      "status": "new-first-party",
+      "release_sha256": "c13aff7d7dde4fd297fd4fcf5b73c036aab1c7cd2a04d7003f1f3f006216f75a",
+      "legacy_sha256": null
+    },
+    {
       "path": "scripts/test_equal_comparison_frame.cjs",
       "status": "new-first-party",
       "release_sha256": "dcb1eb4c9b09f6056f85657281074638bedcc0ceb8cc1f0358989bd5bac32eb8",
@@ -8748,7 +9594,7 @@
     {
       "path": "scripts/test_html_motion_lab.cjs",
       "status": "new-first-party",
-      "release_sha256": "13f7f2e0f611b1545a67469f5eb21e82dbb8eb2665c5791eedd797129de3d690",
+      "release_sha256": "47252ba2dfd51136ae3b8a0bccf1bb92fc13aa6c86ffe45e7b1bd2aa845b58c2",
       "legacy_sha256": null
     },
     {
@@ -8908,6 +9754,12 @@
       "legacy_sha256": null
     },
     {
+      "path": "scripts/test_relation_readback.cjs",
+      "status": "new-first-party",
+      "release_sha256": "b4ea6067e311e03d242bd0d26f8ec96c665f76afb44e683489e0fecb257bb7bc",
+      "legacy_sha256": null
+    },
+    {
       "path": "scripts/test_report_encoding_source.cjs",
       "status": "new-first-party",
       "release_sha256": "9f3c6247c8f7fd240aa4b16199fdf1856138eb5d2742b90f7e064ed2dfbd6ca7",
@@ -8989,6 +9841,12 @@
       "path": "scripts/variant_charts.py",
       "status": "new-first-party",
       "release_sha256": "17e9b5f0aa149cd3551f937f7482a4e5fad1b6cb9171edad8c183c39768c92c3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "scripts/verify-readout.cjs",
+      "status": "new-first-party",
+      "release_sha256": "cdf6b2af1a8988a15bae3c377fd5fea5af249644805ce3d763da252b0dd7aa71",
       "legacy_sha256": null
     },
     {

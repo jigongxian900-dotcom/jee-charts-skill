@@ -4,6 +4,10 @@ const fs=require('fs'), path=require('path'), {pathToFileURL}=require('url');
 const {findPlotGridlines}=require('./plot-grid-check.cjs');
 function loadPlaywright(){if(process.env.PLAYWRIGHT_MODULE)return require(process.env.PLAYWRIGHT_MODULE);try{return require('playwright')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;return require('playwright-core');}}
 const {chromium}=loadPlaywright();
+// HTML exposes rendered text via innerText. SVG controls only have textContent.
+async function controlText(locator) {
+ return locator.evaluate(e=>(e.innerText ?? e.textContent ?? '').trim());
+}
 async function preflight(html,options={}) {
  const contract=options.contract||{}, settle=contract.settleMs??700;
  const report={html:path.resolve(html),reducedSamples:[],checks:[],errors:[],consoleErrors:[],controls:[],motion:[],evidence:{initialReducedFrames:[],repeatedActions:[]},scope:'offline Chromium; visible buttons only; no semantic/data or aesthetics score'};
@@ -39,9 +43,14 @@ async function preflight(html,options={}) {
   add('plot-gridlines:'+phase,lines.length?'fail':'pass',lines);
  }
  async function locate(c){
+   if(c.id){
+     const escaped=await p.evaluate(id=>CSS.escape(id),c.id);
+     const direct=p.locator('#'+escaped+':is(button,[role="button"])');
+     if(await direct.count()===1&&await direct.isVisible()&&!await direct.isDisabled())return direct;
+   }
   const all=p.locator('button,[role="button"]');
   for(let i=0;i<await all.count();i++) {const q=all.nth(i);if(!await q.isVisible()||await q.isDisabled())continue;
-   const id=await q.getAttribute('id'),text=(await q.innerText()).trim(),name=await q.getAttribute('aria-label');
+   const id=await q.getAttribute('id'),text=await controlText(q),name=await q.getAttribute('aria-label');
    if(c.id ? id===c.id : text===c.text&&name===c.label) return q;
   }return null;
  }
@@ -53,7 +62,7 @@ async function preflight(html,options={}) {
   const extraControls=await p.locator('select,input,textarea,a[href]').count();
   if(extraControls)add('nonbutton-controls','untested',{count:extraControls,reason:'Default gate does not cover selects, text inputs, links or textarea; stateProbe covers only its explicitly configured select/range.'});
   const all=p.locator('button,[role="button"]');const controls=[];
-  for(let i=0;i<await all.count();i++){const q=all.nth(i);if(!await q.isVisible()||await q.isDisabled())continue;controls.push({id:await q.getAttribute('id'),text:(await q.innerText()).trim(),label:await q.getAttribute('aria-label')});}
+  for(let i=0;i<await all.count();i++){const q=all.nth(i);if(!await q.isVisible()||await q.isDisabled())continue;controls.push({id:await q.getAttribute('id'),text:await controlText(q),label:await q.getAttribute('aria-label')});}
   // Duplicate anonymous labels are ambiguous: do not pretend that all controls were tested.
   const keys=controls.map(c=>c.id?'id:'+c.id:'text:'+c.text+'|'+c.label);
   const duplicate=keys.filter((v,i)=>keys.indexOf(v)!==i);
@@ -62,7 +71,7 @@ async function preflight(html,options={}) {
    await open();const q=await locate(c);if(!q){add('button:'+c.text,'untested','control cannot be located');continue;}
    await q.focus();const before=await q.evaluate(e=>document.activeElement===e);
    await q.press('Enter');await p.waitForTimeout(settle);
-   const focus=await p.evaluate(()=>{const e=document.activeElement;return {tag:e?.tagName,id:e?.id,text:e&&e!==document.body?e.innerText?.trim():null,inDialog:!!e?.closest('[role="dialog"],dialog[open]')};});
+   const focus=await p.evaluate(()=>{const e=document.activeElement;return {tag:e?.tagName,id:e?.id,text:e&&e!==document.body?(e.innerText ?? e.textContent ?? '').trim():null,inDialog:!!e?.closest('[role="dialog"],dialog[open]')};});
    const newQ=await locate(c);const retained=newQ?await newQ.evaluate(e=>document.activeElement===e):false;
    let explicit=false;
    if(contract.focusTargets){const target=contract.focusTargets[c.id||c.text];if(target)explicit=await p.locator(target).evaluateAll(es=>es.some(e=>e===document.activeElement));}

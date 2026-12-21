@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>共享冷库 · 空箱调拨</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);print-color-adjust:exact;-webkit-print-color-adjust:exact} .sheet{position:relative;width:1440px;height:900px;background:var(--paper);padding:36px 60px 0;break-inside:avoid;break-after:page}.sheet:last-child{break-after:auto} @page{size:1440px 900px;margin:0}h1,h2,h3,p{margin:0} h1{font-size:46px;line-height:1.32;letter-spacing:-1px;margin:23px 0 9px} h2{font-size:23px}h3{font-size:19px} .desk,footer,.flex{display:flex;justify-content:space-between;align-items:center}.desk{height:44px;padding-bottom:15px;border-bottom:2px solid;font-size:17px;font-weight:bold;letter-spacing:1.5px}.tag{display:flex;gap:18px;align-items:center}.tag i{color:var(--hot);font:700 18px Bahnschrift,Arial;letter-spacing:2px}.sub,p{font-size:20px;line-height:1.65}.sub,footer,.muted{color:var(--muted)}footer{position:absolute;left:60px;bottom:24px;width:1320px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}.hot{color:var(--hot)}.big{font-family:Bahnschrift,Arial;font-weight:600}svg{display:block;overflow:visible}button,.file{display:inline-block;position:relative;cursor:pointer;border:1px solid var(--rule);background:transparent;color:inherit;font:600 16px 'Microsoft YaHei';padding:8px 18px;line-height:1.4}button:hover,.file:hover{border-color:var(--ink)}button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}button:focus-visible,.file:focus-within{outline:3px solid var(--hot);outline-offset:3px} .file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style><body><main></main><script id="source" type="application/json">{
+  "title": "共享冷库 · 空箱调拨",
+  "question": "谁净流出最多？哪些双向往返被净额掩盖？替换数据后验证能否重画。",
+  "delivery": "关系图与对账图组成双页 HTML，交付可重用配置",
+  "pages": 2,
+  "brief": "按原表制作中文经营分析。图形直接表达判断、参照与反例，所有结论可沿数据追溯。保留期间、单位、来源、样本、缺失语义和推断边界。设计自主。",
+  "data": {
+    "source": "独立合成数据，仅供测试",
+    "fields": [
+      "从",
+      "到",
+      "箱"
+    ],
+    "unit": "同一周调拨箱次，库内不计跨库，往返分别记账",
+    "rows": [
+      [
+        "A",
+        "B",
+        84
+      ],
+      [
+        "B",
+        "A",
+        25
+      ],
+      [
+        "A",
+        "C",
+        35
+      ],
+      [
+        "B",
+        "C",
+        30
+      ],
+      [
+        "C",
+        "D",
+        69
+      ],
+      [
+        "D",
+        "B",
+        16
+      ],
+      [
+        "D",
+        "A",
+        25
+      ],
+      [
+        "A",
+        "A",
+        12
+      ]
+    ],
+    "替换试验": "将 B 到 A 改为 125 箱，其余不变"
+  }
+}
+</script><script>(()=>{const $=s=>document.querySelector(s),raw=JSON.parse($('#source').textContent),D=raw.data,r=D.rows,all=(ar,f)=>ar.map(f).join(''),sum=a=>a.reduce((u,v)=>u+v,0),uniq=a=>[...new Set(a)],num=(n,p=2)=>+n.toFixed(p),fmt=n=>n>0?'+'+n:String(n).replace('-','−'),I='var(--ink)',H='var(--hot)',M='var(--muted)',P='var(--paper)',R='var(--rule)';
+  function head(tag,eng,nav){return `<div class="desk"><div class="tag"><i>${eng}</i>${tag}</div><div>${nav}</div></div>`}
+  function foot(a,b=D.source){return `<footer><div>${a}</div><div>${b}</div></footer>`}
+  let svg=(w,h,title,g)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title>${g}</svg>`,box=(x,y,w,h,c,att='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${att}/>`,dot=(x,y,r,c,att='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${att}/>`,line=(x,y,X,Y,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d||'none'}"/>`,txt=(x,y,t,s=17,c=I,a='middle',w=400,att='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}" ${att}>${t}</text>`,path=(d,c,w=1,fill='none',a='')=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" ${a}/>`;
+  function theme(i,p,h,m,l,extra=''){let st=document.createElement('style');st.textContent=`:root{--ink:${i};--paper:${p};--hot:${h};--muted:${m};--rule:${l}}`+extra;document.head.appendChild(st)}
+
+(function ice(){
+theme('#142f4d','#f5f8fb','#b73d1a','#4a637a','#abbdca',`.sheet{background:linear-gradient(140deg,#fff,#eef4f8)}.desk{border-bottom:2px solid var(--ink);height:48px}.file,button{font-size:15px;padding:6px 14px;margin-left:7px}.tools{letter-spacing:0}.stamp{font-size:16px;font-weight:500;margin-right:16px;color:var(--muted)}.flow{display:grid;grid-template-columns:830px 1fr;gap:42px;margin-top:23px}.side{border-left:1px solid var(--rule);padding-left:32px}.side h2{margin:4px 0 13px}.side p{font-size:18px;line-height:1.65}.side .total{border-top:2px solid var(--ink);padding-top:17px;margin:18px 0 8px}.read{font-size:16px;line-height:1.6;color:var(--muted)}.ledger{display:grid;grid-template-columns:790px 1fr;gap:44px;margin-top:30px}.ledger h2{margin-bottom:15px}.bottom{border-top:2px solid var(--ink);margin-top:20px;padding-top:16px;font-size:18px}.bottom p{font-size:18px;line-height:1.65}.bottom h3{margin-bottom:7px}.check{padding-top:20px;border-top:1px solid var(--rule)}.state{color:var(--hot)}`)
+let config={title:raw.title,chart:'双向流量与收发矩阵',unit:D.unit,source:D.source,fields:D.fields,nodes:['A','B','C','D'],rows:r,net:'发出减收到，库内另列',encoding:'箭身宽度正比于单向箱次，双向调拨用两条独立箭头'},base=structuredClone(config),testing=false,msg='',colors=['#bc4423','#116970','#294f75','#576e8c']
+$('main').innerHTML=`<section class="sheet">${head('共享冷库　/　空箱调拨','01　流向','<div class="tools"><span class="stamp" id="status" role="status"></span><button id="trial" data-test>试换数据</button><button id="download" data-export>下载配置</button><label class="file">载入配置<input data-import type="file" accept=".json" aria-label="载入配置"></label><button id="reset">还原原表</button></div>')}<div id="p1" aria-live="polite"></div></section><section class="sheet">${head('共享冷库　/　空箱调拨','02　对账','<span id="stamp"></span>')}<div id="p2"></div></section>`
+function paint(){
+let {rows,nodes:N}=config,cell=(a,b)=>sum(rows.filter(q=>q[0]==a&&q[1]==b).map(q=>q[2])),local=sum(N.map(k=>cell(k,k))),gross=sum(rows.filter(d=>d[0]!=d[1]).map(q=>q[2])),arr=N.map((k,i)=>{let send=sum(N.filter(t=>t!=k).map(t=>cell(k,t))),recv=sum(N.filter(t=>t!=k).map(t=>cell(t,k)));return {k,send,recv,net:send-recv}}),rank=[...arr].sort((a,b)=>b.net-a.net),best=rank[0].net,last=rank.at(-1).net,who=t=>arr.filter(x=>x.net==t).map(q=>q.k).join('、'),pairs=N.flatMap((a,i)=>N.slice(i+1).map(b=>{let u=cell(a,b),v=cell(b,a);return {a,b,u,v,loss:2*Math.min(u,v),mag:Math.abs(u-v),label:u==v?'双向相抵':u>v?a+' → '+b:b+' → '+a}})),two=pairs.filter(a=>a.loss),loss=sum(two.map(a=>a.loss)),single=gross-loss,amount=sum(arr.map(t=>Math.max(0,t.net))),state=testing?'替换试验':msg||'原表'
+
+$('#status').textContent=state+'　·　B → A 为 '+cell('B','A')+' 箱';$('#stamp').textContent=state+'　/　同一周　·　单位为箱次'
+$('[data-test]').textContent=testing?'退出试换':'试换 B → A 为 125';$('[data-test]').setAttribute('aria-pressed',testing)
+let pos={A:[69,99],B:[756,99],C:[412,285],D:[412,514]},g='',largest=Math.max(1,...pairs.flatMap(t=>[t.u,t.v])),w=32/largest
+function arrow(a,b,v,both){
+let [x,y]=pos[a],[X,Y]=pos[b],L=Math.hypot(X-x,Y-y),u=(X-x)/L,t=(Y-y)/L,off=both?-28:0,dist=both?50:65,th=w*v,c=both?H:'#29627a'
+let p=(along,side)=>[x+along*u-(side+off)*t,y+along*t+(side+off)*u].join(',')
+let end=L-dist,h=Math.min(32,14+th/2),r=th/2;g+=path('M'+p(dist,-r)+' L'+p(end-h,-r)+' L'+p(end-h,-r-7)+' L'+p(end,0)+' L'+p(end-h,r+7)+' L'+p(end-h,r)+' L'+p(dist,r)+'Z','none',0,c)
+let [tx,ty]=p(L*.50,0).split(',').map(Number),label=a+'→'+b+'　'+v,ww=98+(''+v).length*10
+g+=box(tx-ww/2,ty-17,ww,34,'#f7fafd')+txt(tx,ty+7,label,20,c,'middle',700)
+}
+pairs.forEach(({a,b,u,v})=>{if(u)arrow(a,b,u,!!v);if(v)arrow(b,a,v,!!u)})
+arr.forEach(({k,net})=>{let [x,y]=pos[k],c=net==best&&best>0?H:I;g+=box(x-48,y-47,96,94,c)+line(x-34,y-34,x+34,y-34,'#ffffff',2)+txt(x,y+4,k,36,'white','middle',700)+txt(x,y+33,fmt(net),20,'white','middle',700)})
+g+=txt(0,21,'跨库路径　/　箭身越宽，单向调拨量越大',17,M,'start',600)+txt(820,21,'库名下方为净流出',17,M,'end')+txt(0,553,'橙色箭头表示双向调拨',16,M,'start')+txt(820,553,'库内 '+local+' 箱次另计',16,M,'end')
+let h='',mid=206,scale=144/Math.max(1,best,-last);
+h+=txt(56,22,'净流入 ←',16,M,'start')+txt(mid,22,'0',16,M)+txt(353,22,'→ 净流出',16,M,'end')+line(mid,37,mid,265,R,1.6)
+arr.forEach((o,i)=>{let y=61+i*59,c=o.net>0?H:'#2a667b',W=Math.abs(o.net)*scale;h+=txt(3,y+7,o.k,21,I,'start',700)+box(mid+Math.min(0,o.net*scale),y-14,W,28,c)+txt(mid+o.net*scale+(o.net<0?-8:8),y+7,fmt(o.net),20,c,o.net<0?'end':'start',700)})
+let winner=rank[0],hi=best>0?who(best)+' 库净流出最多，<span class="hot">'+best+' 箱次</span>':'各库收发相抵，净流出均为零',note=best>0?winner.k+' 库发出 '+winner.send+'、收到 '+winner.recv+'。'+who(last)+' 库净流入最多，达 '+(-last)+' 箱次。':'各库发出与收到相同。'
+let btxt=two.length?two.map(t=>t.a+'、'+t.b+' 两库往返 '+(t.u+t.v)+' 箱次，净额为 '+t.label+' '+t.mag+' 箱次。').join(''):'没有双向往返。'
+let src=msg&&!testing?'本地载入数据，沿用同周箱次口径':D.source
+$('#p1').innerHTML=`<h1>${hi}</h1><div class="sub">同一周，四库共发生 ${gross} 箱次跨库调拨。${note}</div>
+<div class="flow"><div>${svg(830,574,'各库之间的跨库调拨方向和原始箱次',g)}</div><div class="side">
+<h2>各库收发相抵后</h2><div class="read">净流出 ＝ 跨库发出 − 跨库收到　/　箱次</div>
+${svg(408,270,'各库净流出，向左为负、向右为正',h)}
+<h2 class="total">${two.length?'只看净额，会漏看 '+loss+' 箱次':'各条路线都是单向调拨'}</h2>
+<p>${two.length<=2?btxt:'共有 '+two.length+' 对仓库双向调拨。逐格核对下一页收发矩阵，可看到每个方向的箱次。'}</p>
+<p class="muted" style="margin-top:12px">安排运力要看两个方向的原数。是否能合并调拨，还要核对发运时刻和各库用箱需求。</p></div></div>
+${foot('本周空箱调拨　·　箭头指向收货库，往返分记　·　试换或载入配置后两页同步更新　·　下页核对收发明细',src)}`
+let m='',X=i=>163+i*111,Y=i=>93+i*72;
+m+=txt(0,31,'发出 ↓',17,M,'start',600)+txt(0,10,'收到 →',17,M,'start',600)+txt(624,29,'跨库发出',17,M,'middle',600)+txt(747,29,'净流出',17,M,'middle',600)
+N.forEach((k,i)=>{let y=Y(i);m+=txt(X(i),30,k+' 库',19,I,'middle',700)+txt(0,y+7,k+' 库',20,I,'start',700)
+N.forEach((b,j)=>{let x=X(j),v=cell(k,b),local=i==j,both=!local&&v&&cell(b,k),c=both?H:I;m+=box(x-53,y-34,106,68,local?'#dbe3e8':both?'#fae2d7':'#e5eef3');if(!local&&v)m+=box(x-53,y+26,106*v/largest,8,both?H:'#326984');m+=txt(x,y+6,local?v?v+' 库内':'—':v||'·',local?16:23,local||!v?M:c,'middle',v?700:400)})
+m+=txt(624,y+7,arr[i].send,23,I,'middle',700)+txt(747,y+7,fmt(arr[i].net),23,arr[i].net>0?H:'#236381','middle',700)})
+m+=line(0,351,789,351,I,1.5)+txt(0,390,'跨库收到',18,I,'start',700)+txt(624,390,gross,25,I,'middle',700)+txt(747,390,fmt(sum(arr.map(t=>t.net))),25,I,'middle',700)+all(arr,(o,i)=>txt(X(i),390,o.recv,21,I,'middle',700))
+let q='',levels=[['跨库总量',gross],['各库对净额绝对值之和',single],['各库净流出正值之和',amount]]
+levels.forEach(([lab,v],i)=>{let y=30+128*i;q+=txt(0,y,lab,19,I,'start',600)+txt(475,y,v,29,I,'end',700)+box(0,y+19,475,35,'#e1e9f0')+box(0,y+19,gross?475*v/gross:0,35,i?'#396a80':I);if(i==1&&loss)q+=box(gross?475*v/gross:0,y+19,475*loss/gross,35,H);q+=txt(0,y+83,[gross+local+' 总箱次 − '+local+' 库内箱次',gross+' − '+loss+' 双向抵消箱次',arr.filter(a=>a.net>0).map(a=>a.k+' 库 '+a.net).join(' ＋ ')||'净流出各库均为零'][i],17,M,'start')})
+let t=two[0],main=two.length==1?t.a+'、'+t.b+' 两库往返 '+(t.u+t.v)+' 箱次，净额只剩 <span class="hot">'+t.mag+' 箱次</span>':two.length?'双向抵消合计 '+loss+' 箱次':'没有双向抵消，库对净额合计与跨库总量一致'
+$('#p2').innerHTML=`<h1>${main}</h1><div class="sub">${two.length==1?t.a+' → '+t.b+' 为 '+t.u+' 箱次，'+t.b+' → '+t.a+' 为 '+t.v+' 箱次。两边各抵去 '+Math.min(t.u,t.v)+' 箱次，共抵去 '+loss+' 箱次。':'按每对仓库分别抵消两个方向的较小值，再汇总。'}全网跨库收发各 ${gross} 箱次。</div>
+<div class="ledger"><div><h2>逐笔核对方向　<span class="muted" style="font-size:16px;font-weight:normal">沿行看发出，沿列看收到　/　箱次</span></h2>
+${svg(790,416,'原表收发矩阵，行表示发出库，列表示收货库',m)}<div class="read">橙色标出双向往返，条长表示单向箱次。灰色对角线为库内，点或横线表示无调拨记录。</div></div>
+<div><h2>从调拨量到各库净额</h2>${svg(486,416,'跨库总量、库对净额和净流出正值之和采用同一尺度',q)}<div class="read">橙色部分是被库对净额抵消的箱次。</div></div></div>
+<div class="bottom"><h3>同一周，三个合计分别回答什么？</h3><p>核算实际运输看 ${gross} 箱次。只按每对仓库的净方向汇总，得到 ${single} 箱次。再按仓库合并，净流出与净流入各 ${amount} 箱次。后两项都不能当作实际运量。</p></div>
+${foot('单位为箱次　·　一次调拨在跨库总量中只计一次　·　记录无法识别同一只箱，也不能推断运输里程、成本或可节省运量',src)}`
+}
+$('[data-test]').onclick=()=>{testing=!testing;config=structuredClone(testing?{...base,rows:r}:base);if(testing)config.rows.find(t=>t[0]=='B'&&t[1]=='A')[2]=Number(D.替换试验.match(/\d+/)[0]);paint()}
+$('#reset').onclick=()=>{base={...base,rows:r};config=structuredClone(base);msg='';testing=false;paint()}
+$('[data-export]').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(config,null,2)],{type:'application/json'}));a.download='U04.json';a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('[data-import]').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let a=JSON.parse(await f.text()),rows=a.rows??a.data?.rows;if(!Array.isArray(rows)||rows.length>2000||!rows.length||!rows.every(t=>Array.isArray(t)&&t.length===3&&t.slice(0,2).every(x=>config.nodes.includes(x))&&Number.isInteger(t[2])&&t[2]>=0&&t[2]<=9999))throw Error();let g=new Map();for(let [i,j,v] of rows)g.set(i+j,(g.get(i+j)||0)+v);if([...g.values()].some(v=>v>9999))throw Error();base={...base,rows};config=structuredClone(base);testing=false;msg='已载入';paint()}catch{$('#status').textContent='格式有误，保留原图。请用 A–D 库及整数箱次。'}finally{e.target.value=''}}
+paint()
+})();})()</script></body></html>

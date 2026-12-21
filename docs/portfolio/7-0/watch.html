@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>辰序表业 · 六款机芯的交付差额</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#091714;color:#f7f0d8}
+body{font-family:"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:1440px;height:900px;position:absolute;transform-origin:0 0;isolation:isolate;background:radial-gradient(ellipse at 19% 41%,#24554c,#112f2d 38%,transparent 70%),linear-gradient(115deg,#102b29,#0d2222 65%,#0c1a1a)}
+main:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.16;background:repeating-linear-gradient(135deg,#628f8211 0 1px,transparent 1px 4px)}
+header,footer{position:absolute;left:47px;right:47px;display:flex;align-items:center;justify-content:space-between;letter-spacing:2px;color:#c9d6c9}
+header{height:82px;top:0;border-bottom:1px solid #a2bdb078;font-size:16px}
+.brand{display:flex;align-items:center;color:#f1d6a3;font:700 26px SimSun,serif;letter-spacing:5px;gap:11px}.brand small{font:15px Georgia;letter-spacing:3px;padding-top:3px}
+footer{bottom:0;height:60px;border-top:1px solid #a2bdb078;font-size:15px;letter-spacing:.2px}
+footer button{font:inherit;color:#e9cc99;border:none;cursor:pointer;background:none;padding:6px 0;border-bottom:1px solid}
+#watch{position:absolute;width:748px;height:748px;top:77px;left:0;overflow:visible}
+#report{position:absolute;left:766px;right:49px;top:116px}
+h1{margin:0;font:700 52px/1.18 SimSun,serif;letter-spacing:1px;color:#fff2d9}
+h1 strong{color:#ff9e76;font:normal 76px/.94 Georgia}
+#lead{font-size:19px;line-height:1.73;color:#d0dfd7;margin:19px 0 23px}#lead b{color:#f6d79e;font-weight:500}
+.grid,.xrow{display:grid;align-items:center;grid-template-columns:107px 83px 83px 1fr 65px;font-size:20px}
+.grid{text-align:right;font:21px Georgia,"Microsoft YaHei";border-top:1px solid #d7c3a9a0;border-bottom:1px solid #d7c3a9a0;font-variant-numeric:tabular-nums}
+.grid>div{display:contents}.grid span{height:46px;line-height:46px;border-bottom:1px solid #91aea32e;color:#e6ecdf;padding-right:4px}
+.grid span:first-child{text-align:left;padding-left:7px;font:600 18px/46px "Microsoft YaHei"}.grid span:first-child i{font:italic 14px Georgia;color:#e0bf87;margin-right:11px}
+.grid .lab span{font:15px/40px "Microsoft YaHei";height:40px;color:#c4d1c7}.grid .lab span:nth-child(4){text-align:center;padding-left:17px}
+.grid .track{position:relative;margin-left:21px}.track:before{content:"";position:absolute;top:0;bottom:0;width:1px;left:53%;background:#d9c69e99}
+.track b{position:absolute;height:14px;top:15px;box-shadow:0 1px 3px #0004}
+.grid .picked span{background-color:#3a5249;color:#fff9da}.grid .picked span:first-child{box-shadow:inset 3px 0 #f8c075}
+#detail{border-left:2px solid #d3b482;padding-left:18px;margin-top:22px;line-height:1.5;font-size:18px;color:#cedeD0}
+#detail b{font-weight:500;color:#f4d098;font-size:20px}#detail em{font:24px Georgia;color:#fdf1cd}
+#detail p{margin:8px 0;font-size:17px}#legend{position:absolute;text-align:center;width:720px;left:9px;top:793px;font-size:16px;letter-spacing:.3px;color:#cedad3}
+#legend i{font-style:normal;color:#f2d69d}
+[data-k]{cursor:pointer;outline:none}.hover{opacity:0}[data-k]:hover .hover,[data-k]:focus-visible .hover{opacity:1}
+</style><body><main>
+<header><div class="brand"><svg width="37" height="37" viewBox="-20 -20 40 40" fill="none" stroke="currentColor"><circle r="17"/><circle r="14"/><path d="M0 -18L4 -4L17 0L4 4L0 18L-4 4L-17 0L-4 -4Z" fill="currentColor"/><circle r="2" fill="#203529"/></svg>辰序表业<small>CHENXU</small></div><div>机芯制造　 /　 月度交付复盘</div><div>2026 年 6 月　 ·　 模拟数据　 /　 01</div></header>
+<svg id="watch" viewBox="-370 -370 748 748" role="group" aria-label="60 个生产批次，沿表盘顺时针点选"></svg>
+<div id="legend"><i>顺时针 01–60 批</i>　　金圈为计划　 <span style="color:#ffa17e">向内短缺</span>　 <span style="color:#80dfcd">向外超产</span>　 虚线间隔 10 枚</div>
+<section id="report"><h1 id="headline"></h1><div id="lead"></div><div class="grid" id="grid"></div><div id="detail" aria-live="polite"></div></section>
+<footer><div>统计 6 款机芯、60 批，单位为枚。同款可合并交付，不同款不可替代。点表盘查看每批，方向键逐批移动。</div><button id="save">下载模拟原表 ↓</button></footer>
+</main><script id="source" type="application/json">[{"id":"M01","style":"潮汐","target":135,"finished":127},{"id":"M02","style":"潮汐","target":150,"finished":138},{"id":"M03","style":"潮汐","target":150,"finished":126},{"id":"M04","style":"潮汐","target":180,"finished":165},{"id":"M05","style":"潮汐","target":110,"finished":112},{"id":"M06","style":"潮汐","target":135,"finished":139},{"id":"M07","style":"潮汐","target":120,"finished":101},{"id":"M08","style":"潮汐","target":180,"finished":167},{"id":"M09","style":"潮汐","target":180,"finished":164},{"id":"M10","style":"潮汐","target":120,"finished":93},{"id":"M11","style":"苍穹","target":135,"finished":127},{"id":"M12","style":"苍穹","target":110,"finished":111},{"id":"M13","style":"苍穹","target":120,"finished":111},{"id":"M14","style":"苍穹","target":150,"finished":152},{"id":"M15","style":"苍穹","target":110,"finished":95},{"id":"M16","style":"苍穹","target":150,"finished":139},{"id":"M17","style":"苍穹","target":120,"finished":116},{"id":"M18","style":"苍穹","target":150,"finished":138},{"id":"M19","style":"苍穹","target":110,"finished":103},{"id":"M20","style":"苍穹","target":180,"finished":176},{"id":"M21","style":"北辰","target":160,"finished":156},{"id":"M22","style":"北辰","target":150,"finished":157},{"id":"M23","style":"北辰","target":135,"finished":133},{"id":"M24","style":"北辰","target":180,"finished":184},{"id":"M25","style":"北辰","target":140,"finished":134},{"id":"M26","style":"北辰","target":180,"finished":181},{"id":"M27","style":"北辰","target":120,"finished":122},{"id":"M28","style":"北辰","target":135,"finished":132},{"id":"M29","style":"北辰","target":160,"finished":156},{"id":"M30","style":"北辰","target":120,"finished":128},{"id":"M31","style":"初晓","target":110,"finished":112},{"id":"M32","style":"初晓","target":135,"finished":136},{"id":"M33","style":"初晓","target":150,"finished":146},{"id":"M34","style":"初晓","target":110,"finished":119},{"id":"M35","style":"初晓","target":140,"finished":148},{"id":"M36","style":"初晓","target":160,"finished":164},{"id":"M37","style":"初晓","target":150,"finished":148},{"id":"M38","style":"初晓","target":120,"finished":126},{"id":"M39","style":"初晓","target":120,"finished":120},{"id":"M40","style":"初晓","target":135,"finished":139},{"id":"M41","style":"星野","target":180,"finished":187},{"id":"M42","style":"星野","target":140,"finished":146},{"id":"M43","style":"星野","target":140,"finished":155},{"id":"M44","style":"星野","target":110,"finished":119},{"id":"M45","style":"星野","target":160,"finished":155},{"id":"M46","style":"星野","target":110,"finished":107},{"id":"M47","style":"星野","target":120,"finished":139},{"id":"M48","style":"星野","target":150,"finished":160},{"id":"M49","style":"星野","target":120,"finished":119},{"id":"M50","style":"星野","target":120,"finished":126},{"id":"M51","style":"云海","target":120,"finished":135},{"id":"M52","style":"云海","target":180,"finished":188},{"id":"M53","style":"云海","target":160,"finished":171},{"id":"M54","style":"云海","target":180,"finished":204},{"id":"M55","style":"云海","target":150,"finished":144},{"id":"M56","style":"云海","target":135,"finished":148},{"id":"M57","style":"云海","target":135,"finished":137},{"id":"M58","style":"云海","target":150,"finished":164},{"id":"M59","style":"云海","target":110,"finished":126},{"id":"M60","style":"云海","target":135,"finished":145}]</script><script>
+const $=id=>document.getElementById(id),D=JSON.parse($('source').textContent),abs=Math.abs,F=x=>x.toLocaleString('zh-CN'),pos='#86d8c6',neg='#ff9a72',gold='#f6d498',ink='#f6f1d9';
+let delta=v=>v.finished-v.target,sum=(a,f)=>a.reduce((n,x)=>n+f(x),0),signed=n=>n>0?'+'+n:n<0?'−'+abs(n):'0';
+const names=Array.from(new Set(D.map(v=>v.style))),model=names.map((name,i)=>{let r=D.filter(d=>d.style===name);return {name,i,a:sum(r,x=>x.target),b:sum(r,x=>x.finished),v:sum(r,delta)}}),bad=model.filter(v=>v.v<0),def=-sum(bad,x=>x.v),plus=sum(model.filter(v=>v.v>0),x=>x.v);
+$('headline').innerHTML='总量多了 '+sum(D,delta)+' 枚，<br>两款仍差 <strong>'+def+'</strong> 枚';
+$('lead').innerHTML='全厂计划 '+F(sum(D,x=>x.target))+' 枚，完工 '+F(sum(D,x=>x.finished))+' 枚。其余四款多做了 '+plus+' 枚，<br>补不了'+bad.map(x=>x.name+'的 '+abs(x.v)+' 枚').join('和')+'。优先补<b>潮汐</b>，占缺口 <b>'+(abs(bad[0].v)/def*100).toFixed(1)+'%</b>。';
+$('grid').innerHTML='<div class="lab"><span>款型</span><span>计划</span><span>完工</span><span>短缺　 ←　 0　→　 超产</span><span>差额</span></div>'+model.map(({name,i,a,b,v})=>'<div id="s'+i+'"><span><i>0'+(i+1)+'</i>'+name+'</span><span>'+F(a)+'</span><span>'+F(b)+'</span><span class="track"><b style="background:linear-gradient(to bottom,'+(v<0?'#ffba91,#e17c58':'#a8ead2,#5cbaa9')+');width:'+abs(v)*.39+'%;'+(v<0?'right:47%':'left:53%')+'"></b></span><span style="color:'+(v<0?neg:pos)+'">'+signed(v)+'</span></div>').join('');
+const rad=a=>a*Math.PI/180,point=(a,r)=>[Math.sin(rad(a))*r,-Math.cos(rad(a))*r].map(v=>v.toFixed(3)).join(','),turn=a=>'transform="rotate('+a+')"';
+const arc=(a,b,r,R)=>'M'+point(a,r)+' A'+r+','+r+' 0 0 1 '+point(b,r)+' L'+point(b,R)+' A'+R+','+R+' 0 0 0 '+point(a,R)+'Z';
+const tick=(a,r,R,c,w=1)=>'<path d="M'+point(a,r)+' L'+point(a,R)+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const text=(s,x,y,size,fill=ink,face='Georgia',extra='')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-family="'+face+'" font-size="'+size+'" fill="'+fill+'" '+extra+'>'+s+'</text>';
+const circle=(r,fill,stroke='none',w=1,more='')=>'<circle r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" '+more+'/>';
+const grad=(id,cs,vertical=false)=>'<linearGradient id="'+id+'" x1="0" y1="0" x2="'+(vertical?0:1)+'" y2="1">'+cs.map((c,i)=>'<stop offset="'+i/(cs.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+const metal=['#835938','#fae3af','#b88b60','#675238','#edcc8d','#fff2c8','#9d754c','#563d28','#d4ab77'];
+let svg='<defs>'+grad('metal',metal)+grad('inverse',metal.slice().reverse())+grad('side',metal,true)+grad('needle',['#fff3bf','#95653a','#ffdfa6'])+grad('p',['#b2f6d8','#56b7a7'])+grad('m',['#f48258','#ffd1a6'])+'<radialGradient id="enamel" cx=".36" cy=".22" r=".8"><stop stop-color="#224744"/><stop offset=".55" stop-color="#102c2b"/><stop offset="1" stop-color="#071a1b"/></radialGradient><filter id="shade" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="13"/></filter></defs>';
+svg+=circle(329,'#020909','none',0,'transform="translate(4 15)" filter="url(#shade)" opacity=".8"');
+svg+='<rect x="315" y="-18" width="33" height="36" rx="6" fill="url(#side)"/><rect x="343" y="-26" width="30" height="52" rx="8" fill="url(#side)"/>';
+for(let x=348;x<371;x+=3)svg+='<path d="M'+x+' -24 v48" stroke="#331c0f" stroke-opacity=".75"/>';
+svg+=circle(336,'url(#metal)','#0a1617',2)+circle(332,'url(#inverse)','#ffe8b7',1)+circle(326,'#714e35','#633e21',1);
+for(let i=0;i<420;i++)svg+=tick(i*360/420,319,327,i%2?'#614733':'#f2d49b',1.55);
+svg+=circle(319,'url(#metal)','#e1be85',1)+circle(312,'url(#enamel)','#15211f',3)+circle(307,'none','#ad8a58',.9);
+for(let i=0;i<480;i++)svg+=tick(i*.75,74,304,'rgba(179,229,208,'+(.018+.055*Math.pow(Math.cos(rad(i*.75+34)*2),6))+')',.85);
+for(let i=0;i<6;i++){
+ const angle=60*i;svg+='<path d="'+arc(angle+.3,angle+59.7,100,266)+'" fill="'+(i%2?'#ffffff06':'#00000009')+'"/>'+tick(angle,96,303,'#a8976c',1.2);
+}
+for(let r of [107,136,165,223,252])svg+=circle(r,'none','#9fbbb57a',.9,'stroke-dasharray="2 3"');
+for(let j=0;j<60;j++){
+ const a=j*6+3;svg+=tick(a,285,j%5===4?304:298,j%5===4?gold:'#c4b88f',j%5===4?3:1.25);
+ if(j%5===4||j===0){const [x,y]=point(a,274).split(',');svg+=text(String(j+1).padStart(2,'0'),x,y,15,gold)}
+}
+const radius=v=>194+v*2.9;
+for(let [i,v] of D.entries()){
+ let a=i*6+3,h=radius(delta(v)),col=delta(v)>0?'p':'m',l=Math.min(h,194),u=Math.max(h,194);
+ svg+='<g data-k="'+v.id+'" role="button" tabindex="0" aria-label="'+v.id+' '+v.style+'，差额 '+delta(v)+' 枚"><path d="'+arc(a-2.94,a+2.94,102,305)+'" fill="transparent"/><path class="hover" d="'+arc(a-2.9,a+2.9,102,305)+'" fill="#fff" fill-opacity=".17"/><path d="'+arc(a-2.14,a+2.14,l,Math.max(l+.8,u))+'" fill="url(#'+col+')"/><path d="M'+point(a-2.14,h)+'L'+point(a+2.14,h)+'" stroke="'+(delta(v)>0?'#cefff0':'#ffbf93')+'" stroke-width="1.5"/></g>';
+}
+svg+='<g pointer-events="none">'+circle(194,'none',gold,1.4)+circle(96,'#0b2222','url(#metal)',2.5)+circle(66,'none','#bba574',.75);
+for(let i=0;i<6;i++){
+ let a=60*i+30;
+ if(i===1||i===4){
+  const x=i===1?81:-81;
+  svg+=text(names[i][0],x,-10,16,'#f2dbad','SimSun')+text(names[i][1],x,10,16,'#f2dbad','SimSun');continue
+ }
+ svg+='<g '+turn(a+(i===2||i===3||i===1?180:0))+'>'+text(names[i],0,(i===2||i===3||i===1?1:-1)*81,17,'#f2dbad','SimSun','font-weight="bold" letter-spacing="2"')+'</g>'
+}
+svg+=text('辰 序',0,-39,17,gold,'SimSun')+text('CHENXU',0,36,12,gold,'Georgia','letter-spacing="2"')+'<g id="pointer"></g>'+circle(11,'url(#metal)','#3a2e25',2)+circle(5,'#0a2423','#ffefc9',1.2)+'</g>';
+$('watch').innerHTML=svg;
+let index=9;const nodes=[...document.querySelectorAll('[data-k]')];
+function select(i){
+ index=i;const d=D[i],v=delta(d),a=i*6+3,h=radius(v);
+ for(const r of model)$('s'+r.i).classList.toggle('picked',r.name===d.style);
+ nodes.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));
+ $('pointer').innerHTML='<g '+turn(a)+'><path d="M-4 30 L-3 -25 L-1 -'+h+' L1 -'+h+' L3 -25 L4 30Z" fill="url(#needle)" stroke="#352912" stroke-width=".9"/><circle cy="-'+h+'" r="6.5" fill="#102927" stroke="#ffe4aa" stroke-width="3"/><path d="M-5 -304 l5 9 5 -9Z" fill="#fff2c3"/></g>';
+ $('detail').innerHTML='<b>'+d.id+'　'+d.style+'</b>　计划 <em>'+d.target+'</em>　完工 <em>'+d.finished+'</em>　<span style="color:'+(v<0?neg:pos)+'">'+(v<0?'短缺 '+abs(v)+' 枚':v>0?'多做 '+v+' 枚':'刚好达标')+'</span><p>'+d.style+'共 10 批，合计'+(model[Math.floor(i/10)].v<0?'还缺 ':'多做 ')+abs(model[Math.floor(i/10)].v)+' 枚。'+(i===9?'本批短缺量为全厂最高。':'单批差额按完工减计划计算。')+'</p>'
+}
+nodes.forEach((el,i)=>{el.onclick=()=>select(i);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(i)}if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();let j=(i+(e.key==='ArrowRight'?1:59))%60;nodes[j].focus();select(j)}}});select(index);
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='辰序表业-模拟批次.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+function fit(){let s=Math.min(innerWidth/1440,innerHeight/900);document.querySelector('main').style.transform='translate('+((innerWidth-1440*s)/2)+'px,'+((innerHeight-900*s)/2)+'px) scale('+s+')'}onresize=fit;fit()
+</script></body></html>

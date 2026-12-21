@@ -13,6 +13,14 @@ The two categories with the highest March return rates made up 75% of shipments 
 
 [Bring your own data](#bring-your-own-data) · [Install](#install-and-use)
 
+## Fifteen first drafts from 7.3
+
+[![Record pressing: a preview of the actual 7.3 work](docs/portfolio/7-3/preview/H02.jpg)](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/H02.html)
+
+**[Browse all fifteen works](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/)** · [ASML: growth rate vs. growth contribution](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/R03.html) · [LEGO: profit vs. cash](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/R05.html) · [A complete 20-page satellite operations yearbook](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/U05.html)
+
+Five thematic works, five analyses of public filings with sources, and five other industry briefs using synthetic data. Available PDFs and reusable configurations are linked beside their works. The examples are in Chinese.
+
 ## Six questions. Six different charts.
 
 | Seat map · Who can still sit together? | Heatmap · Who leads when readings are missing? |
@@ -266,7 +274,7 @@ Open `sample.html`. The helper writes `sample.data.json` beside it. It supports 
 
 ## Repository guide
 
-This selected public release **6.0.0-rc.13.2+public.1** contains a subset of the scripts, notes and examples from **6.0.0-rc.13.2**, not a mirror of other installations. Archived examples reflect the versions that produced them. [Release scope](PUBLIC-RELEASE.md) · [Capabilities and limits](references/capability-evidence.md)
+This public distribution tracks the current **7.3.0** skill. Historical work retains its original provenance. [Release scope](PUBLIC-RELEASE.md) · [Evidence and limitations](references/capability-evidence.md)
 
 | Path | Contents |
 | --- | --- |

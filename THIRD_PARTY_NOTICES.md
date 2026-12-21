@@ -27,3 +27,7 @@ This attribution statement is not an exhaustive proof of originality. The bounde
 ## Public data in current reports
 
 Published interactive reports use reported figures from the [MiniMax M4 technical report](https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf), the [DeepSeek V4.1 Flash technical report](https://arxiv.org/html/2609.19969) and its cited deployment tests, [Microsoft Investor Relations](https://www.microsoft.com/en-us/Investor/), and [Port of Los Angeles container statistics](https://www.portoflosangeles.org/business/statistics/container-statistics). Each report cites its source and comparison conditions. The public works contain original layouts and charts derived from reported facts.
+
+## 7.3 · Independent public-filing studies
+
+The [five financial studies](docs/portfolio/7-3/index.html#R) show calculations from filings by Walmart, NIKE, ASML, Levi Strauss and the LEGO Group. Each links to its original disclosure. Public facts, company names and trademarks are not claimed as Jee property; these studies are not commissioned or endorsed by the companies. The other ten first drafts use synthetic data. Screenshots depict the actual Jee outputs. No third-party comparison arms or benchmark reviewers’ private records are distributed.

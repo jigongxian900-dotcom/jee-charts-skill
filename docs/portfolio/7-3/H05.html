@@ -1,0 +1,457 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=1440"><title>沿岸 · 货运专列</title>
+<style>@page{size:1440px 900px;margin:0}
+*{box-sizing:border-box}html,body{padding:0;margin:0}body{font:17px/1.45 Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact} .sheet{position:relative;width:1440px;height:900px;isolation:isolate;break-after:page;overflow:clip} .sheet:last-of-type{break-after:auto}
+button,[data-k]{font:inherit;background:transparent;cursor:pointer;padding:0;color:inherit;border:0}button:focus-visible,[data-k]:focus-visible{outline:3px solid var(--focus);outline-offset:-2px;z-index:6} [data-k]:hover{filter:brightness(1.17);box-shadow:inset 0 0 0 2px var(--focus)}[data-k][aria-checked=true],[data-k][aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--focus);z-index:4}
+h1,h2,p{margin:0} em,i{font-style:normal} .serif{font-family:Georgia,"Noto Serif SC","STSong",serif} .abs{position:absolute}.row{display:flex;align-items:center}.space{display:flex;align-items:center;justify-content:space-between} .modes{display:flex;align-items:center;gap:4px}.modes button{font-size:18px;font-weight:bold;min-width:66px;line-height:35px;border:1px solid var(--dim);padding:0 10px}.modes button[aria-pressed=true]{color:var(--bg);background:var(--hot);border-color:var(--hot)}
+[data-answer]{font-size:28px;line-height:1;font-weight:800;color:var(--hot)}.mono{font-family:Consolas,monospace}footer{font-size:15px}svg{display:block}svg text{font-family:Arial,"Microsoft YaHei",sans-serif}
+[data-detail]{font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:center;gap:23px}[data-detail] strong{font-weight:700}[data-detail] b{color:var(--hot)}.help{font-size:14px;letter-spacing:1px}.mark{display:flex;position:relative;align-items:center;justify-content:center}
+
+.sheet{--bg:#f2f3eb;--hot:#bc3a1d;--focus:#06725f;color:#142e37;background:var(--bg);padding:25px 46px}.mast{height:47px;border-block:2px solid #162e36;font-weight:bold;letter-spacing:3px}.mast b{background:#162e36;color:white;padding:7px 15px;font-size:20px;letter-spacing:4px}.mast span{font:16px Consolas,"Microsoft YaHei";letter-spacing:2px}.mast i{width:96px;height:22px;display:inline-block;background:repeating-linear-gradient(-60deg,#d04720 0 7px,transparent 7px 13px)}h1{font-size:47px;line-height:1.22;margin:20px 0 10px;font-weight:900}em{color:var(--hot)}p{font-size:19px}.pitch{position:absolute;top:91px;right:48px;width:532px;border-left:1px solid;padding-left:24px;line-height:1.7}.pitch b{font-size:22px}.chart{margin-top:7px}.chart text{font-weight:700;text-anchor:middle;fill:#162e36;font-size:17px}.chart .seg{font-size:23px}.chart .risk{fill:var(--hot)}.chart .light{fill:white}.chart .sno{font-size:13px}.chart .post{fill:#72f3ce}.legend{font-size:16px;margin-top:14px}.legend strong{color:#006e5c}.legend i{display:inline-block;width:23px;height:12px;margin:0 5px 0 12px;background:#193744}.legend i.amber{background:repeating-linear-gradient(-60deg,#e57138 0 5px,#ffd16d 5px 8px)}.list{display:grid;grid-template-columns:repeat(20,1fr);gap:4px 5px}.list button{height:50px;background:#dce5df;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:4px 5px;line-height:1}.list b{font:bold 13px Consolas}.list span{font:bold 15px Arial}.list i{width:100%;position:relative;height:9px;background:#c1d0cf}.list u{height:9px;position:absolute;background:#416674}.list button.ok{background:#f8d7b8;box-shadow:inset 0 0 0 1px #ad431e}.list button.ok u{background:#c34d22}.list button[aria-pressed=true]{background:#056755;color:white;box-shadow:none}.list button[aria-pressed=true] u{background:#0f4a40}.list button[aria-pressed=true] i{background:#bcf6de}.list button:focus-visible{outline-color:#ef8538}.tabletitle{height:39px;font-size:16px;border-top:1px solid #567279}.read{position:absolute;left:46px;right:46px;bottom:60px;height:49px;background:#193940;color:white;padding:0 16px}.read b{color:#92f7de}.read [data-detail]{gap:13px}footer{position:absolute;bottom:20px;left:46px;right:46px;color:#3f585d;font-size:15px}.rail{font-size:16px}.chart .base{font-size:15px}.chart .stripe{fill:#bd461b}.chart .warn{fill:#ff771f}
+</style><body><script id="source" type="application/json">{
+  "title": "沿岸 · 货运专列",
+  "question": "单向 15 站，站号从 1 起。60 票预订，a 为装车站号，b 为卸车站号，boxes 为箱数。每站先卸后装，所占区间左闭右开。每个相邻站间运力 300 箱。最挤区间在哪里？若所有预订都承接，至少要全程加多少箱运力？若不能加运力，只能整票顺延一票，哪一票以最小顺延箱数消除所有超订？并列先取占用区间数更少者，再取编号最小者。若一票无解，说明原因。区分箱数与箱区间。",
+  "delivery": "高密度交互单图，原始记录均可点选和键盘回查。",
+  "pages": 1,
+  "brief": "按原表制作中文经营分析。图形直接表达判断、参照与反例，所有结论可沿数据追溯。保留期间、单位、来源、样本、缺失语义和推断边界。设计自主。",
+  "data": {
+    "source": "模拟经营题",
+    "name": "沿岸 · 货运专列",
+    "period": "2026 年 9 月 12 日拟开行车次",
+    "stations": [
+      "晓岬",
+      "海沙",
+      "云浦",
+      "瓷湾",
+      "星汀",
+      "雁堤",
+      "银桥",
+      "松门",
+      "青沼",
+      "鹿津",
+      "泊溪",
+      "丹城",
+      "盐屿",
+      "晚礁",
+      "东港"
+    ],
+    "capacity": 300,
+    "ask": "单向 15 站，站号从 1 起。60 票预订，a 为装车站号，b 为卸车站号，boxes 为箱数。每站先卸后装，所占区间左闭右开。每个相邻站间运力 300 箱。最挤区间在哪里？若所有预订都承接，至少要全程加多少箱运力？若不能加运力，只能整票顺延一票，哪一票以最小顺延箱数消除所有超订？并列先取占用区间数更少者，再取编号最小者。若一票无解，说明原因。区分箱数与箱区间。",
+    "rows": [
+      {
+        "id": "R01",
+        "a": 8,
+        "b": 12,
+        "boxes": 11
+      },
+      {
+        "id": "R02",
+        "a": 10,
+        "b": 14,
+        "boxes": 7
+      },
+      {
+        "id": "R03",
+        "a": 5,
+        "b": 10,
+        "boxes": 23
+      },
+      {
+        "id": "R04",
+        "a": 5,
+        "b": 11,
+        "boxes": 18
+      },
+      {
+        "id": "R05",
+        "a": 6,
+        "b": 11,
+        "boxes": 10
+      },
+      {
+        "id": "R06",
+        "a": 2,
+        "b": 5,
+        "boxes": 18
+      },
+      {
+        "id": "R07",
+        "a": 8,
+        "b": 12,
+        "boxes": 8
+      },
+      {
+        "id": "R08",
+        "a": 2,
+        "b": 5,
+        "boxes": 7
+      },
+      {
+        "id": "R09",
+        "a": 12,
+        "b": 14,
+        "boxes": 8
+      },
+      {
+        "id": "R10",
+        "a": 6,
+        "b": 10,
+        "boxes": 15
+      },
+      {
+        "id": "R11",
+        "a": 8,
+        "b": 13,
+        "boxes": 17
+      },
+      {
+        "id": "R12",
+        "a": 8,
+        "b": 11,
+        "boxes": 23
+      },
+      {
+        "id": "R13",
+        "a": 9,
+        "b": 14,
+        "boxes": 21
+      },
+      {
+        "id": "R14",
+        "a": 6,
+        "b": 11,
+        "boxes": 10
+      },
+      {
+        "id": "R15",
+        "a": 11,
+        "b": 14,
+        "boxes": 15
+      },
+      {
+        "id": "R16",
+        "a": 10,
+        "b": 14,
+        "boxes": 22
+      },
+      {
+        "id": "R17",
+        "a": 14,
+        "b": 15,
+        "boxes": 10
+      },
+      {
+        "id": "R18",
+        "a": 2,
+        "b": 7,
+        "boxes": 18
+      },
+      {
+        "id": "R19",
+        "a": 14,
+        "b": 15,
+        "boxes": 20
+      },
+      {
+        "id": "R20",
+        "a": 11,
+        "b": 12,
+        "boxes": 7
+      },
+      {
+        "id": "R21",
+        "a": 3,
+        "b": 8,
+        "boxes": 16
+      },
+      {
+        "id": "R22",
+        "a": 3,
+        "b": 7,
+        "boxes": 22
+      },
+      {
+        "id": "R23",
+        "a": 6,
+        "b": 9,
+        "boxes": 14
+      },
+      {
+        "id": "R24",
+        "a": 6,
+        "b": 7,
+        "boxes": 7
+      },
+      {
+        "id": "R25",
+        "a": 3,
+        "b": 5,
+        "boxes": 16
+      },
+      {
+        "id": "R26",
+        "a": 6,
+        "b": 8,
+        "boxes": 22
+      },
+      {
+        "id": "R27",
+        "a": 14,
+        "b": 15,
+        "boxes": 8
+      },
+      {
+        "id": "R28",
+        "a": 13,
+        "b": 15,
+        "boxes": 17
+      },
+      {
+        "id": "R29",
+        "a": 12,
+        "b": 15,
+        "boxes": 12
+      },
+      {
+        "id": "R30",
+        "a": 3,
+        "b": 9,
+        "boxes": 26
+      },
+      {
+        "id": "R31",
+        "a": 6,
+        "b": 7,
+        "boxes": 13
+      },
+      {
+        "id": "R32",
+        "a": 7,
+        "b": 12,
+        "boxes": 21
+      },
+      {
+        "id": "R33",
+        "a": 11,
+        "b": 13,
+        "boxes": 27
+      },
+      {
+        "id": "R34",
+        "a": 5,
+        "b": 7,
+        "boxes": 12
+      },
+      {
+        "id": "R35",
+        "a": 9,
+        "b": 15,
+        "boxes": 8
+      },
+      {
+        "id": "R36",
+        "a": 12,
+        "b": 15,
+        "boxes": 25
+      },
+      {
+        "id": "R37",
+        "a": 3,
+        "b": 7,
+        "boxes": 17
+      },
+      {
+        "id": "R38",
+        "a": 2,
+        "b": 6,
+        "boxes": 11
+      },
+      {
+        "id": "R39",
+        "a": 14,
+        "b": 15,
+        "boxes": 19
+      },
+      {
+        "id": "R40",
+        "a": 8,
+        "b": 9,
+        "boxes": 14
+      },
+      {
+        "id": "R41",
+        "a": 10,
+        "b": 11,
+        "boxes": 14
+      },
+      {
+        "id": "R42",
+        "a": 7,
+        "b": 11,
+        "boxes": 16
+      },
+      {
+        "id": "R43",
+        "a": 12,
+        "b": 13,
+        "boxes": 10
+      },
+      {
+        "id": "R44",
+        "a": 10,
+        "b": 15,
+        "boxes": 24
+      },
+      {
+        "id": "R45",
+        "a": 4,
+        "b": 5,
+        "boxes": 21
+      },
+      {
+        "id": "R46",
+        "a": 13,
+        "b": 14,
+        "boxes": 4
+      },
+      {
+        "id": "R47",
+        "a": 8,
+        "b": 12,
+        "boxes": 21
+      },
+      {
+        "id": "R48",
+        "a": 7,
+        "b": 13,
+        "boxes": 13
+      },
+      {
+        "id": "R49",
+        "a": 14,
+        "b": 15,
+        "boxes": 25
+      },
+      {
+        "id": "R50",
+        "a": 11,
+        "b": 14,
+        "boxes": 8
+      },
+      {
+        "id": "R51",
+        "a": 1,
+        "b": 5,
+        "boxes": 11
+      },
+      {
+        "id": "R52",
+        "a": 4,
+        "b": 10,
+        "boxes": 6
+      },
+      {
+        "id": "R53",
+        "a": 11,
+        "b": 15,
+        "boxes": 18
+      },
+      {
+        "id": "R54",
+        "a": 4,
+        "b": 10,
+        "boxes": 20
+      },
+      {
+        "id": "R55",
+        "a": 13,
+        "b": 15,
+        "boxes": 5
+      },
+      {
+        "id": "R56",
+        "a": 11,
+        "b": 14,
+        "boxes": 9
+      },
+      {
+        "id": "R57",
+        "a": 6,
+        "b": 9,
+        "boxes": 27
+      },
+      {
+        "id": "R58",
+        "a": 9,
+        "b": 12,
+        "boxes": 13
+      },
+      {
+        "id": "R59",
+        "a": 4,
+        "b": 9,
+        "boxes": 7
+      },
+      {
+        "id": "R60",
+        "a": 2,
+        "b": 4,
+        "boxes": 10
+      }
+    ]
+  }
+}
+</script><script>
+const N=5;
+const source=JSON.parse(document.getElementById('source').textContent),data=source.data, sum=(a,f=x=>x)=>a.reduce((s,x,i)=>s+f(x,i),0),range=n=>Array.from({length:n},(_,i)=>i),html=(a,f)=>a.map(f).join(''),fmt=x=>x.toLocaleString('en-US'),sg=x=>x>0?'+'+fmt(x):fmt(x),pct=(a,b=100,n=2)=>(100*a/b).toFixed(n)+'%',add=(a)=>{let x=sum(a,r=>r[0]),y=sum(a,r=>r[1]||0);return {x,y,r:x/y*100}},pad=x=>('0'+x).slice(-2),svg=(w,h,s,cl='')=>`<svg class="${cl}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`
+function page(content){
+let el=document.createElement('section');el.className='sheet';el.innerHTML=content;document.body.append(el);return el}
+function attrs(p,i,l){return `data-k="${i}" id="k${p}_${i}" role="radio" aria-checked="false" aria-label="${l}" tabindex="0"`}
+function events(el,cb){
+const a=[...el.querySelectorAll('[data-k]')];let last
+function select(k){let z=a.find(x=>x.dataset.k==k);for(let t of [last,z])if(t)t.setAttribute(t.tagName=='BUTTON'?'aria-pressed':'aria-checked',String(t==z));last=z;cb(k,z)}
+a.forEach((b,i)=>{b.onclick=()=>{b.focus({preventScroll:true});select(b.dataset.k)};b.onkeydown=e=>{if([' ','Enter'].includes(e.key)&&b.tagName!='BUTTON'){e.preventDefault();select(b.dataset.k)}let di={ArrowRight:1,ArrowLeft:-1,ArrowUp:-1,ArrowDown:1}[e.key];if(di){e.preventDefault();let t=a[(i+di+a.length)%a.length];t.focus();select(t.dataset.k)}}})
+return select}
+function model(p){
+let d=data[p],n=d.count,fn=([x,y])=>N==1&&p?x-y:N==2&&p?x:100*x/y,hit=([x,y],t)=>N==1&&p?x-y<t:N==2&&p?x>=t:x*100>=t*y
+let rows=d.names.map((name,i)=>{let a=d.values.slice(i*n,i*n+n),v=a.map(fn),{x,y,r}=add(a);return {name,i,a,v,x,y,r,total:sum(v),counts:d.threshold.map(t=>a.filter(q=>hit(q,t)).length)}})
+return {d,p,n,fn,hit,rows}}
+function controls({d,p},op,unit,den){
+return `<div class="row switch"><div class="modes">${op}  ${html(d.threshold,(t,j)=>`<button id="m${p}_${j}" data-mode="${j}" aria-pressed="${j==1}">${t}${unit}</button>`)}</div><div class="row answers">  <b data-answer></b> / ${d.values.length} ${den}</div></div>`}
+const detail=`<div data-detail aria-live="polite"></div>`
+function activate(el,{p,d,n,fn,hit,rows},init,draw,highlight=()=>{}){
+let j=1,k=init,marks=[...el.querySelectorAll('[data-k]')],modes=[...el.querySelectorAll('[data-mode]')]
+function show(){
+let i=Math.floor(k/n),day=k%n+1,month=[0,2,4,6][N],a=d.values[k],v=fn(a),t=d.threshold[j],label=N==1?p?`净票款 ${a[0]} 元　成本 ${a[1]} 元　<b>贡献 ${v} 元</b>`:`售出 ${a[0]} 票　可售 ${a[1]} 座　<b>上座率 ${pct(v)}</b>`:N==2?p?`<b>停机 ${a[0]} 分钟</b>`:`不合格 ${a[0]} 件　抽检 ${a[1]} 件　<b>不合格率 ${pct(v)}</b>`:p?`返馆 ${a[0]} 人　新办 ${a[1]} 人　<b>返馆率 ${pct(v)}</b>`:`新办 ${a[0]} 人　首访 ${a[1]} 人　<b>办卡率 ${pct(v)}</b>`
+el.querySelector('[data-detail]').innerHTML=`<strong>${d.names[i]}　${month}月${day}日</strong><span>${label}</span><span>${hit(a,t)?'命中':'未命中'} ${N==1&&p?'＜':'≥'} ${t}${p&&N<3?N==1?' 元':' 分钟':'%'}</span>`
+highlight(i,day,k)}
+function render(){
+let t=d.threshold[j],statuses=d.values.map(v=>hit(v,t));el.querySelector('[data-answer]').textContent=statuses.filter(Boolean).length
+modes.forEach((b,m)=>b.setAttribute('aria-pressed',m==j));marks.forEach(b=>b.classList.toggle('hit',statuses[+b.dataset.k]));el.querySelectorAll('[data-num]').forEach(b=>b.textContent=rows[b.dataset.num].counts[j]);draw(j,t,statuses);show()}
+let sel=events(el,z=>{k=+z;show()});modes.forEach((b,m)=>b.onclick=()=>{j=m;render()});sel(init);render()}
+
+
+const {rows,stations,capacity}=data,segs=stations.slice(1).map((_,i)=>i+1),covers=(r,j)=>r.a<=j&&r.b>j,loads=segs.map(j=>sum(rows,r=>covers(r,j)?r.boxes:0)),peak=Math.max(...loads),idx=loads.indexOf(peak)+1,over=segs.filter(j=>loads[j-1]>capacity),results=rows.map(r=>{let v=segs.map(j=>loads[j-1]-(covers(r,j)?r.boxes:0));return {...r,v,newPeak:Math.max(...v),dist:r.b-r.a}}),choices=results.filter(r=>r.newPeak<=capacity).sort((a,b)=>a.boxes-b.boxes||a.dist-b.dist||a.id.localeCompare(b.id)),base=choices[0],ex=results.find(r=>r.id=='R12'),x=i=>43+90*i,s=.79,baseline=288
+let el=page(`<div class="mast space"><b>沿岸　/　货运专列</b><span>2026.09.12　　晓岬　→　东港　　 15 站　 /　 60 票</span><i></i></div>
+<h1>${stations[idx-1]}至${stations[idx]}最挤，全接需<em>加 ${peak-capacity} 箱</em></h1><p>${html(over,j=>`${stations[j-1]}至${stations[j]}超 ${loads[j-1]-capacity} 箱　`)}全程按最大缺口扩容。</p>
+<div class="pitch"><b>不加运力，最少顺延 <em>${base.id} 的 ${base.boxes} 箱</em></b><br>第 ${base.a} 站装、第 ${base.b} 站卸，覆盖两处超订，降至 ${over.map(j=>base.v[j-1]).join('、')} 箱。<br>${ex.id} 虽有 ${ex.boxes} 箱，却从第 ${ex.a} 站才装，前段仍超 ${ex.newPeak-capacity} 箱。</div>
+<div class="legend row"><b>区间载量 / 箱</b> <i></i>原载量（柱顶）　<i class="amber"></i>选中票的箱数　<strong>绿字为顺延后载量</strong>　</div>
+<div class="chart"></div><div class="tabletitle space"><span><b>60 票预订</b>　票号 · 箱数　／　小条按同一站序标出占用范围</span><span>全部可行票按箱数升序　<em><b>${choices.map(r=>r.id+' · '+r.boxes+' 箱').join('　 ')}</b></em>　最少箱数无并列</span></div>
+<div class="list">${html(results,r=>`<button aria-label="${r.id} ${r.boxes} 箱" id="${r.id}" data-k="${r.id}" aria-pressed="false" class="${choices.includes(r)?'ok':''}"><b>${r.id}</b><span>${r.boxes}</span><i><u style="left:${100*(r.a-1)/14}%;width:${100*r.dist/14}%"></u></i></button>`)}</div>
+<div class="read space">${detail}<span class="help">点选或用方向键换票</span></div>
+<footer class="space"><span>模拟经营数据　·　2026 年 9 月 12 日拟开行　·　60 票齐全，先卸后装，占用 [装车站, 卸车站)</span><span>原订 ${sum(rows,r=>r.boxes)} 箱，累计 ${fmt(sum(loads))} 箱区间＝各票箱数 × 所占区间数之和</span></footer>`)
+events(el,k=>{let r=results.find(z=>z.id==k),yc=baseline-s*capacity
+el.querySelector('.chart').innerHTML=svg(1348,345,`<defs><pattern id="cargo" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="9" height="9" fill="#ffbe52"/><rect width="5" height="9" fill="#e36728"/></pattern>
+<pattern id="wall" width="11" height="10" patternUnits="userSpaceOnUse"><rect width="11" height="10" fill="#1b3c47"/><rect width="3" height="10" fill="#274b56"/></pattern></defs>
+${html(segs,j=>{let X=x(j-1)+5,y=baseline-loads[j-1]*s,h=r.v[j-1]*s,l=baseline-h,select=covers(r,j);return `<rect x="${X}" y="${l}" width="80" height="${h}" fill="url(#wall)"/><rect x="${X}" y="${y}" width="80" height="${l-y}" fill="url(#cargo)"/><text x="${X+40}" y="${(loads[j-1]>255&&loads[j-1]<300)?(yc-8):y-9}" style="paint-order:stroke;stroke:#f2f3eb;stroke-width:6px" class="seg ${over.includes(j)?'risk':''}">${loads[j-1]}</text>${select?`<text x="${X+40}" y="${Math.min(280,Math.max(l+24,yc+24))}" class="post" style="paint-order:stroke;stroke:#1b3c47;stroke-width:4px">${r.v[j-1]}</text>`:''}${over.includes(j)?`<path d="M${X} ${y}h80" stroke="#ca4219" stroke-width="4"/>`:''}`})}
+<path d="M42 ${yc}H1304" stroke="#d9491c" stroke-width="2" stroke-dasharray="7 4"/><text x="24" y="${yc+5}" class="risk">${capacity}</text>
+<path d="M43 ${baseline}H1303" stroke="#162e36" stroke-width="4"/>
+<path d="M${x(r.a-1)} ${baseline}H${x(r.b-1)}" stroke="#0aa888" stroke-width="7"/>
+${html(stations,(name,i)=>`<circle cx="${x(i)}" cy="${baseline}" r="6" fill="${[r.a,r.b].includes(i+1)?'#127156':'#f2f3eb'}" stroke="#173741" stroke-width="2"/><text class="sno" x="${x(i)}" y="${baseline+24}">${pad(i+1)}</text><text x="${x(i)}" y="${baseline+45}">${name}</text>`)}
+<text x="1080" y="21" style="font-size:16px">${r.id}　顺延后峰值 ${r.newPeak} 箱　·　${r.newPeak>capacity?'仍超 '+(r.newPeak-capacity)+' 箱':'所有区间均在限额内'}</text>`)
+el.querySelector('[data-detail]').innerHTML=`<strong>${k}　${r.a} 站${stations[r.a-1]} → ${r.b} 站${stations[r.b-1]}</strong>　${r.boxes} 箱 × ${r.dist} 段＝${r.boxes*r.dist} 箱区间　<b>顺延后峰值 ${r.newPeak} 箱</b> ${r.newPeak<=capacity?'可行':'仍超订 '+(r.newPeak-capacity)+' 箱'}　全程剩 ${fmt(sum(r.v))} 箱区间`
+})(base.id)
+
+
+
+
+</script></body></html>

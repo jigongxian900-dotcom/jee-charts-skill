@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict'),{verify,day}=require('./verify-readout.cjs'),balance=require('./change-balance.cjs');
+const sample='甲 2月29日 周四 −1,205 件';
+const run=(text,change={})=>verify({requiredStates:['初始'],states:[{name:'初始',expected:[{id:'k',date:'2024-02-29',tokens:['甲','2月29日',-1205,'件'],...change}],observed:[['k',text]]}]});
+assert(run(sample).pass);
+for(const f of ['周undefined','周五','周四 NaN','周四 null','周四 [object Object]','星期日','周四 Invalid Date'])assert(!run(sample.replace('周四',f)).pass);
+assert(!run(sample.replace('−','')).pass);
+assert(!run(sample.replace('1,205','1,205.5')).pass);
+assert(!run(sample.replace('件','元')).pass);
+assert(!run(sample,{exact:'different'}).pass);
+assert(!verify({requiredStates:['a'],states:[]}).pass);
+assert.throws(()=>day('2023-02-29'));assert.equal(day('2024-03-01'),'五');
+const q={unit:'项',rows:[['a',0,3],['b',4,0],['c',2,5]],comparable:true,completePartition:true};
+let b=balance(q);assert.deepEqual([b.up,b.downMagnitude,b.net,b.offset],['6','4','2','4']);assert.deepEqual(b.highestIncrease,['a','c']);
+assert.deepEqual(b.withoutEach.map(x=>x.directionChanges),[true,false,true]);
+assert.deepEqual(balance({...q,rows:[['a',0,0]]}).highestIncrease,[]);
+assert.equal(balance({...q,rows:[['a',null,0]]}).status,'partial');
+assert.equal(balance({...q,comparable:false}).items[0].delta,null);
+assert.equal(balance({...q,completePartition:false}).status,'partial');
+assert.throws(()=>balance({...q,rows:[...q.rows,q.rows[0]]}));
+assert.equal(balance({...q,rows:[['k',-Number.MAX_SAFE_INTEGER,Number.MAX_SAFE_INTEGER]]}).net,'18014398509481982');
+console.log('PASS readout dates, missing states, placeholder text, sign, units, change balances, ties, nulls and leave-one-out')

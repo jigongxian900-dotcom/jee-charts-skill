@@ -1,0 +1,168 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>风场 · 停机尾部</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);print-color-adjust:exact;-webkit-print-color-adjust:exact} .sheet{position:relative;width:1440px;height:900px;background:var(--paper);padding:36px 60px 0;break-inside:avoid;break-after:page}.sheet:last-child{break-after:auto} @page{size:1440px 900px;margin:0}h1,h2,h3,p{margin:0} h1{font-size:46px;line-height:1.32;letter-spacing:-1px;margin:23px 0 9px} h2{font-size:23px}h3{font-size:19px} .desk,footer,.flex{display:flex;justify-content:space-between;align-items:center}.desk{height:44px;padding-bottom:15px;border-bottom:2px solid;font-size:17px;font-weight:bold;letter-spacing:1.5px}.tag{display:flex;gap:18px;align-items:center}.tag i{color:var(--hot);font:700 18px Bahnschrift,Arial;letter-spacing:2px}.sub,p{font-size:20px;line-height:1.65}.sub,footer,.muted{color:var(--muted)}footer{position:absolute;left:60px;bottom:24px;width:1320px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}.hot{color:var(--hot)}.big{font-family:Bahnschrift,Arial;font-weight:600}svg{display:block;overflow:visible}button,.file{display:inline-block;position:relative;cursor:pointer;border:1px solid var(--rule);background:transparent;color:inherit;font:600 16px 'Microsoft YaHei';padding:8px 18px;line-height:1.4}button:hover,.file:hover{border-color:var(--ink)}button[aria-pressed="true"]{color:var(--paper);background:var(--ink);border-color:var(--ink)}button:focus-visible,.file:focus-within{outline:3px solid var(--hot);outline-offset:3px} .file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer} @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style><body><main></main><script id="source" type="application/json">{
+  "title": "风场 · 停机尾部",
+  "question": "各场典型机组和最坏个案是否指向同一优先级？给出中位数、P90 和去除最大值后的均值，P90 用升序第 ceil(0.9n) 项。",
+  "delivery": "分布单图 PDF",
+  "pages": 1,
+  "brief": "按原表制作中文经营分析。图形直接表达判断、参照与反例，所有结论可沿数据追溯。保留期间、单位、来源、样本、缺失语义和推断边界。设计自主。",
+  "data": {
+    "source": "独立合成数据，仅供测试",
+    "unit": "4 月每台累计停机小时，null 未上报",
+    "fields": [
+      "场",
+      "场内机号",
+      "小时"
+    ],
+    "rows": [
+      [
+        "南",
+        1,
+        0
+      ],
+      [
+        "南",
+        2,
+        2
+      ],
+      [
+        "南",
+        3,
+        3
+      ],
+      [
+        "南",
+        4,
+        4
+      ],
+      [
+        "南",
+        5,
+        5
+      ],
+      [
+        "南",
+        6,
+        5
+      ],
+      [
+        "南",
+        7,
+        5
+      ],
+      [
+        "南",
+        8,
+        5
+      ],
+      [
+        "南",
+        9,
+        6
+      ],
+      [
+        "南",
+        10,
+        6
+      ],
+      [
+        "南",
+        11,
+        8
+      ],
+      [
+        "南",
+        12,
+        86
+      ],
+      [
+        "北",
+        1,
+        4
+      ],
+      [
+        "北",
+        2,
+        5
+      ],
+      [
+        "北",
+        3,
+        6
+      ],
+      [
+        "北",
+        4,
+        7
+      ],
+      [
+        "北",
+        5,
+        7
+      ],
+      [
+        "北",
+        6,
+        8
+      ],
+      [
+        "北",
+        7,
+        9
+      ],
+      [
+        "北",
+        8,
+        10
+      ],
+      [
+        "北",
+        9,
+        10
+      ],
+      [
+        "北",
+        10,
+        12
+      ],
+      [
+        "北",
+        11,
+        15
+      ],
+      [
+        "北",
+        12,
+        null
+      ]
+    ]
+  }
+}
+</script><script>(()=>{const $=s=>document.querySelector(s),raw=JSON.parse($('#source').textContent),D=raw.data,r=D.rows,all=(ar,f)=>ar.map(f).join(''),sum=a=>a.reduce((u,v)=>u+v,0),uniq=a=>[...new Set(a)],num=(n,p=2)=>+n.toFixed(p),fmt=n=>n>0?'+'+n:String(n).replace('-','−'),I='var(--ink)',H='var(--hot)',M='var(--muted)',P='var(--paper)',R='var(--rule)';
+  function head(tag,eng,nav){return `<div class="desk"><div class="tag"><i>${eng}</i>${tag}</div><div>${nav}</div></div>`}
+  function foot(a,b=D.source){return `<footer><div>${a}</div><div>${b}</div></footer>`}
+  let svg=(w,h,title,g)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}"><title>${title}</title>${g}</svg>`,box=(x,y,w,h,c,att='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${att}/>`,dot=(x,y,r,c,att='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${att}/>`,line=(x,y,X,Y,c,w=1,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d||'none'}"/>`,txt=(x,y,t,s=17,c=I,a='middle',w=400,att='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${a}" fill="${c}" ${att}>${t}</text>`,path=(d,c,w=1,fill='none',a='')=>`<path d="${d}" fill="${fill}" stroke="${c}" stroke-width="${w}" ${a}/>`;
+  function theme(i,p,h,m,l,extra=''){let st=document.createElement('style');st.textContent=`:root{--ink:${i};--paper:${p};--hot:${h};--muted:${m};--rule:${l}}`+extra;document.head.appendChild(st)}
+
+(function wind(){
+theme('#142f3d','#f5f7f5','#bf431f','#465f68','#a8bdc1',`.sheet{background:linear-gradient(120deg,#f9faf7,#edf3f3)}.call{display:grid;grid-template-columns:1fr 1fr 1fr;gap:39px;border-top:2px solid var(--ink);padding-top:17px}.call p{font-size:17px;line-height:1.65;margin-top:5px}.call h3{font-size:20px}`)
+let [s,n]=uniq(r.map(d=>d[0])).map(f=>{let rows=r.filter(a=>a[0]==f),a=rows.filter(t=>t[2]!==null).sort((a,b)=>a[2]-b[2]),v=a.map(t=>t[2]),k=v.length,mx=v[k-1],p=Math.ceil(.9*k),med=(v[Math.floor((k-1)/2)]+v[Math.floor(k/2)])/2;return {f,a,v,k,mx,p,med,hi:v[p-1],avg:num(sum(v)/k),trim:((sum(v)-mx)/(k-1)).toFixed(2),total:sum(v),miss:rows.filter(t=>t[2]==null)}})
+let c=['#297578','#1d4261'],g='',xt=v=>145+v*12,xb=v=>145+v*50;
+g+=path('M137 132 L117 166 H916 L810 132 H333 Z',R,1,'#dae8e6','fill-opacity=".44"')+txt(0,38,'全量程',19,I,'start',700)+txt(0,62,'小时 / 台',16,M,'start')+box(xt(0)-8,11,196,90,'#dae8e6')
+for(let v=0;v<=90;v+=5)g+=line(xt(v),94,xt(v),v%10?100:104,M,1.4)+(v%10?'':txt(xt(v),126,v,16,M));
+;[s,n].forEach((o,i)=>{let y=35+i*40;g+=txt(115,y+6,o.f,17,c[i],'middle',700)+line(xt(0),y,xt(o.mx),y,c[i],2); for(let v of uniq(o.v))g+=dot(xt(v),y,5,v==s.mx?H:c[i]);})
+g+=txt(xt(s.mx)-14,24,'南场 12 号',17,H,'end',700)+dot(xt(s.mx),35,9,H)+txt(xt(s.mx)+19,50,s.mx,48,H,'start',700)+txt(xt(s.mx)+80,48,'小时',18,H,'start',700)+txt(xt(n.mx)+15,81,'北场最高 '+n.mx,17,c[1],'start',700)
+g+=txt(0,160,'局部放大',19,I,'start',700)+txt(396,158,'0–15 小时   /   圆内为机号，同值叠放',16,I,'start',600)
+for(let v=0;v<=15;v++)g+=txt(xb(v),350,v,18,M,'middle',600)+line(xb(v),315,xb(v),322,M)+line(xb(v),364,xb(v),371,M);
+g+=line(xb(0)-20,315,xb(15)+20,315,M)+line(xb(0)-20,371,xb(15)+20,371,M);
+;[s,n].forEach((o,i)=>{let y=i?395:292,sg=i?1:-1;g+=txt(0,y,o.f+'场',27,c[i],'start',700)+txt(0,y+25,'已报 '+o.k+' 台',17,M,'start');
+o.a.forEach(([,k,v],j)=>{if(v>15)return;let x=xb(v),Y=y+sg*31*o.v.slice(0,j).filter(t=>t==v).length;g+=dot(x,Y,14.7,c[i])+txt(x,Y+5,k,15,'white','middle',700)})
+for(let [lab,v] of [['中位',o.med],['P90',o.hi]]){let x=xb(v),Y=y+sg*(o.v.filter(a=>a==v).length-1)*31;let xx=x+35,yy=Y+sg*23; if(i&&lab==='中位')yy=454;if(!i&&lab==='P90')yy=215;g+=path('M'+x+' '+(Y+sg*16)+' V'+yy+' H'+(xx-7),c[i],1.4)+txt(xx,yy+6,lab+' '+v,17,c[i],'start',700)}
+})
+g+=line(955,169,955,464,R)+txt(985,188,'停机小时',17,M,'start')+txt(1170,188,'南场',18,c[0],'end',700)+txt(1308,188,'北场',18,c[1],'end',700)
+;[['中位数','med'],['P90','hi'],['最大值','mx'],['均值','avg'],['去最大均值','trim']].forEach(([t,key],j)=>{let y=239+51*j;g+=line(985,y-34,1315,y-34,R)+txt(985,y,t,17,I,'start');[s,n].forEach((o,i)=>{let hot=+o[key]>+(i?s:n)[key];g+=txt(1170+138*i,y,o[key],26,hot?H:I,'end',hot?700:400)})})
+$('main').innerHTML=`<section class="sheet">${head('风电场  /  机组停机分布','WIND   04','4 月　·　两场 24 台机组　/　23 台已报')}<h1>常态停机先查北场，单机长停先查<span class="hot">南场 12 号</span></h1><div class="sub">按已报机组，北场中位数高 ${n.med-s.med} 小时，P90 高 ${n.hi-s.hi} 小时。南场只有一台超过北场最高值，均值却反超北场。</div>
+${svg(1320,498,'4 月每台累计停机小时，上方为全量程，下方放大 0 至 15 小时',g)}
+<div class="call"><div><h3>一台占南场停机的 ${num(100*s.mx/s.total,1)}%</h3><p>南场合计 ${s.total} 小时，其中 12 号停了 ${s.mx} 小时。先核对这台机组的检修记录和停机原因。</p></div>
+<div><h3>各去一台，均值排序反转</h3><p>南场剩 ${s.total-s.mx} 小时 ÷ ${s.k-1} 台，北场剩 ${n.total-n.mx} 小时 ÷ ${n.k-1} 台。北场其余机组平均多停 ${(n.trim-s.trim).toFixed(2)} 小时。</p></div>
+<div><h3>北场 ${n.miss[0][1]} 号未报，不能按零计</h3><p>南场 1 号确为 0 小时。若北场漏报值超过 ${s.mx} 小时，最坏个案会换场，需先补报再定全场排序。</p></div></div>
+${foot('每台按 4 月累计小时计　·　P90 取已报值升序第 ⌈0.9 × n⌉ 项，南场第 '+s.p+' 项、北场第 '+n.p+' 项　·　均值保留至多两位小数')}</section>`
+})();})()</script></body></html>

@@ -1,0 +1,38 @@
+{
+  "mode": 0,
+  "colors": [
+    "#007664",
+    "#1548ba"
+  ],
+  "data": {
+    "source": [
+      {
+        "label": "ASML 2025 年报 US GAAP · 合并损益表",
+        "url": "https://ourbrand.asml.com/m/71076aaad607de4d/original/Exhibit%204.8.pdf"
+      }
+    ],
+    "fields": [
+      "业务",
+      "2024 年",
+      "2025 年"
+    ],
+    "unit": "百万欧元",
+    "rows": [
+      [
+        "服务及现场选件",
+        6494.2,
+        8193
+      ],
+      [
+        "系统销售",
+        21768.7,
+        24474.3
+      ]
+    ]
+  },
+  "metrics": [
+    "同比增速",
+    "销售增量"
+  ],
+  "layout": "paired-horizontal"
+}

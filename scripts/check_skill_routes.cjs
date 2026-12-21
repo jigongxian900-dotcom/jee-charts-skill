@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const pages = ['README.md', 'SKILL.md', 'references/production-routes.md', 'references/chart-choice.md', 'references/chart-catalog.md', 'references/first-draft.md', 'references/diagram-atlas.md','references/first-draft-entry.md','references/rate-breadth.md','references/specialist-entry-index.md'];
+const pages = ['references/classic-art.md','references/claim-check.md','references/visual-form.md','references/reading-pages.md','references/scene-and-scale.md','references/illustrated-reports.md','references/decision-picture.md','references/dense-proof.md','references/topic-guide.md','README.md', 'SKILL.md', 'references/production-routes.md', 'references/chart-choice.md', 'references/chart-catalog.md', 'references/first-draft.md', 'references/diagram-atlas.md','references/first-draft-entry.md','references/rate-breadth.md','references/specialist-entry-index.md'];
 const errors = [];
 let checked = 0;
 for (const file of pages) {

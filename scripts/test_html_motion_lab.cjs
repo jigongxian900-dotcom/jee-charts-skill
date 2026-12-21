@@ -6,7 +6,10 @@ const target=path.join(__dirname,'../examples/html-motion-lab/index.html'),out=p
  p.on('pageerror',e=>errors.push(e.message));
  const check=(name,ok,details)=>{checks.push({name,pass:!!ok,details});if(!ok)console.error('FAILED DETAILS',name,JSON.stringify(details));assert(ok,name)};
  const pause=ms=>p.waitForTimeout(ms), snap=()=>p.evaluate(()=>window.motionLab.snapshot());
- await p.goto(pathToFileURL(target).href);await pause(1000);
+ await p.goto(pathToFileURL(target).href);await p.waitForFunction(()=>{
+  const {entrance}=window.motionLab.snapshot();
+  return entrance.seen && !entrance.playing;
+ },null,{timeout:3000});
  let s=await snap();check('viewport entrance ends with full mask and original sum',s.entrance.seen&&!s.entrance.playing&&s.mask==='700'&&s.sum==='182',s);
  await p.screenshot({path:path.join(out,'desktop.png'),fullPage:true});
  await p.locator('[data-period="1"]').click();await pause(200);

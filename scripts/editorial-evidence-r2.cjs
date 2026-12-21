@@ -1,3 +1,4 @@
+
 'use strict';
 const a=require('node:assert/strict');
 const H=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

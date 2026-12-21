@@ -11,6 +11,10 @@
 ## 每份自定义HTML也做
 
 `node scripts/artifact_preflight.cjs --html index.html --out preflight.json --contract contract.json`
+确无交互的静态 HTML 用下列合同，只排除不存在的快速切换。若有选择框、链接或非按钮交互，按真实操作另写探针，核对键盘、焦点、读数与恢复，不能沿用静态合同当作交互通过。
+
+    {"requireControls":false,"required":["runtime-errors","console-errors","keyboard-controls","aria-references","reduced-motion-css-waapi"]}
+
 需Node和Playwright，可用PLAYWRIGHT_MODULE指定已安装模块。独立无头Edge，不使用桌面鼠标键盘。示例contract：
 ```json
 {"rapidSelectors":["#periodA","#periodB"],"requireControls":true,"settleMs":700}

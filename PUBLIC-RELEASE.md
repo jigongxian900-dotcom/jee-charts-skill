@@ -1,6 +1,14 @@
-# Jee Charts · 7.3.0
+# Jee Charts · 7.5.0
 
-这次发布同步现行共享版，而非候选 7.4。SKILL.md、当前的原数复查、换数核验、交互和固定题库入口，保持与共享版一致。公开仓沿用历史许可证和第三方声明。
+照片可以交代现场，生成图可以表现陌生场景。数值、比例、坐标和标签都由源数据绘制。移去图片后仍要读得准。纯图表能讲清问题时，可以直接交付。
+
+外部搜图和生图取决于宿主能力及已有授权。仅向外部工具提供获准发送的描述或素材。敏感数据、真实数字和受限原件可留在本地完成合成。
+
+Use photographs for context or generate an illustration when it helps. Keep every value, scale and label tied to the original data. A chart can stand on its own. Image search and generation are optional and depend on the host and permissions. Share only approved material with external services. Keep private data and restricted originals local.
+
+## 7.3.0 归档说明
+
+7.3.0 同步当时的共享版。SKILL.md、当前的原数复查、换数核验、交互和固定题库入口，保持与共享版一致。公开仓沿用历史许可证和第三方声明。
 
 [打开本版十五份作品](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/7-3/) · [全套回归规程](evals/release-review.md) · [权利范围](LICENSE-SCOPE.md)
 
@@ -8,7 +16,7 @@
 
 两位独立上下文的同类 AI 评审在这 15 道题上，对 7.3 的审美均分为 8.75、信息表达为 9.12。7.4 候选为 8.77 / 8.99；未替换正式版。不同于真人评审、跨题持续性能或客户签收，不代表稳定达 9.5。
 
-**English.** This is the current 7.3.0 public distribution, not the 7.4 experimental candidate. All fifteen pieces are the archived first submissions of the 7.3 condition, not post-review revisions. Simulated briefs and analyses of public filings are separated and the filings are linked at the point of use. Prior public releases and their licensing remain unchanged.
+**English.** The 7.3.0 public distribution is archived here. All fifteen pieces are the archived first submissions of the 7.3 condition, not post-review revisions. Simulated briefs and analyses of public filings are separated and the filings are linked at the point of use. Prior public releases and their licensing remain unchanged.
 
 ---
 

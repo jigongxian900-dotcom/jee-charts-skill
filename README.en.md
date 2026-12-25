@@ -7,6 +7,8 @@
 
 **Jee Charts** is a data visualization skill for AI agents. Turn your own data into graphics, dashboards, reports or HTML presentations. Each design answers a question and keeps the evidence available to check.
 
+**Jee Charts 7.5.0** — Use photographs for context or generate an illustration when it helps. Keep every value, scale and label tied to the original data. A chart can stand on its own.
+
 **[Change the shipment mix](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)** · [25-second reel](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/) · [Jee exhibition](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#charts) · [中文](README.md)
 
 The two categories with the highest March return rates made up 75% of shipments that month and only 27.5% in April. A better total is not the same as better categories. [Check the simulated orders](docs/portfolio/data/returns.json) · [Recalculate with March weights](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates)
@@ -274,7 +276,7 @@ Open `sample.html`. The helper writes `sample.data.json` beside it. It supports 
 
 ## Repository guide
 
-This public distribution tracks the current **7.3.0** skill. Historical work retains its original provenance. [Release scope](PUBLIC-RELEASE.md) · [Evidence and limitations](references/capability-evidence.md)
+This public distribution tracks the current **7.5.0** skill. Historical work retains its original provenance. [Release scope](PUBLIC-RELEASE.md) · [Evidence and limitations](references/capability-evidence.md)
 
 | Path | Contents |
 | --- | --- |

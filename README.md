@@ -7,6 +7,8 @@
 
 **Jee Charts** 是给 AI 助手用的数据可视化 Skill。用自己的表做定制信息图、看板、连续报告或 HTML 演示。图形按业务问题设计，结论能回到源数据。
 
+**Jee Charts 7.5.0**　照片可以交代现场，生成图可以表现陌生场景。数值、比例、坐标和标签都由源数据绘制。移去图片后仍要读得准。纯图表能讲清问题时，可以直接交付。
+
 **[切换发货结构，看退货率如何变化](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#mix)** · [25 秒横版作品片](https://jigongxian900-dotcom.github.io/jee-charts-skill/showcase/reel/) · [Jee 作品展](https://jigongxian900-dotcom.github.io/jee-charts-skill/jee/#charts) · [English](README.en.md)
 
 三月退货率最高的两类商品，占发货量的 75%；四月只占 27.5%。总体变好不等于品类变好。[核对模拟订单](docs/portfolio/data/returns.json) · [固定三月结构重算](https://jigongxian900-dotcom.github.io/jee-charts-skill/portfolio/returns.html#rates)
@@ -263,7 +265,7 @@ node scripts/build_evidence_deck.cjs examples/briefing/rate-ledger-native.json o
 
 ## 仓库里有什么
 
-现行公开版为 **7.3.0**。历版作品标注原有来源，不冒充本次首稿。[发布范围](PUBLIC-RELEASE.md) · [能力与限制](references/capability-evidence.md)
+现行公开版为 **7.5.0**。历版作品标注原有来源，不冒充本次首稿。[发布范围](PUBLIC-RELEASE.md) · [能力与限制](references/capability-evidence.md)
 
 | 路径 | 内容 |
 | --- | --- |
